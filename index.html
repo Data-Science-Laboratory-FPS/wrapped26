@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17112f">
+<title>LCD FPS Wrapped 2026</title>
+<style>
+:root{color-scheme:dark;--ink:#fff9f0;--muted:#d6d1ed;--bg:#100c26;--panel:#211a42;--line:#ffffff22;--pink:#ff5ca8;--orange:#ffad5c;--cyan:#75e5da;--violet:#9d83ff;--lime:#d8f56c;--shadow:0 24px 70px #08051c88}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 16px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}button,a{font:inherit}button{color:inherit}.shell{min-height:100vh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 9% 8%,#57366c88 0,transparent 34%),radial-gradient(ellipse at 92% 78%,#164e5c7a 0,transparent 36%),linear-gradient(145deg,#15102f,#101025 60%,#102331)}.orb{position:absolute;pointer-events:none;border-radius:50%;filter:blur(1px);opacity:.72}.orb.one{width:280px;height:280px;right:-110px;top:17%;background:radial-gradient(circle at 35% 35%,#ffb16e,#fd4b9e 58%,transparent 72%)}.orb.two{width:200px;height:200px;left:-95px;bottom:8%;background:radial-gradient(circle at 60% 40%,#62e3da,#6271ff 65%,transparent 76%)}.topbar{position:relative;z-index:5;display:flex;align-items:center;gap:14px;padding:18px clamp(18px,4vw,48px);max-width:1450px;margin:auto}.brand{font-size:12px;line-height:1.15;font-weight:850;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}.brand span{display:block;color:var(--cyan);font-size:10px;letter-spacing:.2em;margin-top:3px}.progress{display:flex;gap:5px;flex:1;max-width:520px;margin:0 auto}.progress i{height:4px;background:#ffffff2e;border-radius:9px;flex:1;overflow:hidden}.progress i b{height:100%;display:block;background:linear-gradient(90deg,var(--pink),var(--orange));width:0;transition:width .35s ease}.count{min-width:48px;text-align:right;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.stage{position:relative;z-index:1;max-width:1360px;margin:auto;padding:0 clamp(18px,4vw,48px) 28px}.screen{display:none;min-height:calc(100vh - 82px);padding:clamp(10px,2vh,28px) 0 34px;animation:enter .55s cubic-bezier(.2,.8,.2,1) both}.screen.active{display:flex;flex-direction:column;justify-content:center}.screen.scrollable{justify-content:flex-start}.kicker{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}.hero-title{font-size:clamp(52px,10vw,134px);letter-spacing:-.075em;line-height:.83;font-weight:950;max-width:900px;margin:0}.hero-title .year{display:block;color:var(--orange);font-size:1.16em}.hero-title .lcd{color:var(--cyan)}.lead{font-size:clamp(17px,2.1vw,25px);max-width:700px;color:#e5e0f6;margin:25px 0 0}.sticker{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #ffffff3b;background:#ffffff12;border-radius:99px;color:var(--ink);font-size:12px;font-weight:750;margin:22px 8px 0 0;backdrop-filter:blur(12px)}.sticker:before{content:"";width:8px;height:8px;background:var(--lime);border-radius:50%;box-shadow:0 0 14px var(--lime)}.actions{display:flex;gap:10px;align-items:center;margin-top:32px}.action{border:0;border-radius:99px;padding:12px 19px;background:linear-gradient(100deg,var(--pink),#ff9369);color:#241333;font-weight:850;cursor:pointer;transition:transform .18s ease,filter .18s ease}.action:hover{transform:translateY(-2px);filter:brightness(1.08)}.action.secondary{background:#ffffff12;color:var(--ink);border:1px solid #ffffff33}.navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}.navrow .hint{color:var(--muted);font-size:12px}.navrow button{min-width:44px;min-height:44px}.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(270px,.95fr);align-items:center;gap:clamp(24px,6vw,90px)}h1,h2,h3,p{margin-top:0}.title{font-size:clamp(34px,6vw,72px);line-height:.98;letter-spacing:-.06em;margin:0 0 14px;font-weight:900}.title em{font-style:normal;color:var(--pink)}.sub{font-size:clamp(15px,1.6vw,19px);color:var(--muted);max-width:700px;margin-bottom:22px}.big-number{font-size:clamp(88px,17vw,210px);letter-spacing:-.09em;line-height:.78;font-weight:950;color:var(--lime);text-shadow:0 10px 60px #d8f56c24}.big-caption{font-size:clamp(16px,2vw,24px);max-width:320px;margin:18px 0 0;color:#f0eafa}.metric-pair{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}.metric{border-top:1px solid #ffffff4b;padding:12px 22px 0 0;min-width:130px}.metric strong{display:block;font-size:32px;line-height:1;color:var(--orange)}.metric small{display:block;color:var(--muted);margin-top:6px;max-width:190px}.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);font-weight:850}.paper-layout{display:grid;grid-template-columns:minmax(200px,.68fr) minmax(0,1.32fr);gap:24px;align-items:start}.paper-intro{position:sticky;top:16px}.paper-count{display:flex;align-items:baseline;gap:9px;margin:20px 0 8px}.paper-count strong{font-size:72px;line-height:.8;letter-spacing:-.08em;color:var(--lime)}.paper-count span{color:var(--muted);font-size:13px}.area-tags,.method-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.tag{border:1px solid #ffffff30;color:#f5efff;background:#ffffff0b;border-radius:99px;padding:6px 10px;font-size:11px}.tag.method{color:#302044;background:var(--cyan);border-color:transparent;font-weight:800}.paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.paper{position:relative;min-height:105px;border:1px solid #ffffff2c;border-radius:16px;text-align:left;padding:14px 40px 14px 15px;background:linear-gradient(140deg,#ffffff13,#ffffff06);box-shadow:0 10px 25px #07051c25;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}.paper:hover,.paper:focus-visible{transform:translateY(-3px);border-color:#ffffff92;background:linear-gradient(140deg,#ffffff22,#ffffff0b);outline:none}.paper:after{content:"↗";position:absolute;right:14px;top:13px;font-size:17px;color:var(--lime)}.paper .area{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-weight:850;margin-bottom:6px}.paper strong{font-size:13px;line-height:1.25;display:block}.paper .method{font-size:10px;color:#d0c8e7;display:block;margin-top:7px}.paper .type{position:absolute;right:12px;bottom:10px;font-size:9px;color:#ffe4a0}.panel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}.tile{position:relative;overflow:hidden;min-height:150px;padding:19px;border-radius:18px;background:linear-gradient(145deg,#ffffff17,#ffffff08);border:1px solid #ffffff22}.tile:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;right:-35px;bottom:-50px;background:var(--tile,var(--pink));filter:blur(2px);opacity:.22}.tile .num{font-size:11px;color:var(--orange);font-weight:850;letter-spacing:.13em;text-transform:uppercase}.tile h3{font-size:17px;line-height:1.2;margin:13px 0 7px}.tile p{font-size:12px;color:var(--muted);margin:0;max-width:360px}.name-cloud{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.name-chip{padding:10px 14px;border-radius:11px;background:#ffffff10;border:1px solid #ffffff28;font-size:13px;font-weight:800}.name-chip:nth-child(3n+1){color:var(--cyan)}.name-chip:nth-child(3n+2){color:#ffc580}.name-chip:nth-child(3n){color:#e1cfff}.milestone{display:flex;align-items:center;gap:22px;padding:17px 20px;border-radius:18px;background:linear-gradient(100deg,#d8f56c,#94e9c2);color:#16212a;max-width:660px;margin-top:22px}.milestone strong{font-size:44px;letter-spacing:-.07em;line-height:1}.milestone span{font-size:13px;font-weight:800;max-width:280px}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.column{padding:20px;border-radius:18px;background:#ffffff0d;border:1px solid #ffffff24}.column h3{font-size:16px;margin:0 0 12px;color:var(--orange)}.list{padding:0;margin:0;list-style:none;display:grid;gap:8px}.list li{display:flex;gap:9px;align-items:flex-start;color:#ece8f7;font-size:13px}.list li:before{content:"✳";color:var(--cyan);font-size:11px;margin-top:3px}.endline{font-size:clamp(24px,4vw,48px);line-height:1.05;letter-spacing:-.05em;max-width:800px;font-weight:900;margin:18px 0}.footnote{color:#c3bddb;font-size:11px;max-width:900px;margin:14px 0}.paper-dialog{width:min(560px,calc(100vw - 28px));border:1px solid #ffffff35;border-radius:22px;background:#1a1535;color:var(--ink);padding:0;box-shadow:var(--shadow)}.paper-dialog::backdrop{background:#080619ce;backdrop-filter:blur(8px)}.dialog-inner{padding:24px}.dialog-top{display:flex;justify-content:space-between;gap:14px;align-items:start}.dialog-inner h2{font-size:23px;line-height:1.05;letter-spacing:-.04em;margin:4px 0 16px}.dialog-inner p{font-size:15px;color:#e6e1f3}.dialog-inner .method-note{font-size:12px;color:var(--cyan);font-weight:750;text-transform:uppercase;letter-spacing:.08em}.dialog-inner .caveat{border-left:3px solid var(--orange);padding:8px 12px;color:#f5dfbd;background:#ffffff08;font-size:12px;margin-top:14px}.dialog-inner a{color:var(--lime);font-weight:800}.close{border:1px solid #ffffff38;background:#ffffff10;border-radius:50%;height:40px;width:40px;flex:0 0 40px;cursor:pointer}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@keyframes enter{from{opacity:0;transform:translateY(17px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}@media(max-width:850px){.split{grid-template-columns:1fr;gap:24px}.paper-layout{grid-template-columns:1fr}.paper-intro{position:static}.paper-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.screen{min-height:calc(100vh - 74px)}}@media(max-width:540px){.topbar{padding:14px 16px;gap:9px}.brand{font-size:10px}.brand span{font-size:8px}.stage{padding:0 16px 20px}.screen{padding:12px 0 26px}.paper-grid{grid-template-columns:1fr}.paper{min-height:88px}.panel-grid,.columns{grid-template-columns:1fr}.tile{min-height:120px}.metric-pair{gap:12px}.metric{min-width:115px}.paper-count strong{font-size:60px}.actions{flex-wrap:wrap}.orb.one{width:190px;height:190px}.orb.two{width:150px;height:150px}.navrow{margin-top:20px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="orb one" aria-hidden="true"></div><div class="orb two" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand">LCD <span>Fundación Progreso y Salud</span></div>
+  <div class="progress" id="progress" aria-label="Progreso del Wrapped"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div class="count" id="count" aria-live="polite">2026</div>
+</header>
+<main class="stage" id="stage" aria-live="polite">
+<section class="screen active" id="cover" data-page="cover" aria-labelledby="cover-title">
+  <div class="kicker">Tu año en datos · LCD FPS</div>
+  <h1 class="hero-title" id="cover-title"><span class="lcd">LCD</span><span class="year">2026</span>Wrapped</h1>
+  <p class="lead">Un año de ciencia de datos, IA clínica y colaboración para acercar la investigación a las necesidades del sistema sanitario.</p>
+  <div><span class="sticker">Ideas que pasan a la práctica</span><span class="sticker">8 contribuciones científicas</span></div>
+  <div class="actions"><button class="action" type="button" data-next>Empezar el recorrido <span aria-hidden="true">→</span></button></div>
+</section>
+<section class="screen scrollable" id="papers" data-page="papers" aria-labelledby="papers-title" hidden>
+  <div class="paper-layout">
+    <div class="paper-intro">
+      <div class="kicker">01 · Producción científica</div>
+      <h2 class="title" id="papers-title">Ocho trabajos.<br><em>Una pregunta:</em><br>¿cómo ayudan?</h2>
+      <div class="paper-count"><strong>08</strong><span>contribuciones<br>publicadas en 2026</span></div>
+      <p class="sub">Agrupadas por área clínica y método. Pulsa cada título para ver su posible aportación a la ciudadanía.</p>
+      <div class="eyebrow">Áreas</div><div class="area-tags"><span class="tag">Urgencias</span><span class="tag">Ictus</span><span class="tag">UCI</span><span class="tag">Salud digital</span><span class="tag">Datos abiertos</span></div>
+      <div class="eyebrow" style="margin-top:16px">Métodos</div><div class="method-tags"><span class="tag method">Validación</span><span class="tag method">Protocolo</span><span class="tag method">Datos clínicos</span><span class="tag method">Evaluación</span><span class="tag method">Estudio cuasiexperimental</span></div>
+      <p class="footnote">Incluye artículos, una comunicación científica y un preprint. El preprint aún no ha pasado revisión por pares.</p>
+    </div>
+    <div class="paper-grid" aria-label="Publicaciones 2026: pulsa para abrir su aportación ciudadana">
+      <button class="paper" type="button" data-paper="chest"><span class="area">Urgencias · dolor torácico</span><strong>Rediseño del triaje telefónico con reglas derivadas por aprendizaje automático</strong><span class="method">Validación temporal · reglas transparentes</span></button>
+      <button class="paper" type="button" data-paper="stroke-short"><span class="area">Urgencias · ictus</span><strong>Triaje telefónico estructurado para detectar prioridad 1</strong><span class="method">Análisis poblacional · comunicación científica</span></button>
+      <button class="paper" type="button" data-paper="stroke-five"><span class="area">Urgencias · ictus</span><strong>Rendimiento del triaje de ictus en cinco años y varios centros</strong><span class="method">Cohorte retrospectiva multicéntrica</span></button>
+      <button class="paper" type="button" data-paper="cdsl"><span class="area">COVID-19 · datos clínicos</span><strong>COVID Data for Shared Learning</strong><span class="method">Conjunto multimodal de datos anonimizados</span></button>
+      <button class="paper" type="button" data-paper="open-data"><span class="area">Salud pública · datos abiertos</span><strong>The Power of Open Health Data</strong><span class="method">Estudio bibliométrico · preprint</span><span class="type">PREPRINT</span></button>
+      <button class="paper" type="button" data-paper="lifecycle"><span class="area">Salud digital · evaluación</span><strong>A life-cycle approach to digital health technology assessment</strong><span class="method">Marco de evaluación continua</span></button>
+      <button class="paper" type="button" data-paper="triaje-protocol"><span class="area">Urgencias · IA clínica</span><strong>Protocolo trIAje para optimizar la evaluación telefónica</strong><span class="method">Protocolo de cohorte retrospectiva</span></button>
+      <button class="paper" type="button" data-paper="melatonin"><span class="area">UCI · COVID-19</span><strong>Oral Melatonin in Critically Ill Patients With COVID-19</strong><span class="method">Estudio cuasiexperimental pragmático</span></button>
+    </div>
+  </div>
+  <div class="navrow"><span class="hint">Pulsa un paper para conocer su posible utilidad social.</span><button class="action secondary" type="button" data-next>Seguir →</button></div>
+</section>
+<section class="screen" id="applications" data-page="applications" aria-labelledby="applications-title" hidden>
+  <div class="kicker">02 · Objetivo: convocatorias y liderazgo</div>
+  <h2 class="title" id="applications-title">Lo que presentamos <em>en 2026</em></h2>
+  <p class="sub">Propuestas para avanzar investigación clínica, inteligencia artificial y herramientas de apoyo a decisiones.</p>
+  <div class="columns">
+    <div class="column"><h3>Proyectos competitivos</h3><div class="name-cloud"><span class="name-chip">SAIDIS</span><span class="name-chip">VIGIA</span><span class="name-chip">ARIES-UCI</span><span class="name-chip">iARIES-UCI</span><span class="name-chip">ORIONE-GEO</span><span class="name-chip">DECIDE-Dx</span></div></div>
+    <div class="column"><h3>Capacidades del grupo</h3><ul class="list"><li>Propuestas de investigación y desarrollo de IA clínica.</li><li>Solicitudes de formación y recursos humanos.</li><li>Infraestructura científica y computación de alto rendimiento (BSC/RES).</li></ul></div>
+  </div>
+  <div class="navrow"><span class="hint">Objetivo 1 · solicitudes y liderazgo</span><button class="action secondary" type="button" data-next>Seguir →</button></div>
+</section>
+<section class="screen" id="portfolio" data-page="portfolio" aria-labelledby="portfolio-title" hidden>
+  <div class="kicker">03 · Objetivo: proyectos y continuidad</div>
+  <div class="split">
+    <div><h2 class="title" id="portfolio-title">Una cartera conectada <em>a la práctica</em></h2><p class="sub">Líneas activas que reúnen investigación internacional, urgencias, salud digital y colaboración con el sistema sanitario.</p>
+      <div class="name-cloud"><span class="name-chip">trIAje</span><span class="name-chip">ASSESS-DHT</span><span class="name-chip">BRIDGE</span><span class="name-chip">ESCULAPIO</span></div>
+      <div class="milestone"><strong>100%</strong><span>de los hitos críticos de proyectos financiados se cumplieron en tiempo y forma.</span></div>
+    </div>
+    <div class="panel-grid" style="grid-template-columns:1fr 1fr">
+      <article class="tile" style="--tile:var(--pink)"><div class="num">Triaje</div><h3>trIAje</h3><p>Optimización del reconocimiento telefónico de urgencias tiempo-dependientes.</p></article>
+      <article class="tile" style="--tile:var(--cyan)"><div class="num">Evaluación</div><h3>ASSESS-DHT</h3><p>Evaluación rigurosa y adaptada al ciclo de vida de tecnologías digitales.</p></article>
+      <article class="tile" style="--tile:var(--orange)"><div class="num">Colaboración</div><h3>BRIDGE</h3><p>Trabajo en consorcio para avanzar métodos y evidencia en salud digital.</p></article>
+      <article class="tile" style="--tile:var(--violet)"><div class="num">Andalucía</div><h3>ESCULAPIO</h3><p>Línea activa de colaboración y aplicación de datos e IA clínica.</p></article>
+    </div>
+  </div>
+  <div class="navrow"><span class="hint">Objetivo 2 · continuidad de la actividad científica</span><button class="action secondary" type="button" data-next>Seguir →</button></div>
+</section>
+<section class="screen" id="clinical" data-page="clinical" aria-labelledby="clinical-title" hidden>
+  <div class="kicker">04 · Objetivo: orientación y aplicabilidad clínica</div>
+  <h2 class="title" id="clinical-title">La investigación parte de <em>problemas reales</em></h2>
+  <p class="sub">El LCD FPS conecta datos y métodos de IA con necesidades clínicas y operativas del SSPA.</p>
+  <div class="panel-grid">
+    <article class="tile" style="--tile:var(--pink)"><div class="num">Emergencias</div><h3>061 · triaje y respuesta</h3><p>Priorizar llamadas y reconocer situaciones tiempo-dependientes.</p></article>
+    <article class="tile" style="--tile:var(--cyan)"><div class="num">Cuidados críticos</div><h3>ARIES-UCI</h3><p>Herramientas de datos para apoyar la investigación y la toma de decisiones en UCI.</p></article>
+    <article class="tile" style="--tile:var(--orange)"><div class="num">Atención y seguimiento</div><h3>ePerinatal · EPIDATA</h3><p>Aplicar ciencia de datos a rutas asistenciales y vigilancia clínica.</p></article>
+    <article class="tile" style="--tile:var(--violet)"><div class="num">Enfermedad inflamatoria</div><h3>EII · GETECCU</h3><p>Generar evidencia a partir de datos clínicos para comprender mejor resultados y evolución.</p></article>
+    <article class="tile" style="--tile:var(--lime)"><div class="num">Geografía y salud</div><h3>ORIONE-GEO</h3><p>Unir información clínica y territorial para apoyar análisis de salud poblacional.</p></article>
+    <article class="tile" style="--tile:var(--pink)"><div class="num">Decisiones digitales</div><h3>SAIDIS · VIGIA</h3><p>Explorar sistemas de apoyo basados en datos con criterios de utilidad y evaluación.</p></article>
+  </div>
+  <p class="footnote">Los nombres describen líneas recogidas en el documento de objetivos; la slide no atribuye resultados clínicos no demostrados.</p>
+  <div class="navrow"><span class="hint">Objetivo 3 · aplicabilidad clínica</span><button class="action secondary" type="button" data-next>Seguir →</button></div>
+</section>
+<section class="screen" id="development" data-page="development" aria-labelledby="development-title" hidden>
+  <div class="kicker">05 · Objetivo: docencia y desarrollo</div>
+  <div class="split">
+    <div><h2 class="title" id="development-title">El conocimiento también <em>se comparte</em></h2><p class="sub">La evaluación recoge formación, supervisión y desarrollo de capacidades en ciencia de datos e IA clínica.</p>
+      <div class="columns" style="grid-template-columns:1fr">
+        <div class="column"><h3>En el ciclo evaluado</h3><ul class="list"><li>Tesis doctoral defendida y otras tesis en desarrollo.</li><li>TFM presentado con manuscrito científico en preparación (WIP).</li><li>Plan de formación aplicado a los miembros del grupo.</li></ul></div>
+        <div class="column"><h3>Siguiente paso</h3><ul class="list"><li>Completar evidencias y documentación de los trabajos en preparación.</li><li>Consolidar el marco de evaluación de tecnologías digitales basadas en IA.</li><li>Seguir formando perfiles capaces de llevar datos a la práctica clínica.</li></ul></div>
+      </div>
+    </div>
+    <div><div class="big-number" style="font-size:clamp(54px,9vw,112px);color:var(--pink)">Ideas<br>en equipo</div><p class="big-caption">Tesis, formación y colaboración para que el conocimiento continúe creciendo.</p></div>
+  </div>
+  <div class="navrow"><span class="hint">Objetivo 5 · desarrollo de personas y capacidades</span><button class="action secondary" type="button" data-next>Finalizar →</button></div>
+</section>
+<section class="screen" id="end" data-page="end" aria-labelledby="end-title" hidden>
+  <div class="kicker">LCD FPS · 2026</div><h2 class="hero-title" id="end-title">El siguiente<br><span class="year">capítulo</span><span style="color:var(--cyan)"> empieza aquí.</span></h2>
+  <p class="lead">Más evidencia. Más colaboración. Más ciencia conectada con las necesidades de la ciudadanía.</p>
+  <div class="actions"><button class="action" type="button" data-go="papers">Volver a los papers ↺</button><button class="action secondary" type="button" data-go="cover">Volver al inicio</button></div>
+</section>
+</main>
+<dialog class="paper-dialog" id="paper-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><div class="dialog-top"><div><div class="method-note" id="dialog-method"></div><h2 id="dialog-title"></h2></div><button class="close" type="button" id="dialog-close" aria-label="Cerrar">×</button></div><div id="dialog-copy"></div><p style="margin:16px 0 0"><a id="dialog-link" href="#" target="_blank" rel="noopener">Leer publicación ↗</a></p></div></dialog>
+<div class="sr-only" id="announce" aria-live="polite"></div>
+</div>
+<template id="chest"><p>En las llamadas por dolor torácico, una clasificación más precisa puede ayudar a que los casos urgentes no queden con prioridad baja. En la validación del estudio, el nuevo sistema redujo el infratriaje y estrechó la diferencia entre mujeres y hombres.</p><div class="caveat">Es una validación retrospectiva; el impacto operativo requiere evaluación prospectiva.</div></template>
+<template id="stroke-short"><p>Evalúa cómo las preguntas estructuradas durante una llamada pueden ayudar a reconocer y priorizar una posible urgencia por ictus. La evidencia ayuda a revisar cómo se asigna la respuesta del 061.</p><div class="caveat">La prioridad telefónica no confirma por sí sola el diagnóstico de ictus.</div></template>
+<template id="stroke-five"><p>Analiza cinco años de llamadas por sospecha de ictus en Andalucía. El protocolo estructurado se asoció con menos infratriaje a nivel del sistema; el estudio también identifica situaciones que aún necesitan mejorar.</p><div class="caveat">Estudio retrospectivo: aporta evidencia para perfeccionar el triaje, no prueba causalidad ni diagnostica a cada paciente.</div></template>
+<template id="cdsl"><p>Comparte datos clínicos anonimizados e imágenes de personas hospitalizadas por COVID-19 para que equipos de investigación puedan estudiar la enfermedad y desarrollar nuevas preguntas con datos más completos.</p><div class="caveat">Su beneficio para pacientes es indirecto: facilita investigación y reutilización responsable de datos.</div></template>
+<template id="open-data"><p>Estudia cómo los repositorios abiertos de datos sanitarios difunden conocimiento y quién puede participar en la investigación. Ayuda a preguntarnos si los datos públicos generan conocimiento útil para distintas comunidades.</p><div class="caveat">Es un preprint que todavía no ha pasado revisión por pares; no presenta una intervención clínica.</div></template>
+<template id="lifecycle"><p>Propone evaluar tecnologías digitales a lo largo de su vida, desde las primeras pruebas hasta su uso y seguimiento. Puede ayudar a que las decisiones sobre herramientas sanitarias consideren evidencia, seguridad y cambios con el tiempo.</p><div class="caveat">Es un marco metodológico que necesita más evaluación; no demuestra la eficacia de una tecnología concreta.</div></template>
+<template id="triaje-protocol"><p>Describe cómo se estudiarán llamadas de urgencias para detectar prioridades tiempo-dependientes y evaluar modelos de IA. El objetivo es generar evidencia que pueda orientar un triaje más fiable y equitativo.</p><div class="caveat">Es el protocolo del estudio: todavía no comunica resultados ni una herramienta implantada.</div></template>
+<template id="melatonin"><p>Compara resultados de pacientes críticos con COVID-19 que recibieron melatonina junto con la atención habitual y de quienes recibieron atención habitual. Observa una asociación prometedora que puede orientar futuras investigaciones.</p><div class="caveat">Por su diseño cuasiexperimental, no basta para recomendar melatonina como tratamiento.</div></template>
+<script>
+(() => {
+  const screens = Array.from(document.querySelectorAll('.screen'));
+  const progressBars = Array.from(document.querySelectorAll('#progress b'));
+  const count = document.getElementById('count');
+  const announce = document.getElementById('announce');
+  const dialog = document.getElementById('paper-dialog');
+  const pages = screens.filter(screen => screen.dataset.page !== 'cover' && screen.dataset.page !== 'end');
+  let current = 0;
+  const pageName = screen => screen.querySelector('h1,h2')?.textContent.replace(/\s+/g,' ').trim() || 'LCD FPS Wrapped 2026';
+  function show(index) {
+    current = Math.max(0, Math.min(index, screens.length - 1));
+    screens.forEach((screen, i) => {
+      const active = i === current;
+      screen.hidden = !active;
+      screen.classList.toggle('active', active);
+    });
+    const selected = screens[current];
+    const step = pages.indexOf(selected);
+    progressBars.forEach((bar, i) => { bar.style.width = step < 0 ? '0%' : (i < step ? '100%' : i === step ? '60%' : '0%'); });
+    count.textContent = step < 0 ? '2026' : `${String(step + 1).padStart(2,'0')} / ${String(pages.length).padStart(2,'0')}`;
+    announce.textContent = pageName(selected);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click', () => show(current + 1)));
+  document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => {
+    const target = screens.findIndex(screen => screen.dataset.page === button.dataset.go);
+    if (target >= 0) show(target);
+  }));
+  document.addEventListener('keydown', event => {
+    if (dialog.open) { if (event.key === 'Escape') dialog.close(); return; }
+    if (event.key === 'ArrowRight' || event.key === 'PageDown') { event.preventDefault(); show(current + 1); }
+    if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); show(current - 1); }
+    if (event.key === 'Home') show(0);
+    if (event.key === 'End') show(screens.length - 1);
+  });
+  document.querySelectorAll('[data-paper]').forEach(button => button.addEventListener('click', () => {
+    const template = document.getElementById(button.dataset.paper);
+    if (!template) return;
+    document.getElementById('dialog-method').textContent = button.querySelector('.area')?.textContent || 'Publicación 2026';
+    document.getElementById('dialog-title').textContent = button.querySelector('strong')?.textContent || '';
+    document.getElementById('dialog-copy').replaceChildren(template.content.cloneNode(true));
+    const doiLinks = {
+      chest:'https://doi.org/10.55633/s3me/111.2026',
+      'stroke-short':'https://doi.org/10.55633/s3me/063.2026',
+      'stroke-five':'https://doi.org/10.1186/s13049-026-01709-y',
+      cdsl:'https://doi.org/10.1038/s41597-026-08184-1',
+      'open-data':'https://doi.org/10.64898/2026.03.20.26348933',
+      lifecycle:'https://doi.org/10.1017/S0266462326104097',
+      'triaje-protocol':'https://doi.org/10.1136/bmjopen-2025-113242',
+      melatonin:'https://doi.org/10.1002/jmv.70807'
+    };
+    document.getElementById('dialog-link').href = doiLinks[button.dataset.paper];
+    dialog.showModal();
+  }));
+  document.getElementById('dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  let touchStartX = 0;
+  document.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].screenX; }, {passive:true});
+  document.addEventListener('touchend', event => {
+    const delta = event.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(delta) > 90 && !dialog.open) show(current + (delta < 0 ? 1 : -1));
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
