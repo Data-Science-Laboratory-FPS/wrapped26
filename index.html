@@ -429,7 +429,7 @@ FPDomh4jHJjwIzPRJeIAMwAuF7v4VNqSF1MLAuiaClAR6u0ZATYO
   const roleMarkup = cover.innerHTML.replaceAll('cover-title','lab-title').replace('Empezar el recorrido','Continuar <i class="fa fa-arrow-right" aria-hidden="true"></i>');
   cover.classList.add('tutorial-screen');
   cover.setAttribute('aria-labelledby','cover-title');
-  cover.innerHTML = '<div class="tour-content"><div class="tour-copy"><div class="kicker">LCD FPS · 2026</div><h1 class="hero-title" id="cover-title"><span class="lcd">Datos de salud.</span><br>Decisiones con más evidencia.</h1><p class="role-lead">El Laboratorio de Ciencia de Datos convierte el uso colaborativo de datos del sistema sanitario en investigación, IA evaluada y apoyo a la práctica clínica.</p><div class="actions"><button class="action" type="button" data-next>Desliza para empezar <span aria-hidden="true"><i class="fa fa-arrow-right" aria-hidden="true"></i></span></button></div></div><div class="tour-visual"><div class="swipe-gesture" aria-hidden="true"><div class="swipe-track"><i class="fa fa-hand-peace-o swipe-icon swipe-pointer" aria-hidden="true"></i><i class="fa fa-mouse-pointer swipe-icon swipe-mouse" aria-hidden="true"></i></div><div class="swipe-arrow" aria-hidden="true"><i class="fa fa-arrow-right" aria-hidden="true"></i></div><p>Desliza para avanzar</p></div></div></div>';
+  cover.innerHTML = '<div class="tour-content"><div class="tour-copy"><div class="kicker">LCD FPS · 2026</div><h1 class="hero-title" id="cover-title"><span class="lcd">Datos de salud.</span><br>Decisiones con más evidencia.</h1><p class="role-lead">El Laboratorio de Ciencia de Datos convierte el uso colaborativo de datos del sistema sanitario en investigación, IA evaluada y apoyo a la práctica clínica.</p><div class="actions"><button class="action" type="button" data-next>Desliza para empezar <span aria-hidden="true"><i class="fa fa-arrow-right" aria-hidden="true"></i></span></button></div></div><div class="tour-visual"><div class="swipe-gesture" aria-hidden="true"><div class="swipe-track"><i class="fa fa-hand-pointer-o swipe-icon swipe-pointer" aria-hidden="true"></i><i class="fa fa-mouse-pointer swipe-icon swipe-mouse" aria-hidden="true"></i></div><div class="swipe-arrow" aria-hidden="true"><i class="fa fa-arrow-right" aria-hidden="true"></i></div><p>Desliza para avanzar</p></div></div></div>';
   const labSlide = document.createElement('section');
   labSlide.className = 'screen scrollable lab-overview';
   labSlide.id = 'lab-overview'; labSlide.dataset.page = 'lcd-overview'; labSlide.hidden = true; labSlide.setAttribute('aria-labelledby','lab-title'); labSlide.innerHTML = roleMarkup;
@@ -610,19 +610,37 @@ FPDomh4jHJjwIzPRJeIAMwAuF7v4VNqSF1MLAuiaClAR6u0ZATYO
   }));
   document.getElementById('dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  let pointerStart=null;
+  let pointerStart=null,touchStart=null,suppressGestureClickUntil=0;
+  function handleHorizontalSwipe(dx,dy){
+    if(Math.abs(dx)<=65||Math.abs(dx)<=Math.abs(dy)*1.25||dialog.open||helpDialog.open)return;
+    suppressGestureClickUntil=performance.now()+450;
+    show(current+(dx>0?1:-1));
+  }
+  document.addEventListener('click',event=>{
+    if(event.detail>0&&performance.now()<suppressGestureClickUntil&&event.target.closest('button,a')){
+      event.preventDefault();event.stopImmediatePropagation();
+    }
+  },true);
   stage.addEventListener('pointerdown',event=>{
-    if(event.isPrimary===false||dialog.open||helpDialog.open)return;
+    if(event.pointerType==='touch'||event.isPrimary===false||dialog.open||helpDialog.open)return;
     pointerStart={x:event.clientX,y:event.clientY,id:event.pointerId};
   });
   stage.addEventListener('pointerup',event=>{
     if(!pointerStart||event.pointerId!==pointerStart.id)return;
     const dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;pointerStart=null;
-    if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25&&!dialog.open&&!helpDialog.open){
-      show(current===0?current+1:current+(dx<0?1:-1));
-    }
+    handleHorizontalSwipe(dx,dy);
   });
   stage.addEventListener('pointercancel',()=>{pointerStart=null;});
+  stage.addEventListener('touchstart',event=>{
+    if(event.touches.length!==1||dialog.open||helpDialog.open){touchStart=null;return;}
+    const point=event.touches[0];touchStart={x:point.clientX,y:point.clientY};
+  },{passive:true});
+  stage.addEventListener('touchend',event=>{
+    if(!touchStart)return;
+    const point=event.changedTouches[0],dx=point.clientX-touchStart.x,dy=point.clientY-touchStart.y;touchStart=null;
+    handleHorizontalSwipe(dx,dy);
+  },{passive:true});
+  stage.addEventListener('touchcancel',()=>{touchStart=null;},{passive:true});
 
 })();
 </script>
