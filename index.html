@@ -33,10 +33,40 @@
 .clinical-card:after{content:"";position:absolute;z-index:-1;width:100px;height:100px;border-radius:50%;right:-35px;bottom:-50px;background:var(--accent);filter:blur(2px);opacity:.22;animation:tileFloat 8s ease-in-out infinite;}
 .clinical-card:nth-child(2n):after{animation-delay:-4s;}
 @keyframes tileFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+.app{position:relative;isolation:isolate}.orb{z-index:0}.stage{z-index:1}
+.orb{position:absolute;pointer-events:none;border-radius:50%;filter:blur(1px);opacity:.72}
+.orb.one{width:280px;height:280px;right:-110px;top:17%;background:radial-gradient(circle at 35% 35%,#a7d7a7,#007932 58%,transparent 72%)}
+.orb.two{width:200px;height:200px;left:-95px;bottom:8%;background:radial-gradient(circle at 60% 40%,#66c6bd,#368f3f 65%,transparent 76%)}
+.data-backdrop{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.10}
+.data-backdrop .signal-line{stroke-dasharray:20 14;animation:signalFlow 14s linear infinite}
+.data-backdrop g:last-child{animation:chartPulse 8s ease-in-out infinite alternate}
+.ambient-particles{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ambient-particles i{position:absolute;width:4px;height:4px;border-radius:50%;background:#c9f3cf;opacity:.5;box-shadow:0 0 15px #8bd89a;animation:particleDrift 12s ease-in-out infinite}
+.ambient-particles i:nth-child(1){left:12%;top:24%;animation-delay:-2s}
+.ambient-particles i:nth-child(2){left:28%;top:76%;animation-delay:-7s}
+.ambient-particles i:nth-child(3){left:43%;top:14%;animation-delay:-4s}
+.ambient-particles i:nth-child(4){left:57%;top:62%;animation-delay:-9s}
+.ambient-particles i:nth-child(5){left:71%;top:32%;animation-delay:-1s}
+.ambient-particles i:nth-child(6){left:84%;top:76%;animation-delay:-6s}
+.ambient-particles i:nth-child(7){left:91%;top:17%;animation-delay:-3s}
+.ambient-particles i:nth-child(8){left:19%;top:51%;animation-delay:-8s}
+.ambient-particles i:nth-child(9){left:64%;top:88%;animation-delay:-5s}
+.ambient-particles i:nth-child(10){left:36%;top:91%;animation-delay:-10s}
+.ambient-particles i:nth-child(11){left:78%;top:55%;animation-delay:-11s}
+.ambient-particles i:nth-child(12){left:49%;top:39%;animation-delay:-6s}
+@keyframes floatOne{to{transform:translate(-24px,35px) scale(1.08)}}
+@keyframes floatTwo{to{transform:translate(30px,-28px) scale(.92)}}
+@keyframes particleDrift{0%,100%{transform:translate(0,0) scale(.7);opacity:.2}50%{transform:translate(20px,-34px) scale(1.5);opacity:.8}}
+@keyframes signalFlow{to{stroke-dashoffset:-340}}
+@keyframes chartPulse{to{opacity:.42;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.orb,.screen.active>*,.paper,.tile,.role-card,.ambient-particles i{animation:none!important;transform:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
+<div class="orb one" aria-hidden="true"></div><div class="orb two" aria-hidden="true"></div><svg class="data-backdrop" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#9fe2b2" stroke-width="2"><path class="signal-line" d="M0 530h190l24-12 22 14 25-32 31 56 26-28 25 2h220l28-12 22 14 24-36 32 61 24-27 28 0h210l24-12 24 15 26-37 31 62 25-28 26 0h210"/><path d="M130 205h240M130 235h170M930 190h260M930 220h190M980 700h250M980 730h180M150 700h190"/></g><g fill="#a5dda9"><circle cx="130" cy="205" r="5"/><circle cx="370" cy="235" r="4"/><circle cx="930" cy="190" r="5"/><circle cx="1190" cy="220" r="4"/><circle cx="980" cy="700" r="5"/><circle cx="1230" cy="730" r="4"/></g><g fill="none" stroke="#66c6bd" stroke-width="2"><path d="M1100 340v110m35-165v165m35-120v120m35-210v210m35-135v135"/><path d="M110 390h90l28-27 32 52 28-68 30 88 34-48h120m370-20h85l25-24 24 44 31-60 29 74 28-34h140"/></g></svg><div class="ambient-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
 <header class="topbar"><div class="brand">LCD <small>FUNDACIÓN PROGRESO Y SALUD</small></div><button id="home" class="icon-button" type="button" aria-label="Volver al inicio"><i class="fa fa-home"></i></button><div class="progress" id="progress" aria-label="Progreso"></div><span class="count" id="count" aria-live="polite">LCD · 2026</span><button id="sound" class="icon-button" type="button" aria-label="Silenciar música"><i class="fa fa-volume-up"></i></button></header>
 <main class="stage" id="stage">
 <section class="slide cover active" data-name="Inicio"><div class="slide-content"><div class="kicker">Laboratorio de Ciencia de Datos · FPS</div><h1 class="hero">Datos de salud.<br><em>Decisiones con más evidencia.</em></h1><p class="lead">Un año de ciencia de datos, investigación clínica e innovación en salud.</p><div class="actions"><button class="button" data-next type="button">Entrar <i class="fa fa-arrow-right"></i></button></div><div class="swipe-demo"><div class="swipe-track"><i class="fa fa-hand-pointer-o swipe-finger"></i></div><i class="fa fa-arrow-right swipe-arrow"></i><span>Desliza para avanzar</span></div></div></section>
