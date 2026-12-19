@@ -436,7 +436,7 @@ FPDomh4jHJjwIzPRJeIAMwAuF7v4VNqSF1MLAuiaClAR6u0ZATYO
   stage.insertBefore(labSlide, document.getElementById('papers'));
   const impactSlide = document.createElement('section');
   impactSlide.className = 'screen lcd-impact'; impactSlide.id = 'lcd-impact'; impactSlide.dataset.page = 'lcd-impact'; impactSlide.hidden = true; impactSlide.setAttribute('aria-labelledby','impact-title');
-  impactSlide.innerHTML = '<div class="kicker">03 · El valor del LCD</div><h2 class="title" id="impact-title">No es solo analizar datos.<br><em>Es abrir nuevas posibilidades.</em></h2><p class="sub">Ciencia de datos e inteligencia artificial conectadas con problemas reales de la práctica clínica y la gestión sanitaria.</p><div class="pillar-grid"><article class="pillar"><b>01 · GENERAR</b><strong>Conocimiento clínico</strong><p>Investigación colaborativa y repositorios que impulsan ciencia abierta.</p></article><article class="pillar"><b>02 · EVALUAR</b><strong>IA en salud</strong><p>Validación de algoritmos para comprobar su rendimiento en nuevos entornos.</p></article><article class="pillar"><b>03 · APOYAR</b><strong>Decisiones clínicas</strong><p>Herramientas diseñadas por equipos de ingeniería, clínica y gestión.</p></article></div><div class="impact-metric"><strong>08</strong><span>papers publicados en 2026 · <b>una muestra del trabajo del LCD</b></span></div><div class="actions"><button class="action" type="button" data-next>Ver el Wrapped 2026 <span aria-hidden="true"><i class="fa fa-arrow-right" aria-hidden="true"></i></span></button></div>';
+  impactSlide.innerHTML = '<div class="kicker">03 · El valor del LCD</div><h2 class="title" id="impact-title">No es solo analizar datos.<br><em>Es abrir nuevas posibilidades.</em></h2><p class="sub">Ciencia de datos e inteligencia artificial conectadas con problemas reales de la práctica clínica y la gestión sanitaria.</p><div class="pillar-grid"><article class="pillar"><b>01 · GENERAR</b><strong>Conocimiento clínico</strong><p>Investigación colaborativa y repositorios que impulsan ciencia abierta.</p></article><article class="pillar"><b>02 · EVALUAR</b><strong>IA en salud</strong><p>Validación de algoritmos para comprobar su rendimiento en nuevos entornos.</p></article><article class="pillar"><b>03 · APOYAR</b><strong>Decisiones clínicas</strong><p>Herramientas diseñadas por equipos de ingeniería, clínica y gestión.</p></article></div><div class="impact-metric"><strong>08</strong><span>papers publicados en 2026 · <b>una muestra del trabajo del LCD</b></span></div><div class="actions"><button class="action" type="button" data-next>Explorar el año 2026 <span aria-hidden="true"><i class="fa fa-arrow-right" aria-hidden="true"></i></span></button></div>';
   stage.insertBefore(impactSlide, document.getElementById('papers'));
   const paperScreen = document.getElementById('papers');
   const paperCards = Array.from(paperScreen.querySelectorAll('.paper'));
@@ -447,8 +447,8 @@ FPDomh4jHJjwIzPRJeIAMwAuF7v4VNqSF1MLAuiaClAR6u0ZATYO
     screen.id = pageNo === 0 ? 'papers' : 'paper-page-' + (pageNo + 1);
     screen.dataset.page = 'papers-' + (pageNo + 1);
     screen.setAttribute('aria-labelledby', 'paper-title-' + (pageNo + 1));
-    if (pageNo > 0) { screen.hidden = true; stage.insertBefore(screen, document.getElementById('applications')); }
-    screen.innerHTML = '<div class="paper-slide"><div class="paper-heading"><div class="kicker">04 · Producción científica · página ' + (pageNo + 1) + ' / ' + totalPaperPages + '</div><h2 class="title" id="paper-title-' + (pageNo + 1) + '">Investigación conectada con la práctica</h2><div class="paper-index">' + String(pageNo + 1).padStart(2,'0') + '<small> / 0' + totalPaperPages + '</small></div><p class="sub">Dos trabajos. Área clínica, método y autores. Pulsa cada uno para conocer su aportación a la ciudadanía.</p></div><div class="paper-pair"></div></div><div class="navrow"><span class="hint">Desliza para cambiar de página · toca un paper para abrirlo</span><button class="action secondary" type="button" data-next>Continuar <i class="fa fa-arrow-right" aria-hidden="true"></i></button></div>';
+    if (pageNo > 0) { screen.hidden = true; stage.appendChild(screen); }
+    screen.innerHTML = '<div class="paper-slide"><div class="paper-heading"><div class="kicker">PUBLICACIONES 2026 · página ' + (pageNo + 1) + ' / ' + totalPaperPages + '</div><h2 class="title" id="paper-title-' + (pageNo + 1) + '">Investigación conectada con la práctica</h2><div class="paper-index">' + String(pageNo + 1).padStart(2,'0') + '<small> / 0' + totalPaperPages + '</small></div><p class="sub">Dos trabajos. Área clínica, método y autores. Pulsa cada uno para conocer su aportación a la ciudadanía.</p></div><div class="paper-pair"></div></div><div class="navrow"><span class="hint">Desliza para cambiar de página · toca un paper para abrirlo</span><button class="action secondary" type="button" data-next>Continuar <i class="fa fa-arrow-right" aria-hidden="true"></i></button></div>';
     paperCards.slice(offset, offset + 2).forEach(card => screen.querySelector('.paper-pair').appendChild(card));
   }
   const clinicalScreen = document.getElementById('clinical');
@@ -460,6 +460,10 @@ FPDomh4jHJjwIzPRJeIAMwAuF7v4VNqSF1MLAuiaClAR6u0ZATYO
     clinicalScreen.querySelector('.footnote').remove();
     stage.insertBefore(followup, document.getElementById('development'));
   }
+  // El Wrapped cuenta primero el trabajo del LCD; las publicaciones llegan después.
+  const paperScreens = Array.from(stage.querySelectorAll('.paper-screen'));
+  const development = document.getElementById('development');
+  paperScreens.forEach(screen => stage.insertBefore(screen, development));
   const screens = Array.from(document.querySelectorAll('.screen'));
   const progressTrack = document.getElementById('progress');
   const count = document.getElementById('count');
