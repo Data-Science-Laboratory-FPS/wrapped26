@@ -28,6 +28,10 @@
 .lcd-work-grid p{font-size:clamp(16px,1.6vw,20px);line-height:1.45;color:#e5f0e7;margin:0;}
 .lcd-work .actions{margin-top:24px;}
 @media(max-width:700px){.lcd-work-grid{grid-template-columns:1fr;gap:9px}.lcd-work-grid article{min-height:0;padding:14px 16px 14px 58px}.lcd-work-grid article>.fa{position:absolute;left:16px;top:19px;font-size:25px}.lcd-work-grid h3{font-size:19px;margin:0 0 5px}.lcd-work-grid p{font-size:15px;line-height:1.32}.lcd-work-grid article>span{right:12px;top:10px;font-size:10px}.lcd-work>.title{font-size:clamp(27px,7vw,38px)!important;margin:8px 0 16px!important}.lab-overview .lcd-intro-copy{padding:10px}.lab-overview .hero-title{font-size:clamp(37px,10vw,54px)!important}.lab-overview .role-lead{font-size:clamp(19px,5vw,23px)!important;line-height:1.42!important}.lcd-intro-mark{margin-top:22px}}
+
+.cover-welcome{width:min(100%,1080px);margin:auto;padding:clamp(20px,5vw,64px)}
+.cover-welcome .hero-title{font-size:clamp(42px,8vw,100px);line-height:.98}
+.cover-welcome .role-lead{font-size:clamp(20px,2.4vw,30px);line-height:1.4;max-width:760px;margin-top:24px}
 </style>
 </head>
 <body>
@@ -37,7 +41,7 @@
   <div class="brand">LCD <span>Fundación Progreso y Salud</span></div>
   <button class="home-toggle" id="home-toggle" type="button" aria-label="Volver al inicio" title="Volver al inicio"><i class="fa fa-home" aria-hidden="true"></i></button>
   <div class="progress" id="progress" aria-label="Progreso del Wrapped"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-  <div class="count" id="count" aria-live="polite">2026</div><button class="help-toggle" id="help-toggle" type="button" aria-label="Cómo funciona" title="Cómo funciona"><i class="fa fa-question-circle" aria-hidden="true"></i></button><button class="sound-toggle" id="sound-toggle" type="button" aria-label="Silenciar sonido" title="Silenciar o activar sonido"><i class="fa fa-volume-up" aria-hidden="true"></i></button>
+  <div class="count" id="count" aria-live="polite">2026</div><button class="sound-toggle" id="sound-toggle" type="button" aria-label="Silenciar sonido" title="Silenciar o activar sonido"><i class="fa fa-volume-up" aria-hidden="true"></i></button>
 </header>
 <main class="stage" id="stage" aria-live="polite">
 <section class="screen active cover" id="cover" data-page="cover" aria-labelledby="cover-title">
@@ -429,7 +433,7 @@ HGv5CCzdGdOrDg/prf9EGdTvoC69IjX3VZIXNNv8fqwaV2kCo8xObkgJfd24
 KhTC6j4hZRxX8bQ0Mic8+N2NWzlR/JqnGleaA4zE53OLB/XVmMqVDDzildmk
 FPDomh4jHJjwIzPRJeIAMwAuF7v4VNqSF1MLAuiaClAR6u0ZATYO
 "></audio>
-<dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title"><button class="help-close" id="help-close" type="button" aria-label="Cerrar"><i class="fa fa-times" aria-hidden="true"></i></button><h2 id="help-title">Cómo funciona</h2><ul><li>Cada página ocupa una pantalla. Desliza a la izquierda para avanzar y a la derecha para volver.</li><li>También puedes usar las flechas del teclado o los botones de navegación.</li><li>Pulsa una publicación para ver qué puede aportar a la ciudadanía y abrir su referencia.</li><li>La música empieza al iniciar el recorrido. Usa el icono del altavoz para silenciarla o reactivarla. Pista: <a href="https://pixabay.com/music/corporate-futuristic-science-medicine-technology-glitch-236372/" target="_blank" rel="noopener">Futuristic Science Medicine Technology Glitch, PeterKolaiko</a>.</li></ul></dialog>
+
 <dialog class="paper-dialog" id="paper-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><div class="dialog-top"><div><div class="method-note" id="dialog-method"></div><h2 id="dialog-title"></h2></div><button class="close" type="button" id="dialog-close" aria-label="Cerrar">×</button></div><div id="dialog-copy"></div><p style="margin:16px 0 0"><a id="dialog-link" href="#" target="_blank" rel="noopener">Leer publicación ↗</a></p></div></dialog>
 <div class="sr-only" id="announce" aria-live="polite"></div>
 </div>
@@ -445,9 +449,8 @@ FPDomh4jHJjwIzPRJeIAMwAuF7v4VNqSF1MLAuiaClAR6u0ZATYO
 (() => {
   const stage = document.getElementById('stage');
   const cover = document.getElementById('cover');
-  cover.classList.add('tutorial-screen');
   cover.setAttribute('aria-labelledby','cover-title');
-  cover.innerHTML = '<div class="tour-content"><div class="tour-copy"><div class="kicker">LCD FPS · 2026</div><h1 class="hero-title" id="cover-title"><span class="lcd">Datos de salud.</span><br>Decisiones con más evidencia.</h1><p class="role-lead">El Laboratorio de Ciencia de Datos convierte el uso colaborativo de datos del sistema sanitario en investigación, IA evaluada y apoyo a la práctica clínica.</p><div class="actions"><button class="action" type="button" data-next>Desliza para empezar <span aria-hidden="true"><i class="fa fa-arrow-right" aria-hidden="true"></i></span></button></div></div><div class="tour-visual"><div class="swipe-gesture" aria-hidden="true"><div class="swipe-track"><i class="fa fa-hand-pointer-o swipe-icon swipe-pointer" aria-hidden="true"></i><i class="fa fa-mouse-pointer swipe-icon swipe-mouse" aria-hidden="true"></i></div><div class="swipe-arrow" aria-hidden="true"><i class="fa fa-arrow-right" aria-hidden="true"></i></div><p>Desliza para avanzar</p></div></div></div>';
+  cover.innerHTML = '<div class="cover-welcome"><div class="kicker">LCD FPS · 2026</div><h1 class="hero-title" id="cover-title"><span class="lcd">Datos de salud.</span><br>Decisiones con más evidencia.</h1><p class="role-lead">Un año de ciencia de datos, investigación clínica e innovación en salud.</p><div class="actions"><button class="action" type="button" data-next>Entrar <i class="fa fa-arrow-right" aria-hidden="true"></i></button></div></div>';
   const labSlide = document.createElement('section');
   labSlide.className = 'screen scrollable lab-overview';
   labSlide.id = 'lab-overview'; labSlide.dataset.page = 'lcd-overview'; labSlide.hidden = true; labSlide.setAttribute('aria-labelledby','lab-title');
@@ -455,7 +458,7 @@ FPDomh4jHJjwIzPRJeIAMwAuF7v4VNqSF1MLAuiaClAR6u0ZATYO
   stage.insertBefore(labSlide, document.getElementById('papers'));
   const lcdWorkSlide = document.createElement('section');
   lcdWorkSlide.className = 'screen lcd-work'; lcdWorkSlide.id = 'lcd-work'; lcdWorkSlide.dataset.page = 'lcd-work'; lcdWorkSlide.hidden = true; lcdWorkSlide.setAttribute('aria-labelledby','lcd-work-title');
-  lcdWorkSlide.innerHTML = '<div class="kicker">CÓMO TRABAJAMOS · LCD FPS</div><h2 class="title" id="lcd-work-title">Tres maneras de llevar los datos <em>a la práctica.</em></h2><div class="lcd-work-grid"><article><span>01</span><i class="fa fa-lightbulb-o" aria-hidden="true"></i><h3>Generar conocimiento</h3><p>Resolver preguntas clínicas con ciencia de datos e inteligencia artificial, en colaboración con profesionales.</p></article><article><span>02</span><i class="fa fa-check-circle" aria-hidden="true"></i><h3>Evaluar soluciones</h3><p>Validar algoritmos y herramientas de IA para conocer su utilidad en salud.</p></article><article><span>03</span><i class="fa fa-stethoscope" aria-hidden="true"></i><h3>Apoyar decisiones</h3><p>Diseñar herramientas con equipos clínicos, técnicos y gestores para necesidades reales.</p></article></div><div class="actions"><button class="action" type="button" data-next>Empezar el Wrapped 2026 <i class="fa fa-arrow-right" aria-hidden="true"></i></button></div>';
+  lcdWorkSlide.innerHTML = '<div class="kicker">LÍNEAS DE TRABAJO · LCD FPS</div><h2 class="title" id="lcd-work-title">Tres maneras de llevar los datos <em>a la práctica.</em></h2><div class="lcd-work-grid"><article><span>01</span><i class="fa fa-lightbulb-o" aria-hidden="true"></i><h3>Generar conocimiento</h3><p>Resolver preguntas clínicas con ciencia de datos e inteligencia artificial, en colaboración con profesionales.</p></article><article><span>02</span><i class="fa fa-check-circle" aria-hidden="true"></i><h3>Evaluar soluciones</h3><p>Validar algoritmos y herramientas de IA para conocer su utilidad en salud.</p></article><article><span>03</span><i class="fa fa-stethoscope" aria-hidden="true"></i><h3>Apoyar decisiones</h3><p>Diseñar herramientas con equipos clínicos, técnicos y gestores para necesidades reales.</p></article></div><div class="actions"><button class="action" type="button" data-next>Empezar el Wrapped 2026 <i class="fa fa-arrow-right" aria-hidden="true"></i></button></div>';
   stage.insertBefore(lcdWorkSlide, document.getElementById('papers'));
   const impactSlide = document.createElement('section');
   impactSlide.className = 'screen lcd-impact'; impactSlide.id = 'lcd-impact'; impactSlide.dataset.page = 'lcd-impact'; impactSlide.hidden = true; impactSlide.setAttribute('aria-labelledby','impact-title');
@@ -499,11 +502,8 @@ FPDomh4jHJjwIzPRJeIAMwAuF7v4VNqSF1MLAuiaClAR6u0ZATYO
   const transitionAudio = document.getElementById('transition-audio');
   const backgroundMusic = document.getElementById('background-music');
   const soundToggle = document.getElementById('sound-toggle');
-  const helpDialog = document.getElementById('help-dialog');
-  document.getElementById('home-toggle').addEventListener('click', () => { if(current!==0) show(0); else { window.scrollTo(0,0); screens[0].scrollTop=0; } });
-  document.getElementById('help-toggle').addEventListener('click', () => helpDialog.showModal());
-  document.getElementById('help-close').addEventListener('click', () => helpDialog.close());
-  helpDialog.addEventListener('click', event => { if (event.target === helpDialog) helpDialog.close(); });
+  document.getElementById('home-toggle').addEventListener('click', () => show(0));
+  screens.forEach((screen,index) => { screen.hidden = index !== 0; screen.classList.toggle('active', index === 0); });
   function startAudio(playEffect = true) {
     if (!audioEnabled) return;
     if (backgroundMusic && !musicStarted) {
@@ -604,13 +604,13 @@ FPDomh4jHJjwIzPRJeIAMwAuF7v4VNqSF1MLAuiaClAR6u0ZATYO
     const back = document.createElement('button'); back.className = 'action secondary nav-back'; back.type = 'button'; back.innerHTML = '<i class="fa fa-arrow-left" aria-hidden="true"></i>'; back.setAttribute('aria-label','Slide anterior'); back.title = 'Slide anterior';
     back.addEventListener('click', () => show(current - 1)); row.insertBefore(back,row.firstChild);
   });
-  document.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click', () => show(current + 1)));
+  document.querySelectorAll('[data-next]').forEach(button => button.addEventListener('click', () => { const from=screens.indexOf(button.closest('.screen')); show(from>=0?from+1:current+1); }));
   document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => {
     const target = screens.findIndex(screen => screen.dataset.page === button.dataset.go);
     if (target >= 0) show(target);
   }));
   document.addEventListener('keydown', event => {
-    if (dialog.open || helpDialog.open) { if (event.key === 'Escape') { dialog.close(); helpDialog.close(); } return; }
+    if (dialog.open) { if (event.key === 'Escape') dialog.close(); return; }
     if (event.key === 'ArrowRight' || event.key === 'PageDown') { event.preventDefault(); show(current + 1); }
     if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); show(current - 1); }
     if (event.key === 'Home') show(0);
@@ -639,9 +639,10 @@ FPDomh4jHJjwIzPRJeIAMwAuF7v4VNqSF1MLAuiaClAR6u0ZATYO
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   let pointerStart=null,touchStart=null,suppressGestureClickUntil=0;
   function handleHorizontalSwipe(dx,dy){
-    if(Math.abs(dx)<=65||Math.abs(dx)<=Math.abs(dy)*1.25||dialog.open||helpDialog.open)return;
+    if(Math.abs(dx)<=65||Math.abs(dx)<=Math.abs(dy)*1.25||dialog.open)return;
     suppressGestureClickUntil=performance.now()+450;
-    show(current+(dx>0?1:-1));
+    const active=screens.findIndex(screen=>screen.classList.contains('active')&&!screen.hidden);
+    show((active>=0?active:current)+(dx>0?1:-1));
   }
   document.addEventListener('click',event=>{
     if(event.detail>0&&performance.now()<suppressGestureClickUntil&&event.target.closest('button,a')){
@@ -649,7 +650,7 @@ FPDomh4jHJjwIzPRJeIAMwAuF7v4VNqSF1MLAuiaClAR6u0ZATYO
     }
   },true);
   stage.addEventListener('pointerdown',event=>{
-    if(event.pointerType==='touch'||event.isPrimary===false||dialog.open||helpDialog.open)return;
+    if(event.pointerType==='touch'||event.isPrimary===false||dialog.open)return;
     pointerStart={x:event.clientX,y:event.clientY,id:event.pointerId};
   });
   stage.addEventListener('pointerup',event=>{
@@ -659,7 +660,7 @@ FPDomh4jHJjwIzPRJeIAMwAuF7v4VNqSF1MLAuiaClAR6u0ZATYO
   });
   stage.addEventListener('pointercancel',()=>{pointerStart=null;});
   stage.addEventListener('touchstart',event=>{
-    if(event.touches.length!==1||dialog.open||helpDialog.open){touchStart=null;return;}
+    if(event.touches.length!==1||dialog.open){touchStart=null;return;}
     const point=event.touches[0];touchStart={x:point.clientX,y:point.clientY};
   },{passive:true});
   stage.addEventListener('touchend',event=>{
