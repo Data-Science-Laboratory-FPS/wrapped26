@@ -1,263 +1,623 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10271b">
-<title>Wrapped 2026 · Laboratorio de Ciencia de Datos FPS</title>
-<link rel="stylesheet" href="assets/fontawesome/font-awesome.css">
-<link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css">
-<style>
-:root{color-scheme:dark;--ink:#ffffff;--muted:#d8e6db;--bg:#10271b;--panel:#173b29;--line:#ffffff30;--pink:#72c783;--orange:#a7d7a7;--cyan:#66c6bd;--violet:#9bca9f;--lime:#a5dda9;--shadow:0 24px 70px #07150dcc;--green:#368f3f;--deep:#10271b;--mint:#66c6bd;--teal:#66c6bd;--paper:#173b29;--white:#fff;--top:64px}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{overflow:hidden;background:var(--deep);color:var(--white);font:500 16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.app{height:100vh;height:100dvh;display:grid;grid-template-rows:var(--top) 1fr;overflow:hidden;background:radial-gradient(ellipse at 9% 8%,#368f3f66 0,transparent 36%),radial-gradient(ellipse at 92% 78%,#00707866 0,transparent 38%),linear-gradient(145deg,#10271b,#142b20 60%,#0d2928)}
-.topbar{z-index:5;display:flex;align-items:center;gap:12px;padding:0 clamp(14px,4vw,48px);border-bottom:1px solid #ffffff20}.brand{font-weight:900;letter-spacing:.13em;font-size:12px;white-space:nowrap}.brand small{display:block;color:var(--mint);font-size:9px;letter-spacing:.17em}.progress{display:flex;gap:4px;flex:1;max-width:620px;margin:0 auto}.progress span{height:4px;border-radius:4px;background:#ffffff35;overflow:hidden;flex:1}.progress b{display:block;height:100%;width:0;background:var(--lime);transition:width .25s}.count{min-width:50px;text-align:right;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.icon-button{width:38px;height:38px;border:1px solid #ffffff45;border-radius:50%;color:#fff;background:#ffffff12;cursor:pointer}.icon-button:hover{background:#ffffff2b}.stage{position:relative;overflow:hidden;touch-action:pan-y;perspective:1200px}.slide{position:absolute;inset:0;display:none;overflow-y:auto;overscroll-behavior:contain;padding:clamp(20px,4vh,44px) clamp(18px,6vw,84px) 24px;align-items:center;justify-content:center;transform-origin:50% 50%;backface-visibility:hidden}.slide[hidden]{display:none!important}.slide.active{display:flex;flex-direction:column;animation:arrive .42s cubic-bezier(.2,.8,.2,1) both}.slide>*{width:min(100%,1120px)}.slide-content{width:min(100%,1120px);margin:auto}.kicker{color:var(--mint);font-size:clamp(10px,1.3vw,13px);font-weight:850;letter-spacing:.17em;text-transform:uppercase;margin-bottom:12px}.hero{font-size:clamp(42px,8.5vw,102px);line-height:.96;letter-spacing:-.065em;font-weight:950;margin:0;max-width:1000px}.hero em,.title em{font-style:normal;color:var(--lime)}.title{font-size:clamp(31px,5.5vw,64px);line-height:1.02;letter-spacing:-.05em;margin:0 0 14px;font-weight:900}.lead{font-size:clamp(18px,2.4vw,29px);line-height:1.42;max-width:850px;color:#e8f3ec;margin:22px 0 0}.sub{color:var(--muted);font-size:clamp(15px,1.7vw,20px);line-height:1.5;max-width:850px;margin:0 0 22px}.eyebrow{color:var(--mint);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:850}.actions{display:flex;align-items:center;gap:10px;margin-top:24px}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border:0;border-radius:99px;background:var(--lime);color:#163322;font-weight:850;cursor:pointer}.button.secondary{color:white;background:#ffffff12;border:1px solid #ffffff50}.button:hover{filter:brightness(1.08);transform:translateY(-1px)}.navrow{width:min(100%,1120px);display:flex;align-items:center;gap:10px;margin:22px auto 0}.navrow .hint{color:#d8e8dd;font-size:12px;flex:1}.navrow .button{min-width:44px}.swipe-demo{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:30px;color:var(--mint);font-weight:800}.swipe-track{height:54px;width:180px;position:relative;border:1px solid #ffffff38;border-radius:99px;background:#ffffff0b;display:flex;align-items:center;padding:0 14px}.swipe-track:before{content:"";position:absolute;left:25px;right:24px;height:2px;background:linear-gradient(90deg,#ffffff30,var(--lime))}.swipe-finger{position:absolute;left:18px;z-index:1;font-size:27px;color:var(--lime);filter:drop-shadow(0 0 9px #d5ec6270);animation:swipe 1.65s ease-in-out infinite}.swipe-arrow{font-size:22px;color:var(--lime)}@keyframes swipe{0%,10%{transform:translateX(0);opacity:0}20%{opacity:1}72%{transform:translateX(112px);opacity:1}88%,100%{transform:translateX(112px);opacity:0}}@keyframes arrive{from{opacity:.55;transform:translateX(3vw) rotateY(-5deg) scale(.99)}to{opacity:1;transform:none}}
-.intro-mark{display:flex;gap:14px;align-items:center;color:var(--mint);margin-top:24px;font-size:clamp(14px,1.6vw,19px)}.intro-mark .fa{font-size:28px;color:var(--lime)}.three,.two,.grid{display:grid;gap:14px}.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}.card{position:relative;border:1px solid #ffffff35;background:linear-gradient(145deg,#ffffff1c,#ffffff08);border-radius:20px;padding:clamp(17px,2.4vw,28px);min-width:0}.card .fa{font-size:clamp(24px,3vw,36px);color:var(--lime)}.card h3{font-size:clamp(18px,2vw,25px);line-height:1.1;margin:13px 0 8px}.card p{font-size:clamp(14px,1.5vw,18px);line-height:1.45;color:#e0ece4;margin:0}.card .index{position:absolute;right:16px;top:12px;color:var(--mint);font-size:11px;font-weight:900;letter-spacing:.12em}.metric-row{display:flex;align-items:baseline;gap:12px;margin-top:20px}.metric-row strong{font-size:clamp(42px,7vw,72px);line-height:.9;color:var(--lime);font-variant-numeric:tabular-nums}.metric-row span{color:#e4efe7;font-size:clamp(14px,1.8vw,20px)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.chip{padding:7px 12px;border:1px solid #ffffff36;border-radius:50px;background:#ffffff0d;font-size:12px;font-weight:750}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}.project{padding:16px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff2d}.project b{display:block;color:var(--lime);font-size:19px;margin-bottom:6px}.project span{font-size:13px;color:#e3efe6}.papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.paper{min-height:185px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;color:#fff;cursor:pointer}.paper:hover{border-color:var(--lime);transform:translateY(-2px)}.paper .area{color:var(--mint);font-size:10px;text-transform:uppercase;font-weight:850;letter-spacing:.1em}.paper h3{font-size:clamp(17px,2vw,24px);margin:10px 0;line-height:1.15}.paper .method{font-size:12px;color:#d4e8d9;margin-top:auto}.paper .journal{font-size:12px;color:var(--lime);font-weight:850;margin-top:12px}.paper .authors{font-size:11px;line-height:1.4;color:#dbe8df;margin-top:5px}.citizen{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff2c;color:#e9f4ec;font-size:13px;line-height:1.45}.paper-url{color:var(--lime);font-weight:750;font-size:11px;text-decoration:none;margin-top:8px}.paper-url:hover{text-decoration:underline}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.list{padding:0;margin:0;list-style:none;display:grid;gap:9px}.list li{position:relative;padding-left:22px;color:#e4eee6;font-size:clamp(14px,1.45vw,17px)}.list li:before{content:"✓";position:absolute;left:0;color:var(--lime);font-weight:900}.endline{font-size:clamp(32px,6vw,70px);font-weight:900;line-height:1.04;letter-spacing:-.04em}#music{display:none}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:700px){:root{--top:56px}.topbar{gap:7px}.brand{font-size:10px}.brand small{font-size:8px}.icon-button{width:34px;height:34px}.progress{gap:2px}.count{min-width:42px;font-size:10px}.slide{padding:14px 16px 14px;justify-content:flex-start}.slide-content{margin:auto 0}.three{grid-template-columns:1fr;gap:8px;margin-top:14px}.three .card{padding:12px 14px 12px 52px}.three .card>.fa{position:absolute;left:15px;top:15px;font-size:22px}.three .card h3{font-size:17px;margin:0 0 4px}.three .card p{font-size:13px;line-height:1.35}.three .card .index{right:10px;top:7px;font-size:9px}.two,.cols{grid-template-columns:1fr;gap:9px;margin-top:12px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.project{padding:12px}.project b{font-size:16px}.project span{font-size:12px}.papers{grid-template-columns:1fr;gap:8px;margin-top:10px}.paper{min-height:0;padding:13px}.paper h3{font-size:17px;margin:6px 0}.paper .authors{font-size:10px}.paper .citizen{font-size:12px}.metric-row{margin-top:12px}.metric-row strong{font-size:44px}.navrow{margin-top:auto;padding-top:12px}.navrow .hint{font-size:10px}.button{min-height:40px;padding:9px 14px;font-size:14px}.swipe-demo{margin-top:22px;gap:9px;font-size:13px}.swipe-track{width:150px;height:46px}.swipe-finger{font-size:23px}.swipe-arrow{font-size:18px}.slide .kicker{margin-bottom:8px}.slide .sub{margin-bottom:12px}.card{padding:14px}.cover .slide-content{margin:auto 0}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-
-/* Slide 7 · clinical themes: revive the layered LCD tile look and give each icon a clear visual role. */
-.clinical-grid{align-items:stretch;}
-.clinical-card{isolation:isolate;overflow:hidden;min-height:230px;padding:22px;background:linear-gradient(145deg,#ffffff1b,#ffffff08);border:1px solid #ffffff2a;transition:transform .28s,border-color .28s,box-shadow .28s;}
-.clinical-card:before{content:"";position:absolute;z-index:-1;width:150px;height:150px;right:-58px;top:-60px;border-radius:50%;background:var(--accent);filter:blur(42px);opacity:.2;transition:opacity .28s,transform .28s;}
-.clinical-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent),white 30%);box-shadow:0 18px 38px #031f174f;}
-.clinical-card:hover:before{opacity:.42;transform:scale(1.18);}
-.clinical-icon{position:relative;display:grid;place-items:center;width:60px;height:60px;margin-bottom:17px;border-radius:18px;border:1px solid color-mix(in srgb,var(--accent),white 28%);background:linear-gradient(145deg,color-mix(in srgb,var(--accent),transparent 82%),#ffffff08);box-shadow:inset 0 1px #ffffff30,0 8px 22px color-mix(in srgb,var(--accent),transparent 86%);}
-.clinical-icon:after{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--accent),transparent 72%);border-radius:13px;}
-.clinical-svg{width:34px;height:34px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--accent),transparent 38%));}
-.clinical-label{display:block;color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.14em;line-height:1.25;margin-bottom:8px;}
-.clinical-card h3{font-size:clamp(17px,1.8vw,22px);margin:0 0 8px;}
-.clinical-card p{font-size:13px;line-height:1.45;color:#dceae0;}
-@media(max-width:700px){.clinical-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.clinical-card{min-height:175px;padding:13px}.clinical-icon{width:44px;height:44px;border-radius:14px;margin-bottom:10px}.clinical-icon:after{inset:4px;border-radius:10px}.clinical-svg{width:27px;height:27px}.clinical-label{font-size:8px;margin-bottom:5px;letter-spacing:.09em}.clinical-card h3{font-size:15px;line-height:1.15;margin-bottom:5px}.clinical-card p{font-size:11px;line-height:1.32}}
-
-/* Restored LCD FPS theme from the version two commits back. */
-.clinical-card:before{display:none;}
-.clinical-card:after{content:"";position:absolute;z-index:-1;width:100px;height:100px;border-radius:50%;right:-35px;bottom:-50px;background:var(--accent);filter:blur(2px);opacity:.22;animation:tileFloat 8s ease-in-out infinite;}
-.clinical-card:nth-child(2n):after{animation-delay:-4s;}
-@keyframes tileFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-
-.app{position:relative;isolation:isolate}.orb{z-index:0}.stage{z-index:1}
-.orb{position:absolute;pointer-events:none;border-radius:50%;filter:blur(1px);opacity:.72}
-.orb.one{width:280px;height:280px;right:-110px;top:17%;background:radial-gradient(circle at 35% 35%,#a7d7a7,#007932 58%,transparent 72%)}
-.orb.two{width:200px;height:200px;left:-95px;bottom:8%;background:radial-gradient(circle at 60% 40%,#66c6bd,#368f3f 65%,transparent 76%)}
-.data-backdrop{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.10}
-.data-backdrop .signal-line{stroke-dasharray:20 14;animation:signalFlow 14s linear infinite}
-.data-backdrop g:last-child{animation:chartPulse 8s ease-in-out infinite alternate}
-.ambient-particles{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.ambient-particles i{position:absolute;width:4px;height:4px;border-radius:50%;background:#c9f3cf;opacity:.5;box-shadow:0 0 15px #8bd89a;animation:particleDrift 12s ease-in-out infinite}
-.ambient-particles i:nth-child(1){left:12%;top:24%;animation-delay:-2s}
-.ambient-particles i:nth-child(2){left:28%;top:76%;animation-delay:-7s}
-.ambient-particles i:nth-child(3){left:43%;top:14%;animation-delay:-4s}
-.ambient-particles i:nth-child(4){left:57%;top:62%;animation-delay:-9s}
-.ambient-particles i:nth-child(5){left:71%;top:32%;animation-delay:-1s}
-.ambient-particles i:nth-child(6){left:84%;top:76%;animation-delay:-6s}
-.ambient-particles i:nth-child(7){left:91%;top:17%;animation-delay:-3s}
-.ambient-particles i:nth-child(8){left:19%;top:51%;animation-delay:-8s}
-.ambient-particles i:nth-child(9){left:64%;top:88%;animation-delay:-5s}
-.ambient-particles i:nth-child(10){left:36%;top:91%;animation-delay:-10s}
-.ambient-particles i:nth-child(11){left:78%;top:55%;animation-delay:-11s}
-.ambient-particles i:nth-child(12){left:49%;top:39%;animation-delay:-6s}
-@keyframes floatOne{to{transform:translate(-24px,35px) scale(1.08)}}
-@keyframes floatTwo{to{transform:translate(30px,-28px) scale(.92)}}
-@keyframes particleDrift{0%,100%{transform:translate(0,0) scale(.7);opacity:.2}50%{transform:translate(20px,-34px) scale(1.5);opacity:.8}}
-@keyframes signalFlow{to{stroke-dashoffset:-340}}
-@keyframes chartPulse{to{opacity:.42;transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){.orb,.screen.active>*,.paper,.tile,.role-card,.ambient-particles i{animation:none!important;transform:none!important}}
-.intro-detail{font-size:clamp(17px,2vw,23px);line-height:1.55;max-width:900px;margin-top:18px}.cover .swipe-demo{max-width:820px;justify-content:flex-start}.cover .swipe-demo span{font-size:clamp(14px,1.7vw,19px);line-height:1.3}.cover .actions{margin-top:16px}@media(max-width:700px){.cover .swipe-demo{flex-wrap:wrap;gap:8px;margin-top:18px}.cover .swipe-demo span{flex-basis:100%;font-size:14px}.intro-detail{font-size:17px;line-height:1.45;margin-top:12px}}
-.slide4-finger{display:inline-block;margin-right:6px;color:var(--lime);font-size:15px;filter:drop-shadow(0 0 7px #a5dda980);animation:slide4Swipe .95s ease-in-out infinite alternate}@keyframes slide4Swipe{from{transform:translateX(0);opacity:.65}to{transform:translateX(11px);opacity:1}}
-.cover-layout{height:100%;display:flex;flex-direction:column;justify-content:space-between}.cover-copy{margin:auto 0}.cover .swipe-demo{max-width:100%;justify-content:flex-start;margin:20px 0 0;padding:0 0 max(4px,env(safe-area-inset-bottom))}.project b a{color:inherit;text-decoration:none}.project b a:hover{text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:4px}.project b a .fa{font-size:11px;margin-left:4px;color:var(--mint)}.region-badge{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:5px 9px;border:1px solid #ffffff2b;border-radius:99px;color:var(--mint);font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}.eu-flag{font-size:16px;line-height:1}.andalusia-flag{width:20px;height:14px;border:1px solid #ffffff55;border-radius:2px;box-shadow:0 0 10px #72c78355}
-
-.review-banner{position:relative;display:grid;grid-template-columns:130px 1fr auto;align-items:center;gap:22px;margin-top:28px;padding:22px 26px;border:1px solid #a5dda966;border-radius:24px;overflow:hidden;background:linear-gradient(110deg,#ffffff1c,#ffffff08 55%,#368f3f33);box-shadow:0 20px 50px #06190f55;}
-.review-banner:after{content:"";position:absolute;inset:auto -25px -65px auto;width:190px;height:130px;border-radius:50%;background:#66c6bd55;filter:blur(40px);pointer-events:none;}
-.review-orbit{position:relative;display:grid;place-items:center;width:108px;height:108px;border:1px solid #a5dda977;border-radius:50%;background:radial-gradient(circle,#368f3f66,#ffffff08 70%);color:var(--lime);font-weight:950;font-size:30px;}
-.review-orbit:before,.review-orbit:after{content:"";position:absolute;border:1px solid #66c6bd88;border-radius:50%;inset:10px;transform:rotate(-30deg) scaleX(1.35);}
-.review-orbit:after{transform:rotate(55deg) scaleX(1.35);border-color:#72c78388;}
-.review-orbit i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:orbitDot 5s linear infinite;}
-.review-orbit i:nth-child(1){animation-delay:-1s}.review-orbit i:nth-child(2){animation-delay:-2.7s;background:var(--cyan)}.review-orbit i:nth-child(3){animation-delay:-4s;background:var(--pink)}
-@keyframes orbitDot{from{transform:rotate(0deg) translateX(61px) rotate(0deg)}to{transform:rotate(360deg) translateX(61px) rotate(-360deg)}}
-.review-copy strong{display:block;font-size:clamp(22px,3vw,34px);line-height:1.04;letter-spacing:-.03em}.review-copy span{display:block;margin-top:9px;color:#d8e6db;font-size:14px;max-width:440px}
-.category-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
-.category-ribbon span{display:flex;align-items:center;gap:12px;min-height:84px;padding:16px 18px;border:1px solid #ffffff36;border-radius:18px;background:linear-gradient(145deg,#ffffff1a,#ffffff08);font-size:clamp(14px,1.7vw,19px);font-weight:850;color:#f5fbf6}
-.category-ribbon .fa{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:#a5dda920;color:var(--lime);font-size:19px}
-@media(max-width:700px){.review-banner{grid-template-columns:76px 1fr;gap:12px;margin-top:20px;padding:14px;border-radius:18px}.review-orbit{width:72px;height:72px;font-size:21px}.review-orbit:before,.review-orbit:after{inset:7px}.review-orbit i{width:5px;height:5px}.review-copy strong{font-size:20px}.review-copy span{font-size:12px;margin-top:6px}.review-banner .button{grid-column:1/-1;width:100%}.category-ribbon{grid-template-columns:1fr;gap:8px;margin-top:16px}.category-ribbon span{min-height:54px;padding:9px 12px;font-size:15px}.category-ribbon .fa{width:34px;height:34px;flex-basis:34px;font-size:16px}}
-
-/* La guía de swipe de portada recorre una pista de ancho completo. */
-.cover .swipe-demo{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;max-width:none;margin:20px 0 0;justify-items:stretch}
-.cover .swipe-track{width:100%;max-width:none;height:58px}
-.cover .swipe-arrow{display:none}
-.cover .swipe-demo span{text-align:center}
-.cover .swipe-finger{animation:swipeWide 1.8s ease-in-out infinite}
-@keyframes swipeWide{0%,10%{left:18px;opacity:0}20%{opacity:1}72%{left:calc(100% - 48px);opacity:1}88%,100%{left:calc(100% - 48px);opacity:0}}
-.arai-banner{grid-template-columns:110px 1fr auto}
-.sponsor-badge{display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid #ffffff36;border-radius:16px;background:#ffffff0b;color:#e8f3ec;font-size:12px;line-height:1.35}
-.sponsor-badge>.fa{font-size:23px;color:var(--lime)}.sponsor-badge strong{color:var(--lime)}
-@media(max-width:700px){.arai-banner{grid-template-columns:1fr;gap:15px}.arai-banner .review-orbit{width:78px;height:78px}.sponsor-badge{width:max-content;max-width:100%}.cover .swipe-demo{flex-wrap:initial}.cover .swipe-demo span{flex-basis:auto;font-size:14px}}
-
-/* Swiper cube: one-screen slides, vertical reading, horizontal 3D navigation. */
-.stage.swiper{width:100%;height:100%;overflow:hidden;perspective:1200px;touch-action:pan-y}
-.stage.swiper>.swiper-wrapper{height:100%;align-items:stretch}
-.stage.swiper>.swiper-wrapper>.slide.swiper-slide{position:relative;inset:auto;display:flex;width:100%;height:100%;flex-shrink:0;opacity:1;animation:none!important;overflow-y:auto;backface-visibility:hidden}
-.service-grid{margin-top:22px}.service-grid .card{min-height:220px}
-.esculapio-grid{margin-top:18px}.esculapio-grid .card{min-height:230px}
-.esculapio-flow{display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px);margin:18px auto 0;color:var(--lime);font-weight:850;letter-spacing:.04em}
-.esculapio-flow span{padding:7px 12px;border:1px solid #ffffff35;border-radius:99px;background:#ffffff0b}.esculapio-flow .fa{font-size:14px;color:var(--mint)}
-.clinical-conditions{margin:12px 0 0}.papers{align-items:stretch}
-.paper-card{position:relative;min-height:255px;display:flex;flex-direction:column;gap:10px;padding:clamp(15px,2vw,23px);text-align:left}
-.paper-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.paper-card .area{color:var(--mint);font-size:10px;text-transform:uppercase;font-weight:850;letter-spacing:.1em}.paper-card .method{color:#d4e8d9;font-size:11px;text-align:right}
-.paper-card h3{font-size:clamp(18px,2vw,25px);line-height:1.16;margin:0}.paper-journal{display:flex;align-items:center;gap:8px;color:var(--lime);font-size:13px;font-weight:850}.paper-journal .fa{font-size:14px}
-.paper-card h3 a{color:inherit;text-decoration:none;text-decoration-color:var(--lime);text-underline-offset:3px}.paper-card h3 a:hover,.paper-card h3 a:focus-visible{text-decoration:underline}
-.thesis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.thesis-item{padding:13px 15px;border:1px solid #ffffff30;border-radius:15px;background:linear-gradient(145deg,#ffffff13,#ffffff07)}.thesis-item>span,.tfm-panel>div>span{display:block;color:var(--mint);font-size:9px;font-weight:850;letter-spacing:.13em}.thesis-item p{margin:5px 0 0;font-size:clamp(12px,1.3vw,15px);line-height:1.35}.tfm-panel{display:flex;align-items:flex-start;gap:12px;margin-top:10px;padding:12px 15px;border:1px solid #a5dda966;border-radius:15px;background:#a5dda90d}.tfm-panel>.fa{color:var(--lime);font-size:19px;margin-top:2px}.tfm-panel p{margin:4px 0 0;font-size:clamp(12px,1.3vw,15px);line-height:1.35}.thesis-intro{margin-bottom:0}.arai-banner .sponsor-badge{min-width:0;width:max-content;max-width:100%;padding:7px 10px;gap:6px;font-size:9px;line-height:1.25}.arai-banner .sponsor-badge>.fa{font-size:13px;color:var(--lime)}
-.paper-authors{display:flex;flex-direction:column;gap:3px;margin-top:auto}.authors-label{font-size:8px;color:var(--mint);font-weight:850;letter-spacing:.15em}.paper-card .authors{font-size:10px;line-height:1.4;color:#dbe8df}
-.paper-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid #ffffff2c}.paper-impact{min-width:0}.paper-impact>summary{list-style:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;color:#f3fbf5;font-weight:800;font-size:12px}.paper-impact>summary::-webkit-details-marker{display:none}.paper-impact>summary .fa{color:var(--lime)}.paper-card .fa{font-size:16px}.paper-card .paper-url .fa{font-size:12px}
-.paper-impact[open]{position:absolute;z-index:3;inset:12px;padding:18px;border:1px solid #a5dda9aa;border-radius:18px;background:#142b20f7;box-shadow:0 20px 55px #03150fe0;overflow:auto}.paper-impact[open]>summary{margin-bottom:10px;color:var(--lime)}.paper-card .citizen{margin:0;padding:0;border:0;font-size:14px}.paper-card .paper-url{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;margin:0;font-size:11px}
-.sponsor-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:180px;padding:13px 15px;border:1px solid #ffffff36;border-radius:16px;background:#fff;color:#123321;text-align:center}.sponsor-label{font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#234c31}.sponsor-logo-link{display:block;line-height:0}.sponsor-logo{display:block;width:min(180px,100%);height:56px;object-fit:contain}.logo-credit{font-size:8px;line-height:1.2;color:#43594a;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:700px){.service-grid .card,.esculapio-grid .card{min-height:0}.esculapio-flow{flex-wrap:wrap;gap:6px;font-size:11px}.esculapio-flow span{padding:6px 9px}.esculapio-flow .fa{font-size:11px}.paper-card{min-height:0;padding:13px;gap:7px}.paper-card h3{font-size:17px}.paper-card .method{font-size:9px}.paper-card .authors{font-size:9px}.paper-actions{padding-top:6px}.paper-card .citizen{font-size:13px}.sponsor-badge{min-width:0;width:min(100%,240px)}.sponsor-logo{width:160px}}
-
-.project-grid{gap:9px}.project{padding:13px}.project b{margin-bottom:4px}.project span{line-height:1.35}.project .region-badge{margin-top:7px;padding:4px 7px;font-size:8px}
-.paper-card .authors{font-size:11px}@media(max-width:700px){.paper-card .authors{font-size:10px}.project-grid{margin-top:12px}.project{padding:9px}.project b{font-size:14px}.project span{font-size:10px}.project .region-badge{font-size:7px;letter-spacing:.04em;margin-top:5px;padding:3px 6px}.project-grid+.navrow{padding-top:7px}.arai-banner{grid-template-columns:70px 1fr;align-items:center}.arai-banner .review-orbit{grid-column:1;grid-row:1;width:62px;height:62px}.arai-banner .review-copy{grid-column:2;grid-row:1}.arai-banner .review-orbit>.fa{position:static;width:auto;height:auto;animation:none;font-size:25px;color:var(--lime)}.arai-banner .sponsor-badge{grid-column:1/-1;grid-row:2;justify-self:center}.arai-banner .review-copy strong{font-size:18px}.arai-banner .review-copy span{font-size:11px}}
-.arai-banner .review-orbit>.fa{position:static;width:auto;height:auto;animation:none;font-size:34px;color:var(--lime)}
-
-/* Consistent right-swipe affordance on every slide; icon remains a real accessible next button. */
-.navrow .gesture-next{width:88px;height:48px;min-width:88px!important;padding:0;overflow:hidden;border:0!important;background:transparent!important;box-shadow:none!important}
-.gesture-track{position:relative;display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;padding:0 12px}
-.gesture-track:before{content:"";position:absolute;left:16px;right:15px;top:50%;height:2px;background:linear-gradient(90deg,#ffffff4a,var(--lime));transform:translateY(-50%);opacity:0;transition:opacity .16s ease}
-.stage.is-dragging .gesture-track:before{opacity:1}
-.gesture-finger{position:relative;z-index:1;display:inline-block;font-size:23px!important;color:var(--lime);filter:drop-shadow(0 0 7px #a5dda96b)}
-.slide.active .gesture-finger{animation:gestureAdvance 1.45s cubic-bezier(.42,0,.32,1) infinite}
-@keyframes gestureAdvance{0%,12%{transform:translateX(0);opacity:.55}70%{transform:translateX(36px);opacity:1}88%,100%{transform:translateX(36px);opacity:.55}}
-.stage.swiper>.swiper-wrapper{transition-timing-function:cubic-bezier(.22,.68,0,1)}
-.stage.swiper .swiper-slide-shadow-left,.stage.swiper .swiper-slide-shadow-right{opacity:.42}
-@media(prefers-reduced-motion:reduce){.stage.swiper>.swiper-wrapper{transition-duration:.01ms!important}.gesture-finger{animation:none!important;transform:none!important}}
-
-/* Centered swipe cue beneath each slide, inset from the screen edge. */
-.slide .navrow{width:min(100%,1120px);flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:16px auto 0;padding:10px clamp(16px,4vw,36px) max(10px,env(safe-area-inset-bottom));}
-.slide .navrow .hint{text-align:center;flex:none;width:100%;}
-.slide .navrow .gesture-next{align-self:center}
-.slide:not(.cover) .slide-content{display:flex;flex-direction:column;justify-content:center;min-height:100%}
-.slide:not(.cover) .navrow{position:sticky;bottom:0;z-index:3;margin-top:auto;padding-top:12px;background:transparent;}
-@media(max-width:700px){.cover .hero{font-size:clamp(35px,9.5vw,42px);line-height:.98}.cover .swipe-demo{margin-top:10px}}
-.panorama-banner{grid-template-columns:130px 1fr}
-.stage.is-dragging{cursor:grabbing;user-select:none}
-@media(max-width:700px){.slide .navrow{margin-top:14px;padding:8px 18px max(12px,env(safe-area-inset-bottom));gap:7px}.panorama-banner{grid-template-columns:76px 1fr}}
-.thesis-content{padding-top:4px;padding-bottom:4px}.thesis-grid{gap:7px;margin-top:10px}.thesis-item{min-height:84px;padding:10px 11px}.tfm-panel{margin-top:8px;padding:10px 12px}.tfm-panel p{font-size:12px}.arai-banner .sponsor-badge{display:inline-flex;flex-direction:row;align-items:center;text-align:left;justify-self:center;width:max-content;min-width:0;padding:7px 10px;font-size:9px}
-.navrow .gesture-next:hover,.navrow .gesture-next:focus-visible{background:transparent!important;filter:none;outline:2px solid #a5dda97a;outline-offset:3px;border-radius:50%}
-/* Evita que títulos, insignias y revistas largas empujen las diapositivas fuera del viewport. */
-.slide .slide-content,.slide .card,.slide .project,.slide .paper-card,.slide .review-copy,.slide .thesis-item,.slide .tfm-panel{min-width:0;max-width:100%}
-.slide h1,.slide h2,.slide h3,.slide p,.slide li,.slide .hint,.slide .authors,.slide .area,.slide .method,.slide .project span,.slide .region-badge,.slide .chip,.slide .clinical-label,.slide .paper-journal span,.slide .sponsor-badge{overflow-wrap:anywhere}
-.slide .paper-top{min-width:0;flex-wrap:wrap;align-items:flex-start}
-.slide .paper-top .area,.slide .paper-top .method{min-width:0;max-width:100%}
-.slide .paper-journal{min-width:0;align-items:flex-start}
-.slide .paper-journal span{min-width:0}
-.slide .region-badge,.slide .chip{white-space:normal}
-.thesis-grid>*{min-width:0}
-@media(max-width:390px){.topbar{padding:0 10px;gap:4px}.brand{font-size:9px;letter-spacing:.1em}.brand small{font-size:7px;letter-spacing:.1em}.icon-button{width:30px;height:30px}.count{min-width:39px;font-size:9px}.progress{min-width:0}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10271b">
+  <title>Wrapped 2026 · Laboratorio de Ciencia de Datos · FPS</title>
+  <meta name="description" content="El año del Laboratorio de Ciencia de Datos de la Fundación Progreso y Salud. Proyectos, aplicaciones clínicas, ocho trabajos científicos y formación en Andalucía.">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/manrope-latin.woff2">
+  <link rel="stylesheet" href="assets/fontawesome/font-awesome.css">
+  <link rel="stylesheet" href="assets/vendor/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/wrapped.css">
+  <script defer src="assets/vendor/swiper-bundle.min.js"></script>
+  <script defer src="assets/wrapped.js"></script>
 </head>
 <body>
 <div class="app">
-<div class="orb one" aria-hidden="true"></div><div class="orb two" aria-hidden="true"></div><svg class="data-backdrop" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#9fe2b2" stroke-width="2"><path class="signal-line" d="M0 530h190l24-12 22 14 25-32 31 56 26-28 25 2h220l28-12 22 14 24-36 32 61 24-27 28 0h210l24-12 24 15 26-37 31 62 25-28 26 0h210"/><path d="M130 205h240M130 235h170M930 190h260M930 220h190M980 700h250M980 730h180M150 700h190"/></g><g fill="#a5dda9"><circle cx="130" cy="205" r="5"/><circle cx="370" cy="235" r="4"/><circle cx="930" cy="190" r="5"/><circle cx="1190" cy="220" r="4"/><circle cx="980" cy="700" r="5"/><circle cx="1230" cy="730" r="4"/></g><g fill="none" stroke="#66c6bd" stroke-width="2"><path d="M1100 340v110m35-165v165m35-120v120m35-210v210m35-135v135"/><path d="M110 390h90l28-27 32 52 28-68 30 88 34-48h120m370-20h85l25-24 24 44 31-60 29 74 28-34h140"/></g></svg><div class="ambient-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="orb one" aria-hidden="true"></div><div class="orb two" aria-hidden="true"></div><svg class="data-backdrop" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#9fe2b2" stroke-width="2"><path class="signal-line" d="M0 530h190l24-12 22 14 25-32 31 56 26-28 25 2h220l28-12 22 14 24-36 32 61 24-27 28 0h210l24-12 24 15 26-37 31 62 25-28 26 0h210"/><path d="M130 205h240M130 235h170M930 190h260M930 220h190M980 700h250M980 730h180M150 700h190"/></g><g fill="#a5dda9"><circle cx="130" cy="205" r="5"/><circle cx="370" cy="235" r="4"/><circle cx="930" cy="190" r="5"/><circle cx="1190" cy="220" r="4"/><circle cx="980" cy="700" r="5"/><circle cx="1230" cy="730" r="4"/></g><g fill="none" stroke="#66c6bd" stroke-width="2"><path d="M1100 340v110m35-165v165m35-120v120m35-210v210m35-135v135"/><path d="M110 390h90l28-27 32 52 28-68 30 88 34-48h120m370-20h85l25-24 24 44 31-60 29 74 28-34h140"/></g></svg><div class="ambient-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 42 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 19h8l6-14 8 26 6-14h8"/>
+        <g fill="#b9f4b4" stroke="none"><circle cx="3" cy="19" r="3"/><circle cx="39" cy="17" r="3"/></g>
+      </svg>
+      <b>LCD</b><span>Fundación Progreso y Salud</span>
+    </div>
+    <div class="controls">
+      <button id="home" class="icon-button" aria-label="Volver a la portada" title="Inicio"><i class="fa fa-home" aria-hidden="true"></i></button>
+      <button id="chapters" class="icon-button" aria-label="Abrir el índice" aria-haspopup="dialog" aria-controls="contents" title="Índice"><i class="fa fa-th-large" aria-hidden="true"></i><span>Índice</span></button>
+      <button id="sound" class="icon-button" aria-label="Silenciar música" title="Silenciar música"><i class="fa fa-volume-up" aria-hidden="true"></i></button>
+    </div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </header>
+  <main class="stage" id="stage" aria-label="El año del Laboratorio de Ciencia de Datos" aria-roledescription="carrusel" tabindex="-1">
+    <div class="swiper-wrapper">
+      <section class="slide cover active" data-name="Inicio" aria-labelledby="cover-title">
+        <div class="slide-content">
+          <div class="cover-layout">
+            <div class="hero-copy">
+              <div class="kicker">Laboratorio de Ciencia de Datos</div>
+              <h1 class="hero" id="cover-title">Investigación con<br>datos sanitarios<br><em>al servicio del<br>ciudadano.</em></h1>
+            </div>
+            <div class="year-art">
+              <svg class="orbit" viewBox="0 0 520 520" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="glow"><stop stop-color="#378655" stop-opacity=".44"/><stop offset="1" stop-color="#285b39" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="wave" x1="0%" y1="0%" x2="100%" y2="0%"><stop stop-color="#a8e7ae" stop-opacity="0"/><stop offset=".23" stop-color="#c5f8c4"/><stop offset=".78" stop-color="#66e7cf"/><stop offset="1" stop-color="#94e9c2" stop-opacity="0"/></linearGradient>
+                </defs>
+                <circle cx="260" cy="260" r="258" fill="url(#glow)"/>
+                <g stroke="#a8f4ce" stroke-width="1">
+                  <circle cx="260" cy="260" r="196" opacity=".27"/>
+                  <circle cx="260" cy="260" r="209" opacity=".6" stroke-dasharray="1 9"/>
+                  <circle cx="260" cy="260" r="163" opacity=".18" stroke-dasharray="4 9"/>
+                </g>
+                <g class="satellite">
+                  <path d="M64 260a196 196 0 0 1 98-169.74" stroke="#76e1ba" stroke-width="2" opacity=".9"/>
+                  <circle cx="162" cy="90.26" r="5" fill="#bef4bc"/><circle cx="456" cy="260" r="8" fill="#65c6b3"/>
+                  <circle cx="106" cy="381.25" r="3.5" fill="#efffe9"/>
+                </g>
+                <g transform="translate(0 26)"><g id="traces" stroke="url(#wave)"></g>
+                <path id="pulse" stroke="#e0ffd7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M110 319h60l19-16 21 24 20-40 24 77 19-69 19 24h118"/>
+                <circle cx="273" cy="295" r="5" fill="#efffe9"/></g>
+              </svg>
+              <div class="year"><span>Wrapped</span><strong>2026</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="slide" data-name="El laboratorio" aria-labelledby="services-title">
+        <div class="slide-content">
+          <div class="services">
+            <div class="kicker">El laboratorio · Andalucía</div>
+            <h2 class="title" id="services-title">Tres formas de <em>apoyar la investigación clínica.</em></h2>
+            <p class="services-intro">Junto a los equipos clínicos, reutilizamos datos del Sistema Sanitario Público de Andalucía.</p>
+            <ol class="service-list">
+              <li><div class="service-icon"><i class="fa fa-search" aria-hidden="true"></i></div><div><h3>Apoyo a la I+i</h3><p>Respondemos a preguntas clínicas con datos de salud y creamos repositorios para otros investigadores.</p></div></li>
+              <li><div class="service-icon"><i class="fa fa-sitemap" aria-hidden="true"></i></div><div><h3>PRAETORIA</h3><p>Diseñamos sistemas de soporte a la toma de decisiones clínicas (SSDC) con quienes los van a utilizar.</p></div></li>
+              <li><div class="service-icon"><i class="fa fa-check" aria-hidden="true"></i></div><div><h3>EVIAS</h3><p>Validamos herramientas de inteligencia artificial para comprobar cómo funcionan en la práctica clínica.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section class="slide" data-name="Proyectos y solicitudes">
+  <div class="slide-content">
+    <div class="lcd-story lcd-projects">
+      <header>
+        <div class="kicker">Proyectos y liderazgo · 2026</div>
+        <h2 class="title">De Andalucía <em>a Europa.</em></h2>
+      </header>
+      <div class="lcd-pair">
+        <div class="lcd-active">
+          <h3>Proyectos en marcha</h3>
+          <div class="lcd-project-links">
+            <a href="https://doi.org/10.1136/bmjopen-2025-113242" target="_blank" rel="noopener" aria-label="trIAje, Centro Coordinador de Urgencias y Emergencias de Andalucía. Abrir el protocolo en BMJ Open">
+              <svg class="lcd-flag" viewBox="0 0 30 20" aria-hidden="true"><path fill="#00854a" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/></svg>
+              <span><strong>trIAje</strong>Triaje telefónico en el 061</span>
+              <i class="fa fa-external-link" aria-hidden="true"></i>
+            </a>
+            <a href="https://assess-dht.eu" target="_blank" rel="noopener" aria-label="ASSESS-DHT, Horizonte Europa. Evaluación de tecnologías digitales en salud">
+              <svg class="lcd-flag" viewBox="0 0 30 20" aria-hidden="true">
+                <defs>
+                  <path id="lcd-star" fill="#ffda00" d="M0 -1.15 .27 -.36 1.1 -.36 .43 .14 .68 .92 0 .45 -.68 .92 -.43 .14 -1.1 -.36 -.27 -.36Z"/>
+                  <g id="lcd-europe"><path fill="#003399" d="M0 0h30v20H0z"/>
+                    <use href="#lcd-star" x="15" y="3.5"/><use href="#lcd-star" x="18.25" y="4.37"/><use href="#lcd-star" x="20.63" y="6.75"/>
+                    <use href="#lcd-star" x="21.5" y="10"/><use href="#lcd-star" x="20.63" y="13.25"/><use href="#lcd-star" x="18.25" y="15.63"/>
+                    <use href="#lcd-star" x="15" y="16.5"/><use href="#lcd-star" x="11.75" y="15.63"/><use href="#lcd-star" x="9.37" y="13.25"/>
+                    <use href="#lcd-star" x="8.5" y="10"/><use href="#lcd-star" x="9.37" y="6.75"/><use href="#lcd-star" x="11.75" y="4.37"/>
+                  </g>
+                </defs>
+                <use href="#lcd-europe"/>
+              </svg>
+              <span><strong>ASSESS-DHT</strong>Evaluación de tecnologías de salud digital</span>
+              <i class="fa fa-external-link" aria-hidden="true"></i>
+            </a>
+            <a href="https://bridge-ihi.eu" target="_blank" rel="noopener" aria-label="BRIDGE, Horizonte Europa. Entornos de prueba para innovaciones sanitarias">
+              <svg class="lcd-flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#lcd-europe"/></svg>
+              <span><strong>BRIDGE</strong>Pruebas de innovación sanitaria</span>
+              <i class="fa fa-external-link" aria-hidden="true"></i>
+            </a>
+            <a href="https://intellilung-project.eu/" target="_blank" rel="noopener" aria-label="IntelliLung, Horizonte Europa. IA para ajustar la ventilación mecánica en UCI">
+              <svg class="lcd-flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#lcd-europe"/></svg>
+              <span><strong>IntelliLung</strong>IA para la ventilación mecánica en UCI</span>
+              <i class="fa fa-external-link" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+        <div class="lcd-applications">
+          <h3>Nuevas solicitudes</h3>
+          <ul class="lcd-tags">
+            <li>SAIDIS</li><li>VIGIA</li><li>ARIES-UCI</li><li>iARIES-UCI</li><li>ORIONE-GEO</li><li>DECIDE-Dx</li>
+          </ul>
+          <p>También solicitamos personal, formación y recursos de computación de alto rendimiento.</p>
+        </div>
+      </div>
+    </div>
 
-<header class="topbar"><div class="brand">LCD <small>FUNDACIÓN PROGRESO Y SALUD</small></div><button id="home" class="icon-button" type="button" aria-label="Volver al inicio"><i class="fa fa-home"></i></button><div class="progress" id="progress" aria-label="Progreso"></div><span class="count" id="count" aria-live="polite">LCD · 2026</span><button id="sound" class="icon-button" type="button" aria-label="Silenciar música"><i class="fa fa-volume-up"></i></button></header>
-<main class="stage" id="stage">
-<section class="slide cover active" data-name="Inicio"><div class="slide-content cover-layout"><div class="cover-copy"><div class="kicker">Laboratorio de Ciencia de Datos · FPS</div><h1 class="hero">Investigación con<br>datos sanitarios<br><em>al servicio del ciudadano.</em></h1><p class="lead">El LCD transforma datos sanitarios en conocimiento útil para la ciudadanía.</p><div class="actions"><button class="button" data-next type="button">Empezar <i class="fa fa-arrow-right"></i></button></div></div><div class="swipe-demo"><div class="swipe-track"><i class="fa fa-hand-o-right swipe-finger"></i></div><i class="fa fa-arrow-right swipe-arrow"></i><span>Desliza a la derecha para descubrir qué hicimos en 2026</span></div></div></section>
-<section class="slide" data-name="El LCD"><div class="slide-content"><div class="kicker">Quiénes somos</div><h2 class="title">Datos del sistema sanitario <em>al servicio de la investigación.</em></h2><p class="lead">El Laboratorio de Ciencia de Datos facilita el uso secundario de datos del Sistema Sanitario Público de Andalucía para la I+D+i.</p><p class="sub intro-detail">Promovemos el análisis colaborativo y la aplicación de inteligencia artificial, apoyando la investigación, el desarrollo y la innovación en la práctica clínica y la gestión sanitaria.</p><div class="intro-mark"><i class="fa fa-database"></i><span>Un puente entre los datos del SSPA y las preguntas de investigación</span></div><div class="navrow"><span class="hint">LCD FPS · Andalucía</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para avanzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="Qué hacemos"><div class="slide-content"><div class="kicker">Tres líneas de trabajo y servicios</div><h2 class="title">De los datos a <em>mejores decisiones.</em></h2><p class="sub intro-detail">El LCD conecta ciencia de datos, inteligencia artificial y conocimiento clínico para responder a necesidades del sistema sanitario.</p><div class="three service-grid"><article class="card"><span class="index">01</span><i class="fa fa-lightbulb-o"></i><h3>Generar conocimiento</h3><p>Resolver preguntas clínicas con IA y ciencia de datos, y crear repositorios reutilizables para la investigación.</p></article><article class="card"><span class="index">02</span><i class="fa fa-users"></i><h3>Apoyo a la I+i · PRAETORIA</h3><p>Desarrollo de sistemas de soporte a la toma de decisiones clínicas (SSDC), junto a equipos multidisciplinares.</p></article><article class="card"><span class="index">03</span><i class="fa fa-check-circle"></i><h3>Validación · EVIAS</h3><p>Evaluación y validación de soluciones de inteligencia artificial en salud.</p></article></div><div class="navrow"><span class="hint">Tres servicios para llevar los datos a la práctica clínica y la salud pública</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para avanzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="Panorama 2026"><div class="slide-content"><div class="kicker">LCD FPS · Wrapped 2026</div><h2 class="title">Acompáñanos a repasar <em>lo que nos dejó 2026.</em></h2><p class="lead">Proyectos y liderazgo, aplicabilidad clínica, publicaciones y desarrollo de capacidades: cuatro miradas a nuestro trabajo.</p><div class="review-banner panorama-banner"><div class="review-orbit"><span>2026</span><i></i><i></i><i></i></div><div class="review-copy"><strong>Un año de datos<br>puestos en movimiento.</strong><span>Del trabajo colaborativo a nuevas respuestas en salud.</span></div></div><div class="navrow"><span class="hint">Desliza para comenzar el repaso</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para comenzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="Solicitudes 2026"><div class="slide-content"><div class="kicker">Detalle · proyectos y liderazgo en 2026</div><h2 class="title">Propuestas para avanzar <em>en salud.</em></h2><p class="sub">Convocatorias y capacidades para impulsar investigación clínica, inteligencia artificial y apoyo a decisiones.</p><div class="chips"><span class="chip">SAIDIS</span><span class="chip">VIGIA</span><span class="chip">ARIES-UCI</span><span class="chip">iARIES-UCI</span><span class="chip">ORIONE-GEO</span><span class="chip">DECIDE-Dx</span></div><div class="two"><article class="card"><i class="fa fa-lightbulb-o"></i><h3>Investigación e IA clínica</h3><p>Propuestas para responder preguntas clínicas y evaluar herramientas basadas en datos.</p></article><article class="card"><i class="fa fa-server"></i><h3>Capacidades científicas</h3><p>Solicitudes de formación, recursos humanos, infraestructura y computación de alto rendimiento.</p></article></div><div class="navrow"><span class="hint">Objetivos · solicitudes y liderazgo</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para avanzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="Cartera de proyectos"><div class="slide-content"><div class="kicker">Detalle · cartera de proyectos en 2026</div><h2 class="title">Proyectos que conectan <em>ciencia y práctica.</em></h2><p class="sub">Proyectos en marcha que conectan salud digital, urgencias, investigación e innovación.</p><div class="project-grid"><article class="project"><b>trIAje</b><span>Triaje telefónico de urgencias.</span><span class="region-badge"><svg class="andalusia-flag" viewBox="0 0 24 16" aria-hidden="true"><path fill="#006633" d="M0 0h24v5.33H0zM0 10.67h24V16H0z"/><path fill="#fff" d="M0 5.33h24v5.34H0z"/></svg> Andalucía · CCUE</span></article><article class="project"><b><a href="https://assess-dht.eu" target="_blank" rel="noopener">ASSESS-DHT <i class="fa fa-external-link" aria-hidden="true"></i></a></b><span>Evaluación de tecnologías digitales.</span><span class="region-badge"><span class="eu-flag" aria-hidden="true">🇪🇺</span> Horizonte Europa</span></article><article class="project"><b><a href="https://bridge-ihi.eu" target="_blank" rel="noopener">BRIDGE <i class="fa fa-external-link" aria-hidden="true"></i></a></b><span>Entornos de prueba para innovación sanitaria.</span><span class="region-badge"><span class="eu-flag" aria-hidden="true">🇪🇺</span> Horizonte Europa</span></article><article class="project"><b>ESCULAPIO</b><span>Infraestructura para integrar y reutilizar datos en salud pública.</span></article><article class="project"><b><a href="https://intellilung-project.eu/" target="_blank" rel="noopener">IntelliLung <i class="fa fa-external-link" aria-hidden="true"></i></a></b><span>IA para optimizar la ventilación mecánica en UCI.</span><span class="region-badge"><span class="eu-flag" aria-hidden="true">🇪🇺</span> Horizonte Europa</span></article><article class="project"><b>ARAI</b><span>Predicción del riesgo de EPID en artritis reumatoide.</span></article></div><div class="navrow"><span class="hint">Actividad científica y proyectos</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para avanzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="ESCULAPIO"><div class="slide-content"><div class="kicker">Proyectos en marcha · infraestructura para Andalucía</div><h2 class="title">ESCULAPIO transforma datos <em>en capacidad compartida.</em></h2><p class="lead">Contrato de apoyo a la Secretaría General de Salud Pública para impulsar investigación, planificación sanitaria y decisiones basadas en evidencia.</p><div class="three esculapio-grid"><article class="card"><i class="fa fa-database"></i><h3>Integrar fuentes</h3><p>Conectar información clínica, epidemiológica, demográfica, socioeconómica, territorial y ambiental, incluidas fuentes como AEMET.</p></article><article class="card"><i class="fa fa-sitemap"></i><h3>Preparar datos reutilizables</h3><p>Ingerir, armonizar, normalizar y controlar la calidad mediante capas Bronze, Silver y Gold y un catálogo de activos.</p></article><article class="card"><i class="fa fa-line-chart"></i><h3>Analizar y generar evidencia</h3><p>Aplicar epidemiología, estadística, ciencia de datos e IA para estudiar desigualdades, evaluar intervenciones y detectar poblaciones de riesgo.</p></article></div><div class="esculapio-flow" aria-label="Flujo de trabajo: integrar, preparar, analizar y reutilizar"><span>Integrar</span><i class="fa fa-long-arrow-right"></i><span>Preparar</span><i class="fa fa-long-arrow-right"></i><span>Analizar</span><i class="fa fa-long-arrow-right"></i><span>Reutilizar</span></div><div class="navrow"><span class="hint">Una infraestructura común para reducir duplicidades y acelerar nuevos estudios</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para avanzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="ARAI"><div class="slide-content"><div class="kicker">Proyectos en marcha · investigación clínica</div><h2 class="title">ARAI: anticipar la EPID <em>en artritis reumatoide.</em></h2><p class="lead">Proyecto de investigación en personas con artritis reumatoide y riesgo de enfermedad pulmonar intersticial difusa (EPID).</p><div class="review-banner arai-banner"><div class="review-orbit"><span class="fa fa-stethoscope" aria-hidden="true"></span></div><div class="review-copy"><strong>Predecir para detectar antes.</strong><span>Con datos de práctica clínica real, el proyecto busca identificar factores de riesgo y desarrollar modelos predictivos que anticipen esta complicación.</span></div><div class="sponsor-badge"><i class="fa fa-handshake-o" aria-hidden="true"></i><span>Con el apoyo de <strong>Boehringer Ingelheim</strong></span></div></div><div class="navrow"><span class="hint">ARAI · artritis reumatoide y riesgo de EPID</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para avanzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="Áreas clínicas"><div class="slide-content"><div class="kicker">Detalle · aplicabilidad clínica en 2026</div><h2 class="title">La investigación parte de <em>problemas reales.</em></h2><p class="sub">Ciencia de datos e IA conectadas con necesidades clínicas y operativas del SSPA.</p><div class="three clinical-grid"><article class="card clinical-card" style="--accent:#72c783"><div class="clinical-icon" data-icon="emergency"></div><span class="clinical-label">URGENCIAS · RESPUESTA</span><h3>061 · triaje</h3><p>Priorizar llamadas y reconocer situaciones tiempo-dependientes.</p></article><article class="card clinical-card" style="--accent:#66c6bd"><div class="clinical-icon" data-icon="critical"></div><span class="clinical-label">UCI · CUIDADOS CRÍTICOS</span><h3>UCI</h3><p>Herramientas de datos para investigar y apoyar decisiones en cuidados críticos.</p></article><article class="card clinical-card" style="--accent:#a7d7a7"><div class="clinical-icon" data-icon="followup"></div><span class="clinical-label">ATENCIÓN Y SEGUIMIENTO</span><h3>Atención y seguimiento</h3><p>Rutas asistenciales, vigilancia clínica y resultados en salud.</p></article><article class="card clinical-card" style="--accent:#9bca9f"><div class="clinical-icon" data-icon="stomach"></div><span class="clinical-label">ENFERMEDAD INFLAMATORIA</span><h3>EII · GETECCU</h3><p>Datos clínicos para comprender resultados y evolución.</p></article><article class="card clinical-card" style="--accent:#a5dda9"><div class="clinical-icon" data-icon="geography"></div><span class="clinical-label">ORIONE · SALUD POBLACIONAL</span><h3>Geografía y salud</h3><p>Información clínica y territorial para análisis poblacionales.</p></article><article class="card clinical-card" style="--accent:#368f3f"><div class="clinical-icon" data-icon="digital"></div><span class="clinical-label">SALUD DIGITAL</span><h3>Decisiones digitales</h3><p>Sistemas de apoyo basados en datos con criterios de utilidad y evaluación.</p></article></div><div class="chips clinical-conditions"><span class="chip">COVID-19</span><span class="chip">Artritis reumatoide · EPID</span></div><div class="navrow"><span class="hint">Líneas reflejadas en los objetivos del LCD</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para avanzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="Publicaciones 1"><div class="slide-content"><div class="kicker">Publicaciones · urgencias</div><h2 class="title">Evidencia para <em>reconocer y priorizar.</em></h2><p class="sub">Dos trabajos sobre triaje telefónico de dolor torácico e ictus.</p><div class="papers">
-<article class="card paper-card"><div class="paper-top"><span class="area">Urgencias · dolor torácico</span><span class="method">Validación temporal · reglas transparentes</span></div><h3>Rediseño del triaje telefónico con reglas derivadas por aprendizaje automático</h3><div class="paper-journal"><i class="fa fa-book" aria-hidden="true"></i><span>Emergencias</span></div><div class="paper-authors"><span class="authors-label">AUTORES</span><span class="authors">C. Romero-Olóriz · M. J. Luque-Hernández · Á. Ritoré-Hidalgo · C. López-López · Á. Serrano-Alarcón · M. Á. Armengol de la Hoz</span></div><div class="paper-actions"><details class="paper-impact"><summary><i class="fa fa-heartbeat" aria-hidden="true"></i> Qué aporta</summary><p class="citizen">¿Qué puede aportar? Reglas transparentes que ayudan a estructurar la evaluación telefónica del dolor torácico y priorizar la respuesta.</p></details><a class="paper-url" href="https://doi.org/10.55633/s3me/111.2026" target="_blank" rel="noopener">Ver publicación <i class="fa fa-external-link" aria-hidden="true"></i></a></div></article>
-<article class="card paper-card"><div class="paper-top"><span class="area">Urgencias · ictus</span><span class="method">Análisis poblacional · comunicación científica</span></div><h3>Triaje telefónico estructurado para detectar prioridad 1</h3><div class="paper-journal"><i class="fa fa-book" aria-hidden="true"></i><span>Emergencias</span></div><div class="paper-authors"><span class="authors-label">AUTORES</span><span class="authors">M. J. Luque-Hernández · C. Romero-Olóriz · M. Á. Armengol de la Hoz · C. López-López · Á. Ritoré-Hidalgo · Á. Serrano-Alarcón</span></div><div class="paper-actions"><details class="paper-impact"><summary><i class="fa fa-heartbeat" aria-hidden="true"></i> Qué aporta</summary><p class="citizen">¿Qué puede aportar? Evidencia poblacional para revisar cómo se reconocen y priorizan por teléfono las sospechas de ictus.</p></details><a class="paper-url" href="https://doi.org/10.55633/s3me/063.2026" target="_blank" rel="noopener">Ver publicación <i class="fa fa-external-link" aria-hidden="true"></i></a></div></article>
-</div><div class="navrow"><span class="hint">Pulsa cada trabajo para abrir su aportación ciudadana</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para avanzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="Publicaciones 2"><div class="slide-content"><div class="kicker">Publicaciones · urgencias y datos abiertos</div><h2 class="title">Datos para mejorar <em>la respuesta.</em></h2><p class="sub">Estudios de ictus y un conjunto de datos compartido para apoyar nueva investigación.</p><div class="papers">
-<article class="card paper-card"><div class="paper-top"><span class="area">Urgencias · ictus</span><span class="method">Cohorte retrospectiva multicéntrica</span></div><h3>Rendimiento del triaje de ictus en cinco años y varios centros</h3><div class="paper-journal"><i class="fa fa-book" aria-hidden="true"></i><span>Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine</span></div><div class="paper-authors"><span class="authors-label">AUTORES</span><span class="authors">M. J. Luque-Hernández · C. Romero-Olóriz · C. López-López · Á. Ritoré-Hidalgo · Á. Serrano-Alarcón · S. Díaz · A. Caballero-García · M. Á. Armengol de la Hoz</span></div><div class="paper-actions"><details class="paper-impact"><summary><i class="fa fa-heartbeat" aria-hidden="true"></i> Qué aporta</summary><p class="citizen">¿Qué puede aportar? Analiza varios años de llamadas y ayuda a identificar dónde el triaje telefónico puede reconocer mejor una sospecha de ictus. Es evidencia retrospectiva, no prueba causalidad.</p></details><a class="paper-url" href="https://doi.org/10.1186/s13049-026-01709-y" target="_blank" rel="noopener">Ver publicación <i class="fa fa-external-link" aria-hidden="true"></i></a></div></article>
-<article class="card paper-card"><div class="paper-top"><span class="area">COVID-19 · datos clínicos</span><span class="method">Conjunto multimodal de datos anonimizados</span></div><h3>COVID Data for Shared Learning</h3><div class="paper-journal"><i class="fa fa-book" aria-hidden="true"></i><span>Scientific Data</span></div><div class="paper-authors"><span class="authors-label">AUTORES</span><span class="authors">Á. Ritoré-Hidalgo · J. Villar Fernández · A. M. Oprescu · E. C. Dee · V. Pérez Dueñas · A. Ortiz de Mendivil · J. M. Castellano · M. Á. Armengol de la Hoz · L. A. Celi · A. Estirado</span></div><div class="paper-actions"><details class="paper-impact"><summary><i class="fa fa-heartbeat" aria-hidden="true"></i> Qué aporta</summary><p class="citizen">¿Qué puede aportar? Facilita que equipos investigadores estudien la COVID-19 con historias clínicas e imágenes compartidas de forma accesible. Su beneficio para pacientes es indirecto, a través de nueva investigación.</p></details><a class="paper-url" href="https://doi.org/10.1038/s41597-026-08184-1" target="_blank" rel="noopener">Ver publicación <i class="fa fa-external-link" aria-hidden="true"></i></a></div></article>
-</div><div class="navrow"><span class="hint">Pulsa cada trabajo para abrir su aportación ciudadana</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para avanzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="Publicaciones 3"><div class="slide-content"><div class="kicker">Publicaciones · salud digital y datos</div><h2 class="title">Métodos que hacen avanzar <em>la investigación.</em></h2><p class="sub">Evaluación continua de tecnologías y conocimiento sobre el uso de datos abiertos.</p><div class="papers">
-<article class="card paper-card"><div class="paper-top"><span class="area">Salud pública · datos abiertos</span><span class="method">Estudio bibliométrico · preprint</span></div><h3>The Power of Open Health Data</h3><div class="paper-journal"><i class="fa fa-book" aria-hidden="true"></i><span>medRxiv</span></div><div class="paper-authors"><span class="authors-label">AUTORES</span><span class="authors">R. Gorijavolu · M. Á. Armengol de la Hoz · C. Bielick · S. Cajas · M.-L. Charpignon · A. El Mir · J. W. Gichoya · H. G. Kwak · K. Madapati · H. Mattie · L. McCullum · R. Mwavu · V. Nair · L. F. Nakayama · J. Nanyonjo · L. Nazer · M. S. Patel · C. M. Sauer · L. A. Celi</span></div><div class="paper-actions"><details class="paper-impact"><summary><i class="fa fa-heartbeat" aria-hidden="true"></i> Qué aporta</summary><p class="citizen">¿Qué puede aportar? Examina cómo los datos sanitarios abiertos difunden conocimiento y quién participa en la investigación. Es un preprint que todavía no ha pasado revisión por pares.</p></details><a class="paper-url" href="https://doi.org/10.64898/2026.03.20.26348933" target="_blank" rel="noopener">Ver preprint <i class="fa fa-external-link" aria-hidden="true"></i></a></div></article>
-<article class="card paper-card"><div class="paper-top"><span class="area">Salud digital · evaluación</span><span class="method">Marco de evaluación continua</span></div><h3>A life-cycle approach to digital health technology assessment</h3><div class="paper-journal"><i class="fa fa-book" aria-hidden="true"></i><span>International Journal of Technology Assessment in Health Care</span></div><div class="paper-authors"><span class="authors-label">AUTORES</span><span class="authors">A. K. Sriranga · B. Vasey · M. Campos · M. Á. Armengol de la Hoz · R. Casado Arroyo · S. Gilbert · R. Mathias · L. Osoro · P. McCulloch</span></div><div class="paper-actions"><details class="paper-impact"><summary><i class="fa fa-heartbeat" aria-hidden="true"></i> Qué aporta</summary><p class="citizen">¿Qué puede aportar? Propone revisar las tecnologías digitales durante todo su ciclo de vida para que las decisiones tengan en cuenta evidencia, seguridad y cambios en el tiempo.</p></details><a class="paper-url" href="https://doi.org/10.1017/S0266462326104097" target="_blank" rel="noopener">Ver publicación <i class="fa fa-external-link" aria-hidden="true"></i></a></div></article>
-</div><div class="navrow"><span class="hint">Pulsa cada trabajo para abrir su aportación ciudadana</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para avanzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="Publicaciones 4"><div class="slide-content"><div class="kicker">Publicaciones · IA clínica y cuidados críticos</div><h2 class="title">Investigar antes de <em>cambiar la práctica.</em></h2><p class="sub">Un protocolo de investigación en urgencias y un estudio cuasiexperimental en UCI.</p><div class="papers">
-<article class="card paper-card"><div class="paper-top"><span class="area">Urgencias · IA clínica</span><span class="method">Protocolo de cohorte retrospectiva</span></div><h3>Protocolo trIAje para optimizar la evaluación telefónica</h3><div class="paper-journal"><i class="fa fa-book" aria-hidden="true"></i><span>BMJ Open</span></div><div class="paper-authors"><span class="authors-label">AUTORES</span><span class="authors">M. J. Luque-Hernández · C. Romero-Olóriz · Á. Ritoré-Hidalgo · Á. Serrano Alarcón · C. López López · A. Caballero-García · M. Á. Armengol de la Hoz</span></div><div class="paper-actions"><details class="paper-impact"><summary><i class="fa fa-heartbeat" aria-hidden="true"></i> Qué aporta</summary><p class="citizen">¿Qué puede aportar? Describe cómo se evaluarán llamadas y modelos de IA para generar evidencia sobre un triaje más fiable. Es un protocolo: todavía no presenta resultados.</p></details><a class="paper-url" href="https://doi.org/10.1136/bmjopen-2025-113242" target="_blank" rel="noopener">Ver protocolo <i class="fa fa-external-link" aria-hidden="true"></i></a></div></article>
-<article class="card paper-card"><div class="paper-top"><span class="area">UCI · COVID-19</span><span class="method">Estudio cuasiexperimental pragmático</span></div><h3>Oral Melatonin in Critically Ill Patients With COVID-19</h3><div class="paper-journal"><i class="fa fa-book" aria-hidden="true"></i><span>Journal of Medical Virology</span></div><div class="paper-authors"><span class="authors-label">AUTORES</span><span class="authors">M. Sánchez-García · J. A. F. Tresguerres · M. Álvarez-González · B. de la Hera · V. Puebla · L. Ybañez · J.-M. Martínez-Sesmero · A. Blesa · J.-C. Martín-Benítez · F. Martínez-Sagasti · P. González-Arenas · S. Domingo · C. Pardo · S. Maichle · C. Postigo · S. de Miguel · M. Bringas · R. González-Casanova · V. Yordanov · A. Delgado-Iribarren · E. Culebras · M. Á. Armengol de la Hoz · A. Núñez-Reiz</span></div><div class="paper-actions"><details class="paper-impact"><summary><i class="fa fa-heartbeat" aria-hidden="true"></i> Qué aporta</summary><p class="citizen">¿Qué puede aportar? Explora una posible asociación entre melatonina y resultados en pacientes críticos con COVID-19; por su diseño, no basta para recomendarla como tratamiento.</p></details><a class="paper-url" href="https://doi.org/10.1002/jmv.70807" target="_blank" rel="noopener">Ver publicación <i class="fa fa-external-link" aria-hidden="true"></i></a></div></article>
-</div><div class="navrow"><span class="hint">Pulsa cada trabajo para abrir su aportación ciudadana</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para avanzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="Tesis y TFM"><div class="slide-content thesis-content"><div class="kicker">Formación y capacidades</div><h2 class="title">Tesis y TFM para <em>nuevas preguntas.</em></h2><p class="sub thesis-intro">Líneas temáticas de investigación y formación en ciencia de datos aplicada a salud.</p><div class="thesis-grid"><article class="thesis-item"><span>TESIS · 01</span><p>IA multimodal en radiología para predecir resultados clínicos.</p></article><article class="thesis-item"><span>TESIS · 02</span><p>Modelos fundacionales para anonimizar información clínica.</p></article><article class="thesis-item"><span>TESIS · 03</span><p>Aprendizaje automático aplicado a datos de pacientes de UCI.</p></article><article class="thesis-item"><span>TESIS · 04</span><p>Generación y reutilización de bases clínicas, con HM Hospitales.</p></article></div><article class="tfm-panel"><i class="fa fa-file-text-o" aria-hidden="true"></i><div><span>TRABAJO DE FIN DE MÁSTER</span><p>Predicción de mortalidad integrando radiografías de tórax y datos clínicos de pacientes de Andalucía.</p></div></article><div class="navrow"><span class="hint">Formación ligada a problemas clínicos y datos reales</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para avanzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="Rotación preventiva"><div class="slide-content"><div class="kicker">Formación y capacidades · colaboración clínica</div><h2 class="title">Una rotación que conecta <em>salud pública y datos.</em></h2><p class="lead">Estancia formativa en el LCD de un residente de Medicina Preventiva y Salud Pública del Hospital Universitario Virgen del Rocío.</p><div class="three"><article class="card"><i class="fa fa-shield"></i><h3>Efectividad vacunal</h3><p>Evaluación de la protección frente a la COVID-19.</p></article><article class="card"><i class="fa fa-globe"></i><h3>Determinantes sociales</h3><p>Estudio de factores sociales vinculados con la efectividad vacunal.</p></article><article class="card"><i class="fa fa-stethoscope"></i><h3>Investigación poblacional</h3><p>Artritis reumatoide y generación de evidencia mediante datos sanitarios poblacionales.</p></article></div><div class="navrow"><span class="hint">Colaboración entre Medicina Preventiva, Salud Pública y ciencia de datos</span><button class="button secondary gesture-next" data-next type="button" aria-label="Desliza a la derecha para avanzar" title="Desliza a la derecha"><span class="gesture-track" aria-hidden="true"><i class="fa fa-hand-o-right gesture-finger"></i></span></button></div></div></section>
-<section class="slide" data-name="Cierre"><div class="slide-content"><div class="kicker">LCD FPS · 2026</div><h2 class="endline">Más evidencia.<br><em>Más colaboración.</em><br>Más ciencia conectada con la ciudadanía.</h2><p class="lead">El siguiente capítulo se construye con el sistema sanitario y para sus necesidades.</p><div class="actions"><button class="button secondary" id="restart" type="button"><i class="fa fa-home"></i> Volver al inicio</button></div></div></section>
-</main>
-<script src="assets/vendor/swiper-bundle.min.js"></script>
-<audio id="music" preload="none" loop src="https://raw.githubusercontent.com/Data-Science-Laboratory-FPS/wrapped26/main/.github/music/peterkolaiko-futuristic-science-medicine-technology-glitch-236372.mp3"></audio>
-<script>
-(() => {
-  const stage=document.getElementById('stage');
-  const slides=Array.from(stage.querySelectorAll('.slide'));
-  const wrapper=document.createElement('div'); wrapper.className='swiper-wrapper';
-  slides.forEach(slide=>{slide.classList.add('swiper-slide');slide.hidden=false;wrapper.appendChild(slide);});
-  stage.classList.add('swiper');stage.appendChild(wrapper);
-  const progress=document.getElementById('progress'),count=document.getElementById('count');
-  const music=document.getElementById('music'),sound=document.getElementById('sound');
-  let muted=false;
-  const clinicalSvgs={
-    emergency:'<svg class="clinical-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 16h25v20H4zM29 22h8l7 8v6H29z"/><path d="M8 16l4-7h10l4 7M34 22v8h10M15 22v9M11 26h8"/><circle cx="12" cy="37" r="4"/><circle cx="36" cy="37" r="4"/></svg>',
-    critical:'<svg class="clinical-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S6 29 6 18c0-6 4-10 10-10 4 0 7 2 8 6 2-4 5-6 9-6 6 0 10 4 10 10 0 11-19 22-19 22Z"/><path d="M7 24h10l4-7 6 14 4-8h10"/></svg>',
-    followup:'<svg class="clinical-svg" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="32" rx="5"/><path d="M16 6v9M32 6v9M8 19h32M16 28h7M16 34h5M29 31l4 4 7-8"/></svg>',
-    stomach:'<svg class="clinical-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 5v10c0 3-2 5-5 7-4 2-7 5-7 10 0 6 4 10 10 10 4 0 6-2 8-5 2-3 5-4 9-5 5-1 8-5 8-10 0-5-3-8-8-10-4-1-6-4-6-8V5"/><path d="M18 15c3 2 7 2 10 0M18 29c3 2 7 2 11 0"/></svg>',
-    geography:'<svg class="clinical-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 12l12-5 14 5 12-5v29l-12 5-14-5-12 5zM17 7v29M31 12v29"/><path d="M24 20c0-4 3-7 7-7s7 3 7 7c0 5-7 12-7 12s-7-7-7-12Z"/><circle cx="31" cy="20" r="2"/></svg>',
-    digital:'<svg class="clinical-svg" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="7" width="36" height="27" rx="3"/><path d="M3 40h42l-4-6H7zM14 19h7l4-5 5 11 4-6h5"/></svg>'
-  };
-  document.querySelectorAll('.clinical-icon[data-icon]').forEach(icon=>{icon.innerHTML=clinicalSvgs[icon.dataset.icon]||'';});
-  document.querySelectorAll('.paper-card').forEach(card=>{const title=card.querySelector('h3'),source=card.querySelector('.paper-url');if(title&&source&&!title.querySelector('a')){const link=document.createElement('a');link.href=source.href;link.target='_blank';link.rel='noopener';link.innerHTML=title.innerHTML;title.replaceChildren(link);}});
-  progress.innerHTML=slides.map(()=>'<span><b></b></span>').join('');
-  const bars=Array.from(progress.querySelectorAll('b'));
-  const swiper=new Swiper(stage,{effect:'cube',cubeEffect:{slideShadows:true,shadow:true,shadowOffset:14,shadowScale:.94},speed:560,loop:false,grabCursor:false,allowTouchMove:false,preventInteractionOnTransition:false,observer:true,observeParents:true});
-  function syncProgress(){const index=swiper.activeIndex||0;slides.forEach((slide,i)=>slide.classList.toggle('active',i===index));bars.forEach((bar,i)=>bar.style.width=i<index?'100%':i===index?'65%':'0%');count.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');slides[index].scrollTop=0;}
-  swiper.on('slideChange',syncProgress);
-  swiper.on('slideChangeTransitionStart',()=>{if(!muted)music.play().catch(()=>{});});
-  function show(index,playMusic=true){const target=Math.max(0,Math.min(index,slides.length-1));if(target!==swiper.activeIndex)swiper.slideTo(target);else syncProgress();if(playMusic&&!muted)music.play().catch(()=>{});}
-  function next(){show(swiper.activeIndex+1);} function previous(){show(swiper.activeIndex-1);}
-  let pointerStart=null,touchStart=null,suppressGestureClickUntil=0;
-  function handleHorizontalSwipe(dx,dy){
-    if(Math.abs(dx)<=65||Math.abs(dx)<=Math.abs(dy)*1.25)return;
-    suppressGestureClickUntil=performance.now()+450;
-    dx>0?next():previous();
-  }
-  document.addEventListener('click',event=>{
-    if(event.detail>0&&performance.now()<suppressGestureClickUntil&&event.target.closest('button,a')){
-      event.preventDefault();event.stopImmediatePropagation();return;
-    }
-    const b=event.target.closest('[data-next]');if(b){event.preventDefault();next();}
-  },true);
-  stage.addEventListener('pointerdown',event=>{
-    if(event.pointerType==='touch'||event.isPrimary===false||(event.pointerType==='mouse'&&event.button!==0))return;
-    pointerStart={x:event.clientX,y:event.clientY,id:event.pointerId};
-  });
-  stage.addEventListener('pointerup',event=>{
-    if(!pointerStart||event.pointerId!==pointerStart.id)return;
-    const dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;pointerStart=null;
-    handleHorizontalSwipe(dx,dy);
-  });
-  stage.addEventListener('pointercancel',()=>{pointerStart=null;});
-  stage.addEventListener('touchstart',event=>{
-    if(event.touches.length!==1){touchStart=null;return;}
-    const point=event.touches[0];touchStart={x:point.clientX,y:point.clientY};
-  },{passive:true});
-  stage.addEventListener('touchend',event=>{
-    if(!touchStart)return;
-    const point=event.changedTouches[0],dx=point.clientX-touchStart.x,dy=point.clientY-touchStart.y;touchStart=null;
-    handleHorizontalSwipe(dx,dy);
-  },{passive:true});
-  stage.addEventListener('touchcancel',()=>{touchStart=null;},{passive:true});
-  document.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='PageDown'){event.preventDefault();next();}if(event.key==='ArrowLeft'||event.key==='PageUp'){event.preventDefault();previous();}if(event.key==='Home')show(0,false);if(event.key==='End')show(slides.length-1);});
-  document.getElementById('home').addEventListener('click',()=>show(0,false));
-  document.getElementById('restart').addEventListener('click',()=>show(0,false));
-  sound.addEventListener('click',()=>{muted=!muted;sound.innerHTML=muted?'<i class="fa fa-volume-off"></i>':'<i class="fa fa-volume-up"></i>';sound.setAttribute('aria-label',muted?'Activar música':'Silenciar música');if(muted)music.pause();else music.play().catch(()=>{});});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)music.pause();});
-  window.addEventListener('pageshow',()=>show(0,false));
-  syncProgress();
-})();
-</script>
+  </div>
+</section>
+
+<section class="slide" data-name="ESCULAPIO">
+  <div class="slide-content">
+    <div class="lcd-story lcd-esculapio">
+      <header>
+        <div class="kicker">ESCULAPIO · Salud pública</div>
+        <h2 class="title">¿Qué cambia de <em>un territorio a otro?</em></h2>
+      </header>
+      <p class="lcd-intro">Diseñamos una infraestructura de datos para Andalucía. El contrato de ESCULAPIO da apoyo a la <strong>Secretaría General de Salud Pública y Promoción de la Salud</strong>.</p>
+      <ol class="lcd-steps">
+        <li>
+          <i class="fa fa-database" aria-hidden="true"></i>
+          <div><h3>Conectar fuentes</h3><p>Relacionar la salud con la edad, la renta, el territorio y el clima.</p></div>
+        </li>
+        <li>
+          <i class="fa fa-check-square-o" aria-hidden="true"></i>
+          <div><h3>Reutilizar datos</h3><p>Comprobar su calidad y documentarlos para nuevos estudios.</p></div>
+        </li>
+        <li>
+          <i class="fa fa-map-o" aria-hidden="true"></i>
+          <div><h3>Orientar la prevención</h3><p>Detectar desigualdades, localizar grupos de riesgo y evaluar las intervenciones.</p></div>
+        </li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+<section class="slide" data-name="ARAI">
+  <div class="slide-content">
+    <div class="lcd-story lcd-arai">
+      <header>
+        <div class="kicker">ARAI · Investigación clínica</div>
+        <h2 class="title">¿Podemos anticipar el <em>riesgo pulmonar?</em></h2>
+      </header>
+      <svg class="lcd-lungs" viewBox="0 0 286 254" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+        <g opacity=".26"><circle cx="143" cy="127" r="118"/><circle cx="143" cy="127" r="95" stroke-dasharray="2 6"/><path d="M143 2v10m0 230v10M13 127h10m240 0h10"/></g>
+        <g class="lcd-breathe">
+          <path fill="#3ba47c30" stroke-width="2.5" d="M117 56C105 45 83 63 68 84c-19 27-27 56-29 86-2 23 3 35 14 35 14 0 27-12 44-16 20-5 30-7 32-26l-1-52c0-20 1-44-11-55ZM169 56c13-11 34 7 49 28 20 27 27 56 29 86 2 23-3 35-14 35-14 0-27-12-44-16-20-5-26-8-27-23-1-12 16-21 7-39-5-10-12-14-12-28 0-18 2-35 12-43Z"/>
+          <path stroke-width="4" d="M143 38v40q0 11-11 18l-23 16-22 28m56-62q0 11 11 18l23 16 22 28"/>
+          <g stroke-width="2.4">
+            <path d="m108 114-2-26-8-9m9 20-14 1-9 10m12 18-21 1-10 11m21 0-12 24-11 11m13-15-1-11m30-30 4 26-13 20m13-20 9 10"/>
+            <path d="m178 114 2-26 8-9m-9 20 14 1 9 10m-12 18 21 1 10 11m-21 0 12 24 11 11m-13-15 1-11m-29-28 6 23-4 17m4-17 9 13"/>
+          </g>
+          <g fill="#c6f4ce" stroke="#154934" stroke-width="1.5"><circle cx="98" cy="79" r="4"/><circle cx="65" cy="140" r="4"/><circle cx="96" cy="166" r="4"/><circle cx="188" cy="79" r="4"/><circle cx="202" cy="110" r="4"/><circle cx="223" cy="175" r="4"/></g>
+        </g>
+      </svg>
+      <p class="lcd-intro">ARAI estudia qué personas con artritis reumatoide podrían desarrollar enfermedad pulmonar intersticial difusa (EPID).</p>
+      <p class="lcd-method">El objetivo es identificar factores de riesgo y desarrollar modelos predictivos de IA con datos de la práctica clínica real.</p>
+      <div class="lcd-funder">
+        <span>Con el apoyo de</span>
+        <a href="https://commons.wikimedia.org/wiki/File:Boehringer_Ingelheim_Logo_RGB_Accent_Green.svg" target="_blank" rel="noopener" aria-label="Logotipo de Boehringer Ingelheim, 2023. Fuente en Wikimedia Commons">
+          <img src="assets/boehringer-ingelheim-logo.svg" width="1000" height="302" alt="Boehringer Ingelheim">
+        </a>
+        <a class="lcd-credit" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener" aria-label="Licencia del logotipo de Boehringer Ingelheim, Creative Commons BY-SA 4.0">CC BY-SA 4.0</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="slide" data-name="Áreas clínicas">
+  <div class="slide-content">
+    <div class="lcd-story lcd-clinical">
+      <header>
+        <div class="kicker">Aplicación clínica · 2026</div>
+        <h2 class="title">Seis preguntas <em>sobre salud.</em></h2>
+      </header>
+      <ul class="lcd-questions">
+        <li>
+          <div class="clinical-icon" data-icon="emergency" aria-hidden="true"></div>
+          <div><h3>Urgencias · 061</h3><p>¿Qué llamadas por ictus o dolor torácico hay que priorizar?</p></div>
+        </li>
+        <li>
+          <div class="clinical-icon" data-icon="critical" aria-hidden="true"></div>
+          <div><h3>UCI y COVID-19</h3><p>¿Qué señales anticipan un empeoramiento?</p></div>
+        </li>
+        <li>
+          <div class="clinical-icon" data-icon="followup" aria-hidden="true"></div>
+          <div><h3>Seguimiento</h3><p>¿Cómo evoluciona la salud de los pacientes entre consultas?</p></div>
+        </li>
+        <li>
+          <div class="clinical-icon" data-icon="stomach" aria-hidden="true"></div>
+          <div><h3>EII · GETECCU</h3><p>¿Quién responde al tratamiento de la enfermedad inflamatoria intestinal?</p></div>
+        </li>
+        <li>
+          <div class="clinical-icon" data-icon="geography" aria-hidden="true"></div>
+          <div><h3>ORIONE</h3><p>¿Qué relación hay entre la salud y el lugar donde vivimos?</p></div>
+        </li>
+        <li>
+          <div class="clinical-icon" data-icon="digital" aria-hidden="true"></div>
+          <div><h3>Salud digital</h3><p>¿Cuándo ayuda la IA a tomar una decisión clínica?</p></div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+      <section class="slide" data-name="Publicaciones 1" aria-labelledby="pub-group-1">
+<div class="slide-content pub-content">
+  <div class="pub-intro">
+    <div class="pub-chapter">Publicaciones<span>Trabajos 1–2 de 8</span></div>
+    <h2 class="title" id="pub-group-1">Al otro lado <em>del 061</em></h2>
+  </div>
+  <div class="pub-pair">
+<article class="pub-card">
+  <div class="pub-tags">
+    <span class="pub-area"><i class="fa fa-heartbeat" aria-hidden="true"></i>Dolor torácico</span>
+    <span class="pub-method">Validación temporal</span>
+  </div>
+  <h3 id="pub-chest-heading">¿Qué llamadas por dolor de pecho son más urgentes?</h3>
+  <div class="pub-source"><span>Emergencias</span><small>C. Romero-Olóriz et al.</small></div>
+  <div class="pub-actions">
+    <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-chest" aria-labelledby="pub-chest-info pub-chest-heading">
+      <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-chest-info">Qué aporta</span>
+    </button>
+    <a class="pub-doi" href="https://doi.org/10.55633/s3me/111.2026" target="_blank" rel="noopener" aria-label="Leer original en otra pestaña · ¿Qué llamadas por dolor de pecho son más urgentes?">Leer original <i class="fa fa-external-link" aria-hidden="true"></i></a>
+  </div>
+  <dialog class="pub-sheet" id="pub-chest" aria-labelledby="pub-chest-name">
+    <div class="pub-inner">
+      <header class="pub-head">
+        <span>Artículo · 2026</span>
+        <form method="dialog"><button type="submit" class="pub-close" aria-label="Cerrar ficha" autofocus><i class="fa fa-times" aria-hidden="true"></i></button></form>
+      </header>
+      <div class="pub-body" tabindex="0" role="region" aria-label="Detalle de la publicación">
+        <h2 id="pub-chest-name">¿Qué llamadas por dolor de pecho son más urgentes?</h2>
+        <h3>Qué aporta a la ciudadanía</h3>
+        <p>Al aplicar las nuevas reglas a llamadas ya registradas por el 061, el porcentaje de casos con una prioridad demasiado baja pasó del 6,7 % al 4,0 %. También se acortó la diferencia entre mujeres y hombres.</p>
+        <h3>Validación temporal</h3>
+        <p>El equipo usó aprendizaje automático para proponer preguntas de sí o no y probó las reglas con llamadas de un periodo posterior.</p>
+        <p class="pub-limit">Queda por medir cómo afectan al tiempo de respuesta durante las llamadas reales.</p>
+        <div class="pub-citation">
+          <h3>Emergencias</h3>
+          <a lang="es" href="https://doi.org/10.55633/s3me/111.2026" target="_blank" rel="noopener">Rediseño del triaje telefónico para dolor torácico no traumático mediante reglas deterministas derivadas por aprendizaje automático: desarrollo y validación temporal <i class="fa fa-external-link" aria-hidden="true"></i></a>
+          <p>Carlos Romero-Olóriz · María José Luque-Hernández · Álvaro Ritoré-Hidalgo · Cristina López-López · Ángel Serrano-Alarcón · Miguel Ángel Armengol de la Hoz</p>
+        </div>
+      </div>
+      <footer><a class="pub-original" href="https://doi.org/10.55633/s3me/111.2026" target="_blank" rel="noopener">Leer el original <i class="fa fa-external-link" aria-hidden="true"></i></a></footer>
+    </div>
+  </dialog>
+</article>
+<article class="pub-card">
+  <div class="pub-tags">
+    <span class="pub-area"><i class="fa fa-phone" aria-hidden="true"></i>Urgencias</span>
+    <span class="pub-method">Protocolo de estudio</span>
+  </div>
+  <h3 id="pub-protocol-heading">¿Puede la IA ayudar a detectar una emergencia por teléfono?</h3>
+  <div class="pub-source"><span>BMJ Open</span><small>M. J. Luque-Hernández et al.</small></div>
+  <div class="pub-actions">
+    <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-protocol" aria-labelledby="pub-protocol-info pub-protocol-heading">
+      <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-protocol-info">Qué aporta</span>
+    </button>
+    <a class="pub-doi" href="https://doi.org/10.1136/bmjopen-2025-113242" target="_blank" rel="noopener" aria-label="Leer original en otra pestaña · ¿Puede la IA ayudar a detectar una emergencia por teléfono?">Leer original <i class="fa fa-external-link" aria-hidden="true"></i></a>
+  </div>
+  <dialog class="pub-sheet" id="pub-protocol" aria-labelledby="pub-protocol-name">
+    <div class="pub-inner">
+      <header class="pub-head">
+        <span>Protocolo · 2026</span>
+        <form method="dialog"><button type="submit" class="pub-close" aria-label="Cerrar ficha" autofocus><i class="fa fa-times" aria-hidden="true"></i></button></form>
+      </header>
+      <div class="pub-body" tabindex="0" role="region" aria-label="Detalle de la publicación">
+        <h2 id="pub-protocol-name">¿Puede la IA ayudar a detectar una emergencia por teléfono?</h2>
+        <h3>Qué aporta a la ciudadanía</h3>
+        <p>El proyecto trIAje estudia cómo reconocer antes una parada cardíaca, un ictus o una dificultad respiratoria grave durante una llamada al 061.</p>
+        <h3>Protocolo de estudio</h3>
+        <p>El equipo combinará datos de llamadas de 2020 a 2024 con la atención posterior. Comparará la prioridad asignada por el sistema actual con la que propone un modelo de IA.</p>
+        <p class="pub-limit">El protocolo describe el plan de investigación. Todavía no ofrece resultados sobre la eficacia de la IA.</p>
+        <div class="pub-citation">
+          <h3>BMJ Open</h3>
+          <a lang="en" href="https://doi.org/10.1136/bmjopen-2025-113242" target="_blank" rel="noopener">trIAje project: protocol for a retrospective cohort study to optimise AI-assisted telephone triage of time-sensitive conditions in emergency medical services <i class="fa fa-external-link" aria-hidden="true"></i></a>
+          <p>María José Luque-Hernández · Carlos Romero-Olóriz · Álvaro Ritoré-Hidalgo · Ángel Serrano Alarcón · Cristina López López · Auxiliadora Caballero-García · Miguel Ángel Armengol de la Hoz</p>
+        </div>
+      </div>
+      <footer><a class="pub-original" href="https://doi.org/10.1136/bmjopen-2025-113242" target="_blank" rel="noopener">Leer el original <i class="fa fa-external-link" aria-hidden="true"></i></a></footer>
+    </div>
+  </dialog>
+</article>
+  </div>
+
 </div>
+</section>
+<section class="slide" data-name="Publicaciones 2" aria-labelledby="pub-group-2">
+<div class="slide-content pub-content">
+  <div class="pub-intro">
+    <div class="pub-chapter">Publicaciones<span>Trabajos 3–4 de 8</span></div>
+    <h2 class="title" id="pub-group-2">Ante un posible <em>ictus</em></h2>
+  </div>
+  <div class="pub-pair">
+<article class="pub-card">
+  <div class="pub-tags">
+    <span class="pub-area"><i class="fa fa-ambulance" aria-hidden="true"></i>Ictus</span>
+    <span class="pub-method">Análisis poblacional</span>
+  </div>
+  <h3 id="pub-priority-heading">¿Cuándo hace falta una respuesta inmediata?</h3>
+  <div class="pub-source"><span>Emergencias</span><small>M. J. Luque-Hernández et al.</small></div>
+  <div class="pub-actions">
+    <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-priority" aria-labelledby="pub-priority-info pub-priority-heading">
+      <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-priority-info">Qué aporta</span>
+    </button>
+    <a class="pub-doi" href="https://doi.org/10.55633/s3me/063.2026" target="_blank" rel="noopener" aria-label="Leer original en otra pestaña · ¿Cuándo hace falta una respuesta inmediata?">Leer original <i class="fa fa-external-link" aria-hidden="true"></i></a>
+  </div>
+  <dialog class="pub-sheet" id="pub-priority" aria-labelledby="pub-priority-name">
+    <div class="pub-inner">
+      <header class="pub-head">
+        <span>Comunicación científica · 2026</span>
+        <form method="dialog"><button type="submit" class="pub-close" aria-label="Cerrar ficha" autofocus><i class="fa fa-times" aria-hidden="true"></i></button></form>
+      </header>
+      <div class="pub-body" tabindex="0" role="region" aria-label="Detalle de la publicación">
+        <h2 id="pub-priority-name">¿Cuándo hace falta una respuesta inmediata?</h2>
+        <h3>Qué aporta a la ciudadanía</h3>
+        <p>De los casos que requerían máxima prioridad, el 061 identificó el 47,9 % con la guía de seis pasos y el 29,4 % con la asignación directa. Las personas de mayor edad tenían más riesgo de recibir una prioridad demasiado baja.</p>
+        <h3>Análisis poblacional</h3>
+        <p>Los ocho centros provinciales del 061 en Andalucía compararon la prioridad asignada por teléfono con la que determinó el equipo sanitario al llegar.</p>
+        <p class="pub-limit">La prioridad indica la urgencia de la respuesta. El diagnóstico de ictus requiere una valoración clínica.</p>
+        <div class="pub-citation">
+          <h3>Emergencias</h3>
+          <a lang="es" href="https://doi.org/10.55633/s3me/063.2026" target="_blank" rel="noopener">Rendimiento diagnóstico del triaje telefónico estructurado para la detección de prioridad 1 en la sospecha de ictus prehospitalario: análisis poblacional en Andalucía <i class="fa fa-external-link" aria-hidden="true"></i></a>
+          <p>María José Luque-Hernández · Carlos Romero-Olóriz · Miguel Ángel Armengol de la Hoz · Cristina López-López · Álvaro Ritoré-Hidalgo · Ángel Serrano-Alarcón</p>
+        </div>
+      </div>
+      <footer><a class="pub-original" href="https://doi.org/10.55633/s3me/063.2026" target="_blank" rel="noopener">Leer el original <i class="fa fa-external-link" aria-hidden="true"></i></a></footer>
+    </div>
+  </dialog>
+</article>
+<article class="pub-card">
+  <div class="pub-tags">
+    <span class="pub-area"><i class="fa fa-headphones" aria-hidden="true"></i>Ictus</span>
+    <span class="pub-method">Estudio multicéntrico</span>
+  </div>
+  <h3 id="pub-stroke-heading">¿Qué cambia al hacer una pregunta más?</h3>
+  <div class="pub-source"><span>Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine</span><small>M. J. Luque-Hernández et al.</small></div>
+  <div class="pub-actions">
+    <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-stroke" aria-labelledby="pub-stroke-info pub-stroke-heading">
+      <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-stroke-info">Qué aporta</span>
+    </button>
+    <a class="pub-doi" href="https://doi.org/10.1186/s13049-026-01709-y" target="_blank" rel="noopener" aria-label="Leer original en otra pestaña · ¿Qué cambia al hacer una pregunta más?">Leer original <i class="fa fa-external-link" aria-hidden="true"></i></a>
+  </div>
+  <dialog class="pub-sheet" id="pub-stroke" aria-labelledby="pub-stroke-name">
+    <div class="pub-inner">
+      <header class="pub-head">
+        <span>Artículo · 2026</span>
+        <form method="dialog"><button type="submit" class="pub-close" aria-label="Cerrar ficha" autofocus><i class="fa fa-times" aria-hidden="true"></i></button></form>
+      </header>
+      <div class="pub-body" tabindex="0" role="region" aria-label="Detalle de la publicación">
+        <h2 id="pub-stroke-name">¿Qué cambia al hacer una pregunta más?</h2>
+        <h3>Qué aporta a la ciudadanía</h3>
+        <p>En las llamadas por posible ictus, hacer más preguntas se asoció con menos casos de prioridad demasiado baja y más casos de prioridad excesiva. El hallazgo ayuda a revisar el guion del 061.</p>
+        <h3>Estudio multicéntrico</h3>
+        <p>De las 84.319 llamadas por sospecha de ictus entre 2020 y 2024, en 43.986 se pudo comparar la valoración telefónica con la presencial.</p>
+        <p class="pub-limit">Los datos muestran una asociación. Cada llamada tiene circunstancias que también influyen en la prioridad.</p>
+        <div class="pub-citation">
+          <h3>Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine</h3>
+          <a lang="en" href="https://doi.org/10.1186/s13049-026-01709-y" target="_blank" rel="noopener">Diagnostic performance of structured telephone triage for suspected acute stroke in an emergency coordination centre: a five-year population-based multicentre study <i class="fa fa-external-link" aria-hidden="true"></i></a>
+          <p>María José Luque-Hernández · Carlos Romero-Olóriz · Cristina López-López · Álvaro Ritoré-Hidalgo · Ángel Serrano Alarcón · Sara Díaz · Auxiliadora Caballero-García · Miguel Ángel Armengol de la Hoz</p>
+        </div>
+      </div>
+      <footer><a class="pub-original" href="https://doi.org/10.1186/s13049-026-01709-y" target="_blank" rel="noopener">Leer el original <i class="fa fa-external-link" aria-hidden="true"></i></a></footer>
+    </div>
+  </dialog>
+</article>
+  </div>
+
+</div>
+</section>
+<section class="slide" data-name="Publicaciones 3" aria-labelledby="pub-group-3">
+<div class="slide-content pub-content">
+  <div class="pub-intro">
+    <div class="pub-chapter">Publicaciones<span>Trabajos 5–6 de 8</span></div>
+    <h2 class="title" id="pub-group-3">Estudiar la <em>COVID-19</em></h2>
+  </div>
+  <div class="pub-pair">
+<article class="pub-card">
+  <div class="pub-tags">
+    <span class="pub-area"><i class="fa fa-database" aria-hidden="true"></i>Hospitalización</span>
+    <span class="pub-method">Datos multimodales</span>
+  </div>
+  <h3 id="pub-cdsl-heading">¿Qué revelan las imágenes junto a la historia clínica?</h3>
+  <div class="pub-source"><span>Scientific Data</span><small>Á. Ritoré-Hidalgo et al.</small></div>
+  <div class="pub-actions">
+    <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-cdsl" aria-labelledby="pub-cdsl-info pub-cdsl-heading">
+      <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-cdsl-info">Qué aporta</span>
+    </button>
+    <a class="pub-doi" href="https://doi.org/10.1038/s41597-026-08184-1" target="_blank" rel="noopener" aria-label="Leer original en otra pestaña · ¿Qué revelan las imágenes junto a la historia clínica?">Leer original <i class="fa fa-external-link" aria-hidden="true"></i></a>
+  </div>
+  <dialog class="pub-sheet" id="pub-cdsl" aria-labelledby="pub-cdsl-name">
+    <div class="pub-inner">
+      <header class="pub-head">
+        <span>Descripción de datos · 2026</span>
+        <form method="dialog"><button type="submit" class="pub-close" aria-label="Cerrar ficha" autofocus><i class="fa fa-times" aria-hidden="true"></i></button></form>
+      </header>
+      <div class="pub-body" tabindex="0" role="region" aria-label="Detalle de la publicación">
+        <h2 id="pub-cdsl-name">¿Qué revelan las imágenes junto a la historia clínica?</h2>
+        <h3>Qué aporta a la ciudadanía</h3>
+        <p>La base CDSL permite investigar cómo evolucionó la COVID-19 durante el ingreso. Otros equipos pueden contrastar sus resultados al trabajar con los mismos datos.</p>
+        <h3>Datos multimodales</h3>
+        <p>El equipo reunió información clínica de 4.479 ingresos hospitalarios en España. Parte de esos episodios incluye radiografías o imágenes de tomografía de tórax.</p>
+        <p class="pub-limit">Los datos se anonimizaron para su uso en investigación. El beneficio para los pacientes depende de los estudios que se realicen con ellos.</p>
+        <div class="pub-citation">
+          <h3>Scientific Data</h3>
+          <a lang="en" href="https://doi.org/10.1038/s41597-026-08184-1" target="_blank" rel="noopener">COVID Data for Shared Learning (CDSL): a multimodal publicly accessible dataset of electronic health records and chest imaging from hospitalized COVID-19 patients <i class="fa fa-external-link" aria-hidden="true"></i></a>
+          <p>Álvaro Ritoré-Hidalgo · Jesús Villar Fernández · Andreea M. Oprescu · Edward Christopher Dee · Virginia Pérez Dueñas · Ana Ortiz De Mendivil Arrate · José María Castellano · Miguel Ángel Armengol de la Hoz · Leo Anthony Celi · Alberto Estirado</p>
+        </div>
+      </div>
+      <footer><a class="pub-original" href="https://doi.org/10.1038/s41597-026-08184-1" target="_blank" rel="noopener">Leer el original <i class="fa fa-external-link" aria-hidden="true"></i></a></footer>
+    </div>
+  </dialog>
+</article>
+<article class="pub-card">
+  <div class="pub-tags">
+    <span class="pub-area"><i class="fa fa-bed" aria-hidden="true"></i>UCI</span>
+    <span class="pub-method">Estudio cuasiexperimental</span>
+  </div>
+  <h3 id="pub-icu-heading">¿Qué se observó al estudiar la melatonina en la UCI?</h3>
+  <div class="pub-source"><span>Journal of Medical Virology</span><small>M. Sánchez-García et al.</small></div>
+  <div class="pub-actions">
+    <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-icu" aria-labelledby="pub-icu-info pub-icu-heading">
+      <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-icu-info">Qué aporta</span>
+    </button>
+    <a class="pub-doi" href="https://doi.org/10.1002/jmv.70807" target="_blank" rel="noopener" aria-label="Leer original en otra pestaña · ¿Qué se observó al estudiar la melatonina en la UCI?">Leer original <i class="fa fa-external-link" aria-hidden="true"></i></a>
+  </div>
+  <dialog class="pub-sheet" id="pub-icu" aria-labelledby="pub-icu-name">
+    <div class="pub-inner">
+      <header class="pub-head">
+        <span>Artículo · 2026</span>
+        <form method="dialog"><button type="submit" class="pub-close" aria-label="Cerrar ficha" autofocus><i class="fa fa-times" aria-hidden="true"></i></button></form>
+      </header>
+      <div class="pub-body" tabindex="0" role="region" aria-label="Detalle de la publicación">
+        <h2 id="pub-icu-name">¿Qué se observó al estudiar la melatonina en la UCI?</h2>
+        <h3>Qué aporta a la ciudadanía</h3>
+        <p>En pacientes críticos con COVID-19, el grupo que recibió melatonina junto con la atención habitual tuvo menor mortalidad a los 90 días. El resultado orienta futuras investigaciones.</p>
+        <h3>Estudio cuasiexperimental</h3>
+        <p>El estudio comparó a 335 pacientes durante cuatro periodos que alternaron la atención habitual y la atención habitual con melatonina.</p>
+        <p class="pub-limit">La asignación dependió del periodo de ingreso. El estudio por sí solo no permite recomendar la melatonina como tratamiento.</p>
+        <div class="pub-citation">
+          <h3>Journal of Medical Virology</h3>
+          <a lang="en" href="https://doi.org/10.1002/jmv.70807" target="_blank" rel="noopener">Oral Melatonin in Critically Ill Patients With COVID-19: A Quasi-Experimental Pragmatic Trial <i class="fa fa-external-link" aria-hidden="true"></i></a>
+          <p>Miguel Sánchez-García · Jesús A. F. Tresguerres · Manuel Álvarez-González · Belén de la Hera · Virginia Puebla · Lidia Ybañez · José Manuel Martínez-Sesmero · Antonio Blesa · Juan Carlos Martín-Benítez · Fernando Martínez-Sagasti · Paloma González-Arenas · Sara Domingo · Cándido Pardo · Silmary Maichle · Carolina Postigo · Sara De-Miguel · María Bringas · Raquel González-Casanova · Viktor Yordanov · Alberto Delgado-Iribarren · Esther Culebras · Miguel A. Armengol-de la-Hoz · Antonio Núñez-Reiz</p>
+        </div>
+      </div>
+      <footer><a class="pub-original" href="https://doi.org/10.1002/jmv.70807" target="_blank" rel="noopener">Leer el original <i class="fa fa-external-link" aria-hidden="true"></i></a></footer>
+    </div>
+  </dialog>
+</article>
+  </div>
+
+</div>
+</section>
+<section class="slide" data-name="Publicaciones 4" aria-labelledby="pub-group-4">
+<div class="slide-content pub-content">
+  <div class="pub-intro">
+    <div class="pub-chapter">Publicaciones<span>Trabajos 7–8 de 8</span></div>
+    <h2 class="title" id="pub-group-4">Salud digital y <em>datos abiertos</em></h2>
+  </div>
+  <div class="pub-pair">
+<article class="pub-card">
+  <div class="pub-tags">
+    <span class="pub-area"><i class="fa fa-check-circle-o" aria-hidden="true"></i>Salud digital</span>
+    <span class="pub-method">Evaluación continua</span>
+  </div>
+  <h3 id="pub-digital-heading">¿Cómo evaluar una herramienta que cambia con cada versión?</h3>
+  <div class="pub-source"><span>International Journal of Technology Assessment in Health Care</span><small>A. Kanakapura Sriranga et al.</small></div>
+  <div class="pub-actions">
+    <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-digital" aria-labelledby="pub-digital-info pub-digital-heading">
+      <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-digital-info">Qué aporta</span>
+    </button>
+    <a class="pub-doi" href="https://doi.org/10.1017/S0266462326104097" target="_blank" rel="noopener" aria-label="Leer original en otra pestaña · ¿Cómo evaluar una herramienta que cambia con cada versión?">Leer original <i class="fa fa-external-link" aria-hidden="true"></i></a>
+  </div>
+  <dialog class="pub-sheet" id="pub-digital" aria-labelledby="pub-digital-name">
+    <div class="pub-inner">
+      <header class="pub-head">
+        <span>Propuesta metodológica · 2026</span>
+        <form method="dialog"><button type="submit" class="pub-close" aria-label="Cerrar ficha" autofocus><i class="fa fa-times" aria-hidden="true"></i></button></form>
+      </header>
+      <div class="pub-body" tabindex="0" role="region" aria-label="Detalle de la publicación">
+        <h2 id="pub-digital-name">¿Cómo evaluar una herramienta que cambia con cada versión?</h2>
+        <h3>Qué aporta a la ciudadanía</h3>
+        <p>Una actualización puede cambiar cómo funciona una aplicación sanitaria. La propuesta de ASSESS-DHT ayuda a decidir qué pruebas hacen falta para volver a valorar su utilidad y seguridad.</p>
+        <h3>Evaluación continua</h3>
+        <p>El equipo propone adaptar la evaluación a cada etapa de la tecnología, desde las primeras pruebas hasta el seguimiento durante su uso.</p>
+        <p class="pub-limit">El marco se está probando en estudios piloto. La eficacia de cada herramienta debe estudiarse por separado.</p>
+        <div class="pub-citation">
+          <h3>International Journal of Technology Assessment in Health Care</h3>
+          <a lang="en" href="https://doi.org/10.1017/S0266462326104097" target="_blank" rel="noopener">A life-cycle approach to digital health technology assessment <i class="fa fa-external-link" aria-hidden="true"></i></a>
+          <p>Ashwini Kanakapura Sriranga · Baptiste Vasey · Mateo Campos · Miguel Ángel Armengol de la Hoz · Ruben Casado Arroyo · Stephen Gilbert · Rebecca Mathias · Lucia Osoro · Peter McCulloch</p>
+        </div>
+      </div>
+      <footer><a class="pub-original" href="https://doi.org/10.1017/S0266462326104097" target="_blank" rel="noopener">Leer el original <i class="fa fa-external-link" aria-hidden="true"></i></a></footer>
+    </div>
+  </dialog>
+</article>
+<article class="pub-card">
+  <div class="pub-tags">
+    <span class="pub-area"><i class="fa fa-share-alt" aria-hidden="true"></i>Datos abiertos</span>
+    <span class="pub-method">Bibliometría · preprint</span>
+  </div>
+  <h3 id="pub-open-heading">¿Quién investiga con los datos de salud abiertos?</h3>
+  <div class="pub-source"><span>medRxiv</span><small>R. Gorijavolu et al.</small></div>
+  <div class="pub-actions">
+    <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-open" aria-labelledby="pub-open-info pub-open-heading">
+      <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-open-info">Qué aporta</span>
+    </button>
+    <a class="pub-doi" href="https://doi.org/10.64898/2026.03.20.26348933" target="_blank" rel="noopener" aria-label="Ver preprint en otra pestaña · ¿Quién investiga con los datos de salud abiertos?">Ver preprint <i class="fa fa-external-link" aria-hidden="true"></i></a>
+  </div>
+  <dialog class="pub-sheet" id="pub-open" aria-labelledby="pub-open-name">
+    <div class="pub-inner">
+      <header class="pub-head">
+        <span>Preprint · 2026</span>
+        <form method="dialog"><button type="submit" class="pub-close" aria-label="Cerrar ficha" autofocus><i class="fa fa-times" aria-hidden="true"></i></button></form>
+      </header>
+      <div class="pub-body" tabindex="0" role="region" aria-label="Detalle de la publicación">
+        <h2 id="pub-open-name">¿Quién investiga con los datos de salud abiertos?</h2>
+        <h3>Qué aporta a la ciudadanía</h3>
+        <p>El estudio rastrea qué equipos aprovechan cuatro grandes repositorios de salud y cómo sus hallazgos llegan a otras disciplinas. Permite detectar qué comunidades participan menos en la investigación.</p>
+        <h3>Bibliometría · preprint</h3>
+        <p>El equipo identificó las publicaciones que citan cada repositorio y siguió las referencias a esos trabajos en estudios posteriores.</p>
+        <p class="pub-limit">Esta versión es un preprint pendiente de revisión por pares. Para conocer el beneficio clínico harían falta otros estudios.</p>
+        <div class="pub-citation">
+          <h3>medRxiv</h3>
+          <a lang="en" href="https://doi.org/10.64898/2026.03.20.26348933" target="_blank" rel="noopener">The Power of Open Health Data: Impact, Representation, and Knowledge Diffusion <i class="fa fa-external-link" aria-hidden="true"></i></a>
+          <p>Rahul Gorijavolu · Miguel Ángel Armengol de la Hoz · Catherine Bielick · Sebastian Cajas · Marie-Laure Charpignon · Aya El Mir · Judy W. Gichoya · Hyunjung Gloria Kwak · Kaushik Madapati · Heather Mattie · Lucas McCullum · Rogers Mwavu · Vishnu Nair · Luis Filipe Nakayama · Josephine Nanyonjo · Lama Nazer · Milit S. Patel · Christopher M. Sauer · Leo A. Celi</p>
+        </div>
+      </div>
+      <footer><a class="pub-original" href="https://doi.org/10.64898/2026.03.20.26348933" target="_blank" rel="noopener">Leer el preprint <i class="fa fa-external-link" aria-hidden="true"></i></a></footer>
+    </div>
+  </dialog>
+</article>
+  </div>
+
+</div>
+</section>
+      <section class="slide" data-name="Formación">
+  <div class="slide-content">
+    <div class="lcd-story lcd-training">
+      <header>
+        <div class="kicker">Formación · 2026</div>
+        <h2 class="title">Aprender con <em>datos clínicos.</em></h2>
+      </header>
+      <div class="lcd-pair">
+        <div class="lcd-phd">
+          <h3><i class="fa fa-graduation-cap" aria-hidden="true"></i> Tesis doctorales</h3>
+          <ol class="lcd-theses">
+            <li>IA multimodal en radiología para el pronóstico clínico.</li>
+            <li>Anonimización de datos clínicos con modelos fundacionales.</li>
+            <li>Aprendizaje automático en UCI.</li>
+            <li>Bases de datos clínicas reutilizables con HM Hospitales.</li>
+          </ol>
+        </div>
+        <div class="lcd-placements">
+          <div>
+            <h3><i class="fa fa-file-text-o" aria-hidden="true"></i> Trabajo de fin de máster</h3>
+            <p>Predicción de mortalidad con radiografías de tórax y datos clínicos de Andalucía.</p>
+          </div>
+          <div>
+            <h3><i class="fa fa-stethoscope" aria-hidden="true"></i> Rotación de Medicina Preventiva y Salud Pública</h3>
+            <p>Un residente del Hospital Universitario Virgen del Rocío estudió la artritis reumatoide y la efectividad de la vacuna contra la COVID-19 según el entorno social.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+    </div>
+  </main>
+  <nav class="stepper" aria-label="Navegar por el resumen">
+    <button class="step" id="back" aria-label="Diapositiva anterior"><i class="fa fa-angle-left" aria-hidden="true"></i></button>
+    <button id="hint" type="button" aria-label="Diapositiva siguiente">
+      <span class="gesture" aria-hidden="true"><i class="fa fa-hand-o-right"></i></span>
+      <span class="prompt">Desliza a la derecha</span>
+    </button>
+    <button id="restart" hidden><i class="fa fa-repeat" aria-hidden="true"></i> Volver al inicio</button>
+    <div class="steps-right"><span id="count" aria-hidden="true"></span><button class="step" id="forward" aria-label="Diapositiva siguiente"><i class="fa fa-angle-right" aria-hidden="true"></i></button></div>
+  </nav>
+  <p class="sr" id="announce" role="status" aria-atomic="true"></p>
+</div>
+<dialog id="contents" aria-labelledby="contents-title">
+  <header>
+    <h2 id="contents-title">Índice <em>2026</em></h2>
+    <form method="dialog"><button class="icon-button" aria-label="Cerrar índice" autofocus><i class="fa fa-times" aria-hidden="true"></i></button></form>
+  </header>
+  <nav id="jump" aria-label="Ir a una diapositiva"></nav>
+</dialog>
+<audio id="music" preload="none" loop src="https://raw.githubusercontent.com/Data-Science-Laboratory-FPS/wrapped26/main/.github/music/peterkolaiko-futuristic-science-medicine-technology-glitch-236372.mp3"></audio>
 </body>
 </html>
