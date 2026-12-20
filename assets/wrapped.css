@@ -329,6 +329,43 @@ em {font-style:normal;color:var(--lime)}
   padding:clamp(16px,2.4vw,34px);
   background:linear-gradient(140deg,#183d30e0,#12302b9c);
 }
+.lcd-applications h3 {margin:0}
+.lcd-request-trigger {
+  display:inline-flex;
+  align-items:center;
+  gap:.5em;
+  max-width:100%;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  font-weight:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.lcd-request-trigger .fa {color:var(--lime);font-size:.78em}
+.lcd-request-trigger:hover {color:#dcffe7}
+.lcd-request-trigger:focus-visible {outline:3px solid var(--lime);outline-offset:4px;border-radius:4px}
+.request-sheet {width:min(510px,calc(100vw - 30px))}
+.request-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  list-style:none;
+  padding:0;
+  margin:16px 0 2px;
+}
+.request-list li {
+  border:1px solid #a5dda947;
+  border-radius:999px;
+  padding:7px 11px;
+  color:#c1f3c6;
+  background:#a5dda912;
+  font-size:14px;
+  font-weight:750;
+  line-height:1.15;
+}
 .lcd-story .lcd-tags {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lcd-tags li {
   display:grid;
@@ -596,7 +633,8 @@ em {font-style:normal;color:var(--lime)}
   font-size:clamp(14px,1.1vw,16px);
   line-height:1.25;
 }
-.pub-source span {font-weight:760;color:#f5fff7}
+.pub-source span {display:flex;align-items:flex-start;gap:.45em;font-weight:760;color:#f5fff7}
+.pub-source span .fa {flex:none;margin-top:.12em;color:var(--pub-aqua);font-size:.9em}
 .pub-source small {font-size:.92em;color:var(--pub-text)}
 .pub-actions {
   border-top:1px solid var(--pub-line);
@@ -908,6 +946,7 @@ em {font-style:normal;color:var(--lime)}
 .press-paper:hover {transform:translateY(-2px);box-shadow:0 9px 16px #061b1340}
 .press-paper:focus-visible {outline-color:#f2ffe9;outline-offset:3px}
 .press-paper-head {display:flex;align-items:center;gap:6px;min-width:0}
+.press-paper-head>.fa {flex:none;color:#317152;font-size:10px}
 .press-mark {display:grid;place-items:center;flex:none;width:24px;height:24px;padding:2px;border-radius:6px;background:#1a4935;color:#b9efbd;font-size:8px;font-weight:850;line-height:1;letter-spacing:-.03em;text-align:center}
 .press-masthead {overflow:hidden;flex:1;min-width:0;color:#17412f;font-size:clamp(9px,.83vw,12px);line-height:1.08;font-weight:830;letter-spacing:-.025em;text-overflow:ellipsis;white-space:nowrap}
 .press-paper-rule {height:1px;width:100%;background:#28603c4f}
