@@ -20,58 +20,40 @@
   const requestNavButtons = Array.from(document.querySelectorAll('.request-nav-button'));
   const requestDetails = {
     SAIDIS: {
-      title:'SAIDIS · Alerta de riesgo tras el alta',
-      summary:'Sistema de alerta basado en IA para estimar el riesgo de reintento suicida severo tras un ingreso en UCI por una tentativa grave.',
-      points:[
-        'Integra historia clínica longitudinal, registros hospitalarios y texto clínico de atención primaria y especializada.',
-        'Explora procesamiento del lenguaje natural y modelos de lenguaje abiertos para apoyar la estratificación preventiva.'
-      ],
+      title:'SAIDIS · Prevención de intentos graves de suicidio',
+      summary:'Predicción del riesgo de reintento grave mediante la historia clínica y el análisis de texto con IA.',
+      points:['Orientado a facilitar la intervención preventiva tras el alta.'],
       status:'Solicitud presentada en 2026.'
     },
     VIGIA: {
-      title:'VIGIA · Vigilancia en emergencias prehospitalarias',
-      summary:'Análisis epidemiológico y modelos predictivos para conocer mejor la atención del 061 y anticipar riesgos durante la asistencia prehospitalaria.',
-      points:[
-        'Caracteriza el perfil clínico, epidemiológico y operativo de pacientes críticos atendidos por el CES-061.',
-        'Busca identificar tempranamente pacientes con alto riesgo de eventos adversos durante la atención.'
-      ],
+      title:'VIGIA · Emergencias prehospitalarias',
+      summary:'Estudio de pacientes críticos atendidos por el 061 y predicción de eventos adversos durante la atención.',
+      points:[],
       status:'Solicitud AES 2026.'
     },
     'ARIES-UCI': {
       title:'ARIES-UCI · Resistencia antimicrobiana',
-      summary:'Modelos de IA para estimar tempranamente el riesgo de resistencia antimicrobiana en UCI y apoyar la elección del antibiótico empírico.',
-      points:[
-        'Analiza datos clínicos, microbiológicos y de tratamientos disponibles antes del antibiograma.',
-        'La propuesta contempla evaluar calibración, interpretabilidad, robustez y equidad de los modelos.'
-      ],
-      status:'Solicitud de investigación presentada en 2026.'
+      summary:'Predicción temprana de la resistencia a antibióticos para apoyar la elección del tratamiento empírico en UCI.',
+      points:[],
+      status:'Solicitud presentada en 2026.'
     },
     'iARIES-ICU': {
       title:'iARIES-ICU · Colaboración España–Corea',
-      summary:'Marco internacional para evaluar modelos de IA que estiman el riesgo de resistencia antimicrobiana en pacientes de UCI antes del antibiograma.',
-      points:[
-        'Compara cohortes de España y Corea para estudiar la validación externa y la transportabilidad entre sistemas sanitarios.',
-        'Incluye evaluación de calibración, recalibración e interpretabilidad de los modelos.'
-      ],
+      summary:'Validación y recalibración de modelos de resistencia antimicrobiana en UCI entre dos sistemas sanitarios.',
+      points:[],
       status:'La solicitud INT2026 AEI–NRF figura como no concedida.'
     },
     'ORIONE-GEO': {
       title:'ORIONE-GEO · Planificación territorial del 061',
-      summary:'Sistema modular de IA para apoyar la planificación operativa y territorial de los centros coordinadores del 061 en Andalucía.',
-      points:[
-        'Predice el volumen, la distribución geográfica y los patrones temporales de la demanda.',
-        'Estratifica la demanda por gravedad y estima tiempos de respuesta sobre la red viaria para comparar configuraciones de recursos.'
-      ],
-      status:'Solicitud regional presentada en 2026.'
+      summary:'Predicción de demanda, gravedad y tiempos de respuesta para distribuir los recursos asistenciales con eficiencia y equidad.',
+      points:[],
+      status:'Solicitud presentada en 2026.'
     },
     'DECIDE-Dx': {
       title:'DECIDE-Dx · Tecnologías diagnósticas',
-      summary:'Marco multicriterio para orientar decisiones públicas sobre tecnologías diagnósticas desarrolladas en el sistema sanitario.',
-      points:[
-        'Ayuda a priorizar, proteger, madurar, transferir o implementar tecnologías diagnósticas.',
-        'Integra criterios clínicos, económicos, tecnológicos y de valor público; la propuesta plantea validación retrospectiva con casos anteriores.'
-      ],
-      status:'Solicitud presentada a FECYT en 2026.'
+      summary:'Marco de decisión para priorizar, proteger, evaluar y transferir tecnologías diagnósticas de valor para el sistema público.',
+      points:[],
+      status:'Solicitud presentada en 2026.'
     }
   };
   function selectRequest(name) {
@@ -80,6 +62,7 @@
       requestTitle.textContent = 'Nuevas solicitudes del LCD';
       requestSummary.textContent = 'Se presentaron seis propuestas de investigación e innovación. Pulsa una miniatura para consultar su objetivo.';
       requestPoints.replaceChildren();
+      requestPoints.hidden = true;
       requestStatus.hidden = true;
       requestStatus.textContent = '';
     } else {
@@ -90,6 +73,7 @@
         point.textContent = text;
         return point;
       }));
+      requestPoints.hidden = !details.points.length;
       requestStatus.hidden = !details.status;
       requestStatus.textContent = details.status || '';
     }
@@ -111,84 +95,265 @@
       if (event.target === requestSheet) requestSheet.close();
     });
   }
-})(); 
+})();
 
-// Keep external pages inside the Wrapped so the user can return with one clear action.
+// Use a single native dialog for original pages and their readable previews.
 (() => {
   const viewer = document.getElementById('external-viewer');
   if (!viewer) return;
-  const frame = document.getElementById('external-viewer-frame');
+
+  let frame = document.getElementById('external-viewer-frame');
+  const webPanel = document.getElementById('external-viewer-web');
+  const reader = document.getElementById('external-viewer-reader');
   const closeButton = document.getElementById('external-viewer-close');
+  const switchButton = document.getElementById('external-viewer-switch');
   const title = document.getElementById('external-viewer-title');
+  const emblem = document.getElementById('external-viewer-emblem');
   const loading = document.getElementById('external-viewer-loading');
   const meta = document.getElementById('external-viewer-meta');
   const openOutside = document.getElementById('external-viewer-open');
+  const paperSheets = new Map(
+    Array.from(document.querySelectorAll('dialog[data-paper-url]'), sheet => [
+      new URL(sheet.dataset.paperUrl, document.baseURI).href, sheet
+    ])
+  );
+  let activeSource = null;
   let lastTrigger = null;
+  let loadTimer = null;
 
-  const labelFor = link => {
-    const aria = (link.getAttribute('aria-label') || '').trim();
-    if (aria) return aria
-      .replace(/^Abrir en [^:]+:\s*/i, '')
-      .replace(/^Leer (el )?/i, '')
-      .replace(/^Ver /i, '')
-      .replace(/\s*·\s*¿.*$/, '')
-      .trim();
-    const text = (link.textContent || '').replace(/\s+/g, ' ').trim();
-    return text || 'Enlace externo';
+  const resources = {
+    'https://assess-dht.eu/': {
+      source:'ASSESS-DHT', mark:'EU',
+      title:'Evaluación de tecnologías digitales en salud',
+      description:'Proyecto europeo para desarrollar metodologías de evaluación aplicables a las distintas etapas de una tecnología sanitaria digital.'
+    },
+    'https://bridge-ihi.eu/': {
+      source:'BRIDGE', mark:'EU',
+      title:'Entornos de prueba para innovaciones sanitarias',
+      description:'Iniciativa europea para explorar cómo evaluar herramientas innovadoras en entornos controlados y facilitar su incorporación responsable al sistema sanitario.'
+    },
+    'https://intellilung-project.eu/': {
+      source:'IntelliLung', mark:'EU',
+      title:'IntelliLung · soporte respiratorio inteligente',
+      description:'Proyecto europeo de desarrollo y validación de sistemas de apoyo clínico para personalizar la ventilación mecánica de pacientes en cuidados intensivos.'
+    },
+    'https://eperinatal.es/': {
+      source:'e-Perinatal', mark:'EU',
+      title:'e-Perinatal · salud mental durante la maternidad',
+      description:'Proyecto liderado por Emma Motrico, de la Universidad de Sevilla y del IBiS. La línea e-Perinatal–Clinical desarrolla herramientas de apoyo a la prevención y la detección temprana de problemas de salud mental durante el embarazo y el posparto.'
+    },
+    'https://aida.scika.org/?page=proceedingsjournals': {
+      source:'AIDA 2026', mark:'AIDA',
+      title:'International Conference on AI and Data Analytics for Digital Transformation',
+      description:'Congreso celebrado en Sevilla del 11 al 13 de noviembre de 2026. Las contribuciones aceptadas como póster pueden incorporarse al libro de actas con ISBN tras la entrega de la versión final.'
+    },
+    'https://commons.wikimedia.org/wiki/File:Boehringer_Ingelheim_Logo_RGB_Accent_Green.svg': {
+      source:'Wikimedia Commons', mark:'BI',
+      title:'Logotipo de Boehringer Ingelheim',
+      description:'Fuente y atribución del logotipo que aparece en el proyecto ARAI.'
+    },
+    'https://creativecommons.org/licenses/by-sa/4.0/deed.es': {
+      source:'Creative Commons', mark:'CC',
+      title:'Licencia CC BY-SA 4.0',
+      description:'Licencia de reconocimiento y compartir igual aplicable al recurso indicado.'
+    }
   };
+
+  function element(tag, className, content) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content) node.textContent = content;
+    return node;
+  }
+
+  function originalButton(url, label) {
+    const a = element('a', 'reader-original', label);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    const icon = element('i', 'fa fa-external-link');
+    icon.setAttribute('aria-hidden', 'true');
+    a.append(' ', icon);
+    return a;
+  }
+
+  function paperPreview(sheet, url) {
+    const article = element('article', 'reader-article reader-paper');
+    const bar = element('div', 'reader-section', 'Referencia científica · Vista de lectura');
+    const reference = sheet.querySelector('.pub-reference').cloneNode(true);
+    const impact = sheet.querySelector('.pub-impact').cloneNode(true);
+    reference.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+    impact.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+    article.append(bar, reference, impact, originalButton(url, 'Consultar la publicación original'));
+    return article;
+  }
+
+  function resourcePreview(details, url) {
+    const article = element('article', 'reader-article reader-resource');
+    article.append(
+      element('div', 'reader-section', 'Información de la fuente'),
+      element('h2', 'reader-headline', details.title),
+      element('p', 'reader-deck', details.description || ''),
+      element('p', 'reader-url', new URL(url).hostname),
+      originalButton(url, 'Consultar la fuente original')
+    );
+    return article;
+  }
+
+  function sourceFor(link) {
+    const url = link.href;
+    const template = document.getElementById(link.dataset.preview || '');
+    if (template instanceof HTMLTemplateElement) {
+      return {
+        url,
+        webUrl: link.dataset.embed === 'true' ? url : '',
+        name: template.dataset.source,
+        mark: template.dataset.mark,
+        icon: 'fa-newspaper-o',
+        content: template.content.cloneNode(true)
+      };
+    }
+
+    const paper = paperSheets.get(url);
+    if (paper) {
+      return {
+        url,
+        webUrl: paper.dataset.frameUrl || '',
+        name: paper.querySelector('.pub-journal-name').textContent.trim(),
+        mark: '',
+        icon: 'fa-book',
+        content: paperPreview(paper, url)
+      };
+    }
+
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    const fallbackLabel = link.getAttribute('aria-label') ||
+      link.textContent.replace(/\s+/g, ' ').trim() ||
+      link.querySelector('img')?.alt || host;
+    const details = resources[url] || {
+      source: host,
+      title: fallbackLabel,
+      description: ''
+    };
+    return {
+      url,
+      webUrl: link.dataset.embed === 'true' ? url : '',
+      name: details.source,
+      mark: details.mark || '',
+      icon: 'fa-globe',
+      content: resourcePreview(details, url)
+    };
+  }
+
+  function showMode(mode) {
+    if (!activeSource) return;
+    clearTimeout(loadTimer);
+    const showWeb = mode === 'web' && Boolean(activeSource.webUrl);
+    viewer.dataset.mode = showWeb ? 'web' : 'reader';
+    reader.hidden = showWeb;
+    webPanel.hidden = !showWeb;
+    switchButton.hidden = !activeSource.webUrl;
+
+    const switchIcon = switchButton.querySelector('.fa');
+    const switchText = switchButton.querySelector('span');
+    const switchLabel = showWeb ? 'Vista de lectura' : 'Página original';
+    switchIcon.className = showWeb ? 'fa fa-align-left' : 'fa fa-globe';
+    switchText.textContent = showWeb ? 'Lectura' : 'Página';
+    switchButton.setAttribute('aria-label', switchLabel);
+    switchButton.title = switchLabel;
+    switchButton.setAttribute('aria-pressed', String(!showWeb));
+    meta.textContent = showWeb ? 'Página original' : 'Vista de lectura · Wrapped';
+
+    if (showWeb) {
+      loading.hidden = false;
+      const freshFrame = frame.cloneNode(false);
+      freshFrame.title = activeSource.name + ' · página original';
+      freshFrame.src = activeSource.webUrl;
+      freshFrame.addEventListener('load', () => {
+        if (freshFrame !== frame || !viewer.open || viewer.dataset.mode !== 'web') return;
+        loading.hidden = true;
+        clearTimeout(loadTimer);
+      });
+      freshFrame.addEventListener('error', () => {
+        if (freshFrame === frame && viewer.open) showMode('reader');
+      });
+      frame.replaceWith(freshFrame);
+      frame = freshFrame;
+      // A document may be visible before its ads and other resources finish loading.
+      // Fall back only if navigation has not left the initial empty document.
+      loadTimer = setTimeout(() => {
+        if (freshFrame !== frame || !viewer.open || viewer.dataset.mode !== 'web') return;
+        loading.hidden = true;
+        if (freshFrame.contentDocument?.URL === 'about:blank') showMode('reader');
+      }, 9000);
+    } else {
+      frame.removeAttribute('src');
+      loading.hidden = true;
+      reader.scrollTop = 0;
+    }
+  }
+
+  function openViewer(link) {
+    const source = sourceFor(link);
+    lastTrigger = link;
+    activeSource = source;
+    title.textContent = source.name;
+    title.title = source.name;
+    if (source.mark) {
+      emblem.textContent = source.mark;
+    } else {
+      emblem.replaceChildren(element('i', 'fa ' + source.icon));
+    }
+    openOutside.href = source.url;
+    reader.replaceChildren(source.content);
+    viewer.showModal();
+    showMode(source.webUrl ? 'web' : 'reader');
+    closeButton.focus({preventScroll:true});
+  }
 
   function closeViewer() {
     if (viewer.open) viewer.close();
   }
 
-  function openViewer(link) {
-    const href = link.getAttribute('href');
-    if (!href || !/^https?:\/\//i.test(href)) return;
-    const label = labelFor(link);
-    const url = new URL(href, window.location.href).href;
-    lastTrigger = link;
-    title.textContent = label;
-    frame.title = label;
-    frame.src = 'about:blank';
-    loading.hidden = false;
-    loading.innerHTML = '<i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"></i> Cargando…';
-    meta.textContent = 'Fuente externa · ' + new URL(url).hostname;
-    openOutside.href = url;
-    try {
-      if (!viewer.open) viewer.showModal();
-    } catch (error) {
-      if (!viewer.open) viewer.show();
-    }
-    frame.src = url;
-    closeButton.focus({preventScroll:true});
+  // This handler runs after the stage's swipe handler, so a gesture cannot open a link.
+  for (const link of document.querySelectorAll('a[href^="https://"], a[href^="http://"]')) {
+    if (link.closest('#external-viewer')) continue;
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', viewer.id);
   }
-
-  // Capture before the browser follows target="_blank", including keyboard activation.
   document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const target = event.target instanceof Element ? event.target : null;
     const link = target && target.closest('a[href]');
     if (!link || link.closest('#external-viewer')) return;
     if (!/^https?:\/\//i.test(link.getAttribute('href') || '')) return;
-    event.preventDefault();
-    event.stopPropagation();
-    openViewer(link);
-  }, true);
-
-  frame.addEventListener('load', () => { loading.hidden = true; });
-  closeButton.addEventListener('click', closeViewer);
-  viewer.addEventListener('click', event => {
-    if (event.target === viewer) closeViewer();
+    try {
+      openViewer(link);
+      event.preventDefault();
+    } catch (error) {
+      // Preserve the link's normal behaviour if a browser cannot create a dialog.
+      if (viewer.open) viewer.close();
+    }
   });
+
+  switchButton.addEventListener('click', () => {
+    showMode(viewer.dataset.mode === 'web' ? 'reader' : 'web');
+  });
+  closeButton.addEventListener('click', closeViewer);
   viewer.addEventListener('cancel', event => {
     event.preventDefault();
     closeViewer();
   });
   viewer.addEventListener('close', () => {
-    frame.src = 'about:blank';
+    clearTimeout(loadTimer);
+    frame.removeAttribute('src');
+    webPanel.hidden = true;
+    reader.hidden = true;
+    reader.replaceChildren();
     loading.hidden = true;
-    if (lastTrigger && lastTrigger.isConnected) {
-      lastTrigger.focus({preventScroll:true});
-    }
+    activeSource = null;
+    if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus({preventScroll:true});
     lastTrigger = null;
   });
 })();
