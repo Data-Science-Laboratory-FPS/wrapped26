@@ -1776,3 +1776,28 @@ em {font-style:normal;color:var(--lime)}
     to {opacity:1;transform:none}
   }
 }
+
+
+/* On wide screens the integrated page reads as a returnable window over the Wrapped. */
+.external-viewer {
+  inset:0;
+  width:min(1400px,calc(100vw - 40px));
+  height:min(92vh,calc(100dvh - 40px));
+  margin:auto;
+  border:1px solid #c5f8dc52;
+  border-radius:26px;
+  box-shadow:0 28px 100px #011b18d9;
+}
+.external-viewer-shell {
+  overflow:hidden;
+  border-radius:inherit;
+}
+@media (max-width:760px) {
+  .external-viewer {
+    width:100vw;
+    height:100vh;
+    height:100dvh;
+    border:0;
+    border-radius:0;
+  }
+}
