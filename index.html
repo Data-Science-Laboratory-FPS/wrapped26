@@ -115,9 +115,10 @@
 .arai-banner .review-orbit>.fa{position:static;width:auto;height:auto;animation:none;font-size:34px;color:var(--lime)}
 
 /* Consistent right-swipe affordance on every slide; icon remains a real accessible next button. */
-.navrow .gesture-next{width:88px;height:48px;min-width:88px!important;padding:0;overflow:hidden;border-color:#a5dda96b;background:#ffffff0d}
+.navrow .gesture-next{width:88px;height:48px;min-width:88px!important;padding:0;overflow:hidden;border:0!important;background:transparent!important;box-shadow:none!important}
 .gesture-track{position:relative;display:flex;align-items:center;justify-content:flex-start;width:100%;height:100%;padding:0 12px}
-.gesture-track:before{content:"";position:absolute;left:16px;right:15px;top:50%;height:2px;background:linear-gradient(90deg,#ffffff4a,var(--lime));transform:translateY(-50%)}
+.gesture-track:before{content:"";position:absolute;left:16px;right:15px;top:50%;height:2px;background:linear-gradient(90deg,#ffffff4a,var(--lime));transform:translateY(-50%);opacity:0;transition:opacity .16s ease}
+.stage.is-dragging .gesture-track:before{opacity:1}
 .gesture-finger{position:relative;z-index:1;display:inline-block;font-size:23px!important;color:var(--lime);filter:drop-shadow(0 0 7px #a5dda96b)}
 .slide.active .gesture-finger{animation:gestureAdvance 1.45s cubic-bezier(.42,0,.32,1) infinite}
 @keyframes gestureAdvance{0%,12%{transform:translateX(0);opacity:.55}70%{transform:translateX(36px);opacity:1}88%,100%{transform:translateX(36px);opacity:.55}}
@@ -135,6 +136,7 @@
 .panorama-banner{grid-template-columns:130px 1fr}
 .stage.is-dragging{cursor:grabbing;user-select:none}
 @media(max-width:700px){.slide .navrow{margin-top:14px;padding:8px 18px max(12px,env(safe-area-inset-bottom));gap:7px}.panorama-banner{grid-template-columns:76px 1fr}}
+.navrow .gesture-next:hover,.navrow .gesture-next:focus-visible{background:transparent!important;filter:none;outline:2px solid #a5dda97a;outline-offset:3px;border-radius:50%}
 </style>
 </head>
 <body>
