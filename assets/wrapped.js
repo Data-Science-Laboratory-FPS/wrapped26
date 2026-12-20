@@ -12,16 +12,98 @@
     });
   }
   const requestSheet = document.getElementById('requests-info');
-  const requestSelected = document.getElementById('request-selected');
-  const requestTriggers = document.querySelectorAll('.lcd-request-trigger, .request-thumb');
+  const requestTriggers = document.querySelectorAll('.lcd-request-trigger, .request-thumb, .request-nav-button');
+  const requestTitle = document.getElementById('requests-info-title');
+  const requestSummary = document.getElementById('request-summary');
+  const requestPoints = document.getElementById('request-points');
+  const requestStatus = document.getElementById('request-status');
+  const requestNavButtons = Array.from(document.querySelectorAll('.request-nav-button'));
+  const requestDetails = {
+    SAIDIS: {
+      title:'SAIDIS · Alerta de riesgo tras el alta',
+      summary:'Sistema de alerta basado en IA para estimar el riesgo de reintento suicida severo tras un ingreso en UCI por una tentativa grave.',
+      points:[
+        'Integra historia clínica longitudinal, registros hospitalarios y texto clínico de atención primaria y especializada.',
+        'Explora procesamiento del lenguaje natural y modelos de lenguaje abiertos para apoyar la estratificación preventiva.'
+      ],
+      status:'Solicitud presentada en 2026.'
+    },
+    VIGIA: {
+      title:'VIGIA · Vigilancia en emergencias prehospitalarias',
+      summary:'Análisis epidemiológico y modelos predictivos para conocer mejor la atención del 061 y anticipar riesgos durante la asistencia prehospitalaria.',
+      points:[
+        'Caracteriza el perfil clínico, epidemiológico y operativo de pacientes críticos atendidos por el CES-061.',
+        'Busca identificar tempranamente pacientes con alto riesgo de eventos adversos durante la atención.'
+      ],
+      status:'Solicitud AES 2026.'
+    },
+    'ARIES-UCI': {
+      title:'ARIES-UCI · Resistencia antimicrobiana',
+      summary:'Modelos de IA para estimar tempranamente el riesgo de resistencia antimicrobiana en UCI y apoyar la elección del antibiótico empírico.',
+      points:[
+        'Analiza datos clínicos, microbiológicos y de tratamientos disponibles antes del antibiograma.',
+        'La propuesta contempla evaluar calibración, interpretabilidad, robustez y equidad de los modelos.'
+      ],
+      status:'Solicitud de investigación presentada en 2026.'
+    },
+    'iARIES-ICU': {
+      title:'iARIES-ICU · Colaboración España–Corea',
+      summary:'Marco internacional para evaluar modelos de IA que estiman el riesgo de resistencia antimicrobiana en pacientes de UCI antes del antibiograma.',
+      points:[
+        'Compara cohortes de España y Corea para estudiar la validación externa y la transportabilidad entre sistemas sanitarios.',
+        'Incluye evaluación de calibración, recalibración e interpretabilidad de los modelos.'
+      ],
+      status:'La solicitud INT2026 AEI–NRF figura como no concedida.'
+    },
+    'ORIONE-GEO': {
+      title:'ORIONE-GEO · Planificación territorial del 061',
+      summary:'Sistema modular de IA para apoyar la planificación operativa y territorial de los centros coordinadores del 061 en Andalucía.',
+      points:[
+        'Predice el volumen, la distribución geográfica y los patrones temporales de la demanda.',
+        'Estratifica la demanda por gravedad y estima tiempos de respuesta sobre la red viaria para comparar configuraciones de recursos.'
+      ],
+      status:'Solicitud regional presentada en 2026.'
+    },
+    'DECIDE-Dx': {
+      title:'DECIDE-Dx · Tecnologías diagnósticas',
+      summary:'Marco multicriterio para orientar decisiones públicas sobre tecnologías diagnósticas desarrolladas en el sistema sanitario.',
+      points:[
+        'Ayuda a priorizar, proteger, madurar, transferir o implementar tecnologías diagnósticas.',
+        'Integra criterios clínicos, económicos, tecnológicos y de valor público; la propuesta plantea validación retrospectiva con casos anteriores.'
+      ],
+      status:'Solicitud presentada a FECYT en 2026.'
+    }
+  };
+  function selectRequest(name) {
+    const details = requestDetails[name];
+    if (!details) {
+      requestTitle.textContent = 'Nuevas solicitudes del LCD';
+      requestSummary.textContent = 'Se presentaron seis propuestas de investigación e innovación. Pulsa una miniatura para consultar su objetivo.';
+      requestPoints.replaceChildren();
+      requestStatus.hidden = true;
+      requestStatus.textContent = '';
+    } else {
+      requestTitle.textContent = details.title;
+      requestSummary.textContent = details.summary;
+      requestPoints.replaceChildren(...details.points.map(text => {
+        const point = document.createElement('li');
+        point.textContent = text;
+        return point;
+      }));
+      requestStatus.hidden = !details.status;
+      requestStatus.textContent = details.status || '';
+    }
+    for (const button of requestNavButtons) {
+      button.setAttribute('aria-pressed',String(button.dataset.request === name));
+    }
+  }
   if (requestSheet) {
     document.body.append(requestSheet);
     for (const button of requestTriggers) {
       button.addEventListener('click', () => {
-        const name = button.dataset.request;
-        requestSelected.hidden = !name;
-        requestSelected.textContent = name ? `Solicitud seleccionada: ${name}` : '';
-        requestSheet.showModal();
+        const name = button.dataset.request || '';
+        selectRequest(name);
+        if (!requestSheet.open) requestSheet.showModal();
         requestSheet.querySelector('.pub-body').scrollTop = 0;
       });
     }
