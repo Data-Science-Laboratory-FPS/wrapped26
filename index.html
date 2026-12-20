@@ -131,7 +131,7 @@
 .slide .navrow .hint{text-align:center;flex:none;width:100%;}
 .slide .navrow .gesture-next{align-self:center}
 .slide:not(.cover) .slide-content{display:flex;flex-direction:column;justify-content:center;min-height:100%}
-.slide:not(.cover) .navrow{position:sticky;bottom:0;z-index:3;margin-top:auto;padding-top:12px;background:linear-gradient(180deg,transparent 0%,#10271be8 34%);}
+.slide:not(.cover) .navrow{position:sticky;bottom:0;z-index:3;margin-top:auto;padding-top:12px;background:transparent;}
 @media(max-width:700px){.cover .hero{font-size:clamp(35px,9.5vw,42px);line-height:.98}.cover .swipe-demo{margin-top:10px}}
 .panorama-banner{grid-template-columns:130px 1fr}
 .stage.is-dragging{cursor:grabbing;user-select:none}
@@ -197,7 +197,7 @@
   document.querySelectorAll('.clinical-icon[data-icon]').forEach(icon=>{icon.innerHTML=clinicalSvgs[icon.dataset.icon]||'';});
   progress.innerHTML=slides.map(()=>'<span><b></b></span>').join('');
   const bars=Array.from(progress.querySelectorAll('b'));
-  const swiper=new Swiper(stage,{effect:'cube',cubeEffect:{slideShadows:true,shadow:true,shadowOffset:14,shadowScale:.94},speed:760,loop:false,grabCursor:false,allowTouchMove:false,preventInteractionOnTransition:true,observer:true,observeParents:true});
+  const swiper=new Swiper(stage,{effect:'cube',cubeEffect:{slideShadows:true,shadow:true,shadowOffset:14,shadowScale:.94},speed:560,loop:false,grabCursor:false,allowTouchMove:false,preventInteractionOnTransition:false,observer:true,observeParents:true});
   function syncProgress(){const index=swiper.activeIndex||0;slides.forEach((slide,i)=>slide.classList.toggle('active',i===index));bars.forEach((bar,i)=>bar.style.width=i<index?'100%':i===index?'65%':'0%');count.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');slides[index].scrollTop=0;}
   swiper.on('slideChange',syncProgress);
   swiper.on('slideChangeTransitionStart',()=>{if(!muted)music.play().catch(()=>{});});
@@ -219,7 +219,7 @@
     if(!gesture||event.pointerId!==gesture.id)return;
     const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y,wasHorizontal=gesture.horizontal;
     gesture=null;stage.classList.remove('is-dragging');
-    if(wasHorizontal&&Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.12){
+    if(wasHorizontal&&Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.12){
       suppressNextClickUntil=performance.now()+500;
       if(event.cancelable)event.preventDefault();
       dx>0?next():previous();
