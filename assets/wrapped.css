@@ -105,6 +105,9 @@ em {font-style:normal;color:var(--lime)}
 }
 #chapters {font-size:14px;gap:8px;padding:0 12px;font-weight:680}
 #chapters i {font-size:15px}
+.language-button {gap:5px;padding:0 10px;min-width:52px;font-size:12px;font-weight:800;letter-spacing:.04em}
+.language-button .fa {font-size:15px;color:var(--mint)}
+.language-code {font-size:11px;line-height:1}
 .progress {
   position:absolute;
   inset:auto var(--inset-right) 0 var(--inset-left);
@@ -864,6 +867,9 @@ em {font-style:normal;color:var(--lime)}
   .brand span {flex-basis:100%;padding:0;border:0;font-size:10px;font-weight:650;letter-spacing:.015em}
   .controls {gap:1px}
   .controls #chapters {padding:0 6px;font-size:13px;gap:5px}
+  .language-button {min-width:43px;padding:0 6px;gap:3px}
+  .language-button .fa {font-size:13px}
+  .language-code {font-size:10px}
   .step {border:0}
   .stepper {padding-inline:max(4px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-right))}
   .steps-right {gap:1px}
@@ -2195,3 +2201,4 @@ em {font-style:normal;color:var(--lime)}
   .lcd-projects .request-thumb {min-height:34px}
   .press-summary {display:none}
 }
+

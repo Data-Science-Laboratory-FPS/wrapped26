@@ -80,6 +80,7 @@
     for (const button of requestNavButtons) {
       button.setAttribute('aria-pressed',String(button.dataset.request === name));
     }
+    window.LCDLanguage?.translateTree(requestSheet);
   }
   if (requestSheet) {
     document.body.append(requestSheet);
@@ -263,6 +264,7 @@
     switchButton.title = switchLabel;
     switchButton.setAttribute('aria-pressed', String(!showWeb));
     meta.textContent = showWeb ? 'Página original' : 'Vista de lectura · Wrapped';
+    window.LCDLanguage?.translateTree(viewer);
 
     if (showWeb) {
       loading.hidden = false;
@@ -308,6 +310,7 @@
     reader.replaceChildren(source.content);
     viewer.showModal();
     showMode(source.webUrl ? 'web' : 'reader');
+    window.LCDLanguage?.translateTree(viewer);
     closeButton.focus({preventScroll:true});
   }
 
@@ -398,9 +401,8 @@
   document.querySelectorAll('.clinical-icon[data-icon]').forEach(icon=>{icon.innerHTML=clinicalSvgs[icon.dataset.icon]||'';});
 
   const pad = n => String(n).padStart(2, '0');
-  const labels = slides.map(slide => slide.dataset.name.startsWith('Publicaciones')
-    ? 'Publicaciones · ' + slide.querySelector('h2').textContent.trim()
-    : slide.dataset.name);
+  const labelsEs = slides.map(slide => slide.dataset.name);
+  let labels = labelsEs.map(label => window.LCDLanguage?.text(label) || label);
   const bars = [];
   const jumpLinks = [];
   stage.dir = 'rtl'; // Next face enters from the left on a rightward swipe.
@@ -460,11 +462,22 @@
     byId('hint').hidden = last;
     byId('restart').hidden = !last;
     byId('count').innerHTML = '<b>'+pad(current+1)+'</b> / '+pad(slides.length);
-    byId('announce').textContent = (current+1)+' de '+slides.length+'. '+labels[current];
+    const ofText = window.LCDLanguage?.language === 'en' ? ' of ' : ' de ';
+    byId('announce').textContent = (current+1)+ofText+slides.length+'. '+labels[current];
     slides[current].querySelector('.slide-content').scrollTop = 0;
   }
   if (swiper) swiper.on('slideChange', () => display(swiper.activeIndex));
   display(0);
+  window.addEventListener('lcd-language-change', () => {
+    labels = labelsEs.map(label => window.LCDLanguage?.text(label) || label);
+    for (const jump of jumpLinks) {
+      const number = jump.querySelector('span');
+      const icon = jump.querySelector('.fa');
+      const index = jumpLinks.indexOf(jump);
+      jump.replaceChildren(number,labels[index],icon);
+    }
+    display(current);
+  });
 
   function playMusic() {
     if (!muted && started && !document.hidden && music.paused) music.play().catch(()=>{});
@@ -566,7 +579,8 @@
 
   sound.addEventListener('click', () => {
     muted = !muted;
-    const label = muted ? 'Activar música' : 'Silenciar música';
+    const labelEs = muted ? 'Activar música' : 'Silenciar música';
+    const label = window.LCDLanguage?.text(labelEs) || labelEs;
     sound.setAttribute('aria-label',label);
     sound.title = label;
     sound.firstElementChild.className = muted ? 'fa fa-volume-off' : 'fa fa-volume-up';
@@ -582,3 +596,4 @@
     if (event.persisted) playMusic();
   });
 })();
+
