@@ -111,6 +111,86 @@
       if (event.target === requestSheet) requestSheet.close();
     });
   }
+})(); 
+
+// Keep external pages inside the Wrapped so the user can return with one clear action.
+(() => {
+  const viewer = document.getElementById('external-viewer');
+  if (!viewer) return;
+  const frame = document.getElementById('external-viewer-frame');
+  const closeButton = document.getElementById('external-viewer-close');
+  const title = document.getElementById('external-viewer-title');
+  const loading = document.getElementById('external-viewer-loading');
+  const meta = document.getElementById('external-viewer-meta');
+  const openOutside = document.getElementById('external-viewer-open');
+  let lastTrigger = null;
+
+  const labelFor = link => {
+    const aria = (link.getAttribute('aria-label') || '').trim();
+    if (aria) return aria
+      .replace(/^Abrir en [^:]+:\s*/i, '')
+      .replace(/^Leer (el )?/i, '')
+      .replace(/^Ver /i, '')
+      .replace(/\s*·\s*¿.*$/, '')
+      .trim();
+    const text = (link.textContent || '').replace(/\s+/g, ' ').trim();
+    return text || 'Enlace externo';
+  };
+
+  function closeViewer() {
+    if (viewer.open) viewer.close();
+  }
+
+  function openViewer(link) {
+    const href = link.getAttribute('href');
+    if (!href || !/^https?:\/\//i.test(href)) return;
+    const label = labelFor(link);
+    const url = new URL(href, window.location.href).href;
+    lastTrigger = link;
+    title.textContent = label;
+    frame.title = label;
+    frame.src = 'about:blank';
+    loading.hidden = false;
+    loading.innerHTML = '<i class="fa fa-circle-o-notch fa-spin" aria-hidden="true"></i> Cargando…';
+    meta.textContent = 'Fuente externa · ' + new URL(url).hostname;
+    openOutside.href = url;
+    try {
+      if (!viewer.open) viewer.showModal();
+    } catch (error) {
+      if (!viewer.open) viewer.show();
+    }
+    frame.src = url;
+    closeButton.focus({preventScroll:true});
+  }
+
+  // Capture before the browser follows target="_blank", including keyboard activation.
+  document.addEventListener('click', event => {
+    const target = event.target instanceof Element ? event.target : null;
+    const link = target && target.closest('a[href]');
+    if (!link || link.closest('#external-viewer')) return;
+    if (!/^https?:\/\//i.test(link.getAttribute('href') || '')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openViewer(link);
+  }, true);
+
+  frame.addEventListener('load', () => { loading.hidden = true; });
+  closeButton.addEventListener('click', closeViewer);
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) closeViewer();
+  });
+  viewer.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeViewer();
+  });
+  viewer.addEventListener('close', () => {
+    frame.src = 'about:blank';
+    loading.hidden = true;
+    if (lastTrigger && lastTrigger.isConnected) {
+      lastTrigger.focus({preventScroll:true});
+    }
+    lastTrigger = null;
+  });
 })();
 
 "use strict";
