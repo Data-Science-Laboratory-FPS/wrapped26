@@ -1801,3 +1801,49 @@ em {font-style:normal;color:var(--lime)}
     border-radius:0;
   }
 }
+
+
+/* News and source pages use almost all the screen; only the compact top bar remains. */
+.external-viewer {
+  inset:0;
+  width:100vw;
+  height:100vh;
+  height:100dvh;
+  margin:0;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+.external-viewer-shell {
+  grid-template-rows:auto minmax(0,1fr);
+  position:relative;
+  border-radius:0;
+}
+.external-viewer-head {
+  min-height:clamp(62px,8vh,86px);
+  padding-block:10px;
+}
+.external-viewer-foot {
+  position:absolute;
+  z-index:2;
+  right:var(--inset-right);
+  bottom:max(10px,env(safe-area-inset-bottom));
+  left:var(--inset-left);
+  border:1px solid #d5f4e149;
+  border-radius:999px;
+  background:#10271bd9;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+@media (max-width:760px) {
+  .external-viewer-head {
+    min-height:58px;
+    padding-block:8px;
+  }
+  .external-viewer-foot {
+    right:10px;
+    bottom:max(8px,env(safe-area-inset-bottom));
+    left:10px;
+    padding-block:7px;
+  }
+}
