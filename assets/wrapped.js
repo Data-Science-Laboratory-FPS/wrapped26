@@ -11,6 +11,18 @@
       if (event.target === sheet) sheet.close();
     });
   }
+  const requestButton = document.querySelector('.lcd-request-trigger');
+  const requestSheet = document.getElementById('requests-info');
+  if (requestButton && requestSheet) {
+    document.body.append(requestSheet);
+    requestButton.addEventListener('click', () => {
+      requestSheet.showModal();
+      requestSheet.querySelector('.pub-body').scrollTop = 0;
+    });
+    requestSheet.addEventListener('click', event => {
+      if (event.target === requestSheet) requestSheet.close();
+    });
+  }
 })();
 
 "use strict";
