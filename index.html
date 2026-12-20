@@ -206,7 +206,7 @@
   let gesture=null,suppressNextClickUntil=0;
   stage.addEventListener('pointerdown',event=>{
     if(!event.isPrimary||(event.pointerType==='mouse'&&event.button!==0))return;
-    if(event.target.closest('a,summary,button:not(.gesture-next)'))return;
+    if(event.target.closest('summary,button:not(.gesture-next)'))return;
     try{stage.setPointerCapture(event.pointerId);}catch{}
     gesture={id:event.pointerId,x:event.clientX,y:event.clientY,horizontal:false};
   });
@@ -226,7 +226,7 @@
     }
   });
   stage.addEventListener('pointercancel',()=>{gesture=null;stage.classList.remove('is-dragging');});
-  document.addEventListener('click',event=>{const b=event.target.closest('[data-next]');if(b){event.preventDefault();if(performance.now()<suppressNextClickUntil){suppressNextClickUntil=0;return;}next();}});
+  document.addEventListener('click',event=>{if(performance.now()<suppressNextClickUntil){event.preventDefault();event.stopPropagation();suppressNextClickUntil=0;return;}const b=event.target.closest('[data-next]');if(b){event.preventDefault();next();}},true);
   document.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='PageDown'){event.preventDefault();next();}if(event.key==='ArrowLeft'||event.key==='PageUp'){event.preventDefault();previous();}if(event.key==='Home')show(0,false);if(event.key==='End')show(slides.length-1);});
   document.getElementById('home').addEventListener('click',()=>show(0,false));
   document.getElementById('restart').addEventListener('click',()=>show(0,false));
