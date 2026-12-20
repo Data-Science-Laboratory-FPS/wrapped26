@@ -11,14 +11,20 @@
       if (event.target === sheet) sheet.close();
     });
   }
-  const requestButton = document.querySelector('.lcd-request-trigger');
   const requestSheet = document.getElementById('requests-info');
-  if (requestButton && requestSheet) {
+  const requestSelected = document.getElementById('request-selected');
+  const requestTriggers = document.querySelectorAll('.lcd-request-trigger, .request-thumb');
+  if (requestSheet) {
     document.body.append(requestSheet);
-    requestButton.addEventListener('click', () => {
-      requestSheet.showModal();
-      requestSheet.querySelector('.pub-body').scrollTop = 0;
-    });
+    for (const button of requestTriggers) {
+      button.addEventListener('click', () => {
+        const name = button.dataset.request;
+        requestSelected.hidden = !name;
+        requestSelected.textContent = name ? `Solicitud seleccionada: ${name}` : '';
+        requestSheet.showModal();
+        requestSheet.querySelector('.pub-body').scrollTop = 0;
+      });
+    }
     requestSheet.addEventListener('click', event => {
       if (event.target === requestSheet) requestSheet.close();
     });
