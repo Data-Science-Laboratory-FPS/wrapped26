@@ -141,13 +141,30 @@
           </div>
         </div>
         <div class="lcd-applications">
-          <h3>Nuevas solicitudes</h3>
+          <h3><button class="lcd-request-trigger" type="button" aria-haspopup="dialog" aria-controls="requests-info">Nuevas solicitudes <i class="fa fa-info-circle" aria-hidden="true"></i></button></h3>
           <ul class="lcd-tags">
             <li>SAIDIS</li><li>VIGIA</li><li>ARIES-UCI</li><li>iARIES-UCI</li><li>ORIONE-GEO</li><li>DECIDE-Dx</li>
           </ul>
           <p>También solicitamos personal, formación y recursos de computación de alto rendimiento.</p>
         </div>
       </div>
+      <dialog class="pub-sheet request-sheet" id="requests-info" aria-labelledby="requests-info-title">
+        <div class="pub-inner">
+          <header class="pub-head">
+            <span>Proyectos y apoyo · 2026</span>
+            <form method="dialog"><button type="submit" class="pub-close" aria-label="Cerrar ficha"><i class="fa fa-times" aria-hidden="true"></i></button></form>
+          </header>
+          <div class="pub-body" tabindex="0" role="region" aria-label="Detalle de nuevas solicitudes">
+            <h2 id="requests-info-title">Nuevas solicitudes del LCD</h2>
+            <p>En 2026 se presentaron propuestas de investigación e innovación en estas líneas:</p>
+            <ul class="request-list">
+              <li>SAIDIS</li><li>VIGIA</li><li>ARIES-UCI</li><li>iARIES-UCI</li><li>ORIONE-GEO</li><li>DECIDE-Dx</li>
+            </ul>
+            <h3>Capacidad solicitada</h3>
+            <p>Las solicitudes también contemplaron refuerzo de personal, formación y recursos de computación de alto rendimiento.</p>
+          </div>
+        </div>
+      </dialog>
     </div>
 
   </div>
@@ -158,21 +175,21 @@
     <div class="lcd-story lcd-esculapio">
       <header>
         <div class="kicker">ESCULAPIO · Salud pública</div>
-        <h2 class="title">¿Qué cambia de <em>un territorio a otro?</em></h2>
+        <h2 class="title">Datos conectados, <em>mejores decisiones.</em></h2>
       </header>
-      <p class="lcd-intro">Diseñamos una infraestructura de datos para Andalucía. El contrato de ESCULAPIO da apoyo a la <strong>Secretaría General de Salud Pública y Promoción de la Salud</strong>.</p>
+      <p class="lcd-intro">Infraestructura transversal para integrar y reutilizar datos sanitarios, epidemiológicos y poblacionales. El contrato apoya a la <strong>Secretaría General de Salud Pública y Promoción de la Salud</strong> con evidencia para investigación y decisiones en salud.</p>
       <ol class="lcd-steps">
         <li>
           <i class="fa fa-database" aria-hidden="true"></i>
-          <div><h3>Conectar fuentes</h3><p>Relacionar la salud con la edad, la renta, el territorio y el clima.</p></div>
+          <div><h3>Integrar fuentes</h3><p>Unir información clínica, epidemiológica y poblacional.</p></div>
         </li>
         <li>
           <i class="fa fa-check-square-o" aria-hidden="true"></i>
-          <div><h3>Reutilizar datos</h3><p>Comprobar su calidad y documentarlos para nuevos estudios.</p></div>
+          <div><h3>Preparar para reutilizar</h3><p>Armonizar los datos, documentarlos y cuidar su calidad.</p></div>
         </li>
         <li>
           <i class="fa fa-map-o" aria-hidden="true"></i>
-          <div><h3>Orientar la prevención</h3><p>Detectar desigualdades, localizar grupos de riesgo y evaluar las intervenciones.</p></div>
+          <div><h3>Generar evidencia</h3><p>Aplicar estadística, epidemiología y ciencia de datos a preguntas de investigación y salud pública.</p></div>
         </li>
       </ol>
     </div>
@@ -277,7 +294,7 @@
             <div class="section-card-copy">
               <div class="kicker">En este recorrido</div>
               <h2 class="title" id="section-publications-title">Publicaciones <em>2026</em></h2>
-              <p>Ocho trabajos sobre triaje, cuidados críticos, predicción y datos abiertos.</p>
+              <p>El LCD lideró y colaboró en estudios sobre triaje, cuidados críticos, inteligencia artificial y datos sanitarios.</p>
             </div>
           </div>
         </div>
@@ -295,7 +312,7 @@
     <span class="pub-method">Validación temporal</span>
   </div>
   <h3 id="pub-chest-heading">¿Qué llamadas por dolor de pecho son más urgentes?</h3>
-  <div class="pub-source"><span>Emergencias</span><small>C. Romero-Olóriz et al.</small></div>
+  <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>Emergencias</span><small>C. Romero-Olóriz et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-chest" aria-labelledby="pub-chest-info pub-chest-heading">
       <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-chest-info">Qué aporta</span>
@@ -331,7 +348,7 @@
     <span class="pub-method">Protocolo de estudio</span>
   </div>
   <h3 id="pub-protocol-heading">¿Puede la IA ayudar a detectar una emergencia por teléfono?</h3>
-  <div class="pub-source"><span>BMJ Open</span><small>M. J. Luque-Hernández et al.</small></div>
+  <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>BMJ Open</span><small>M. J. Luque-Hernández et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-protocol" aria-labelledby="pub-protocol-info pub-protocol-heading">
       <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-protocol-info">Qué aporta</span>
@@ -378,7 +395,7 @@
     <span class="pub-method">Análisis poblacional</span>
   </div>
   <h3 id="pub-priority-heading">¿Cuándo hace falta una respuesta inmediata?</h3>
-  <div class="pub-source"><span>Emergencias</span><small>M. J. Luque-Hernández et al.</small></div>
+  <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>Emergencias</span><small>M. J. Luque-Hernández et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-priority" aria-labelledby="pub-priority-info pub-priority-heading">
       <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-priority-info">Qué aporta</span>
@@ -414,7 +431,7 @@
     <span class="pub-method">Estudio multicéntrico</span>
   </div>
   <h3 id="pub-stroke-heading">¿Qué cambia al hacer una pregunta más?</h3>
-  <div class="pub-source"><span>Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine</span><small>M. J. Luque-Hernández et al.</small></div>
+  <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine</span><small>M. J. Luque-Hernández et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-stroke" aria-labelledby="pub-stroke-info pub-stroke-heading">
       <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-stroke-info">Qué aporta</span>
@@ -461,7 +478,7 @@
     <span class="pub-method">Datos multimodales</span>
   </div>
   <h3 id="pub-cdsl-heading">¿Qué revelan las imágenes junto a la historia clínica?</h3>
-  <div class="pub-source"><span>Scientific Data</span><small>Á. Ritoré-Hidalgo et al.</small></div>
+  <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>Scientific Data</span><small>Á. Ritoré-Hidalgo et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-cdsl" aria-labelledby="pub-cdsl-info pub-cdsl-heading">
       <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-cdsl-info">Qué aporta</span>
@@ -497,7 +514,7 @@
     <span class="pub-method">Estudio cuasiexperimental</span>
   </div>
   <h3 id="pub-icu-heading">¿Qué se observó al estudiar la melatonina en la UCI?</h3>
-  <div class="pub-source"><span>Journal of Medical Virology</span><small>M. Sánchez-García et al.</small></div>
+  <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>Journal of Medical Virology</span><small>M. Sánchez-García et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-icu" aria-labelledby="pub-icu-info pub-icu-heading">
       <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-icu-info">Qué aporta</span>
@@ -544,7 +561,7 @@
     <span class="pub-method">Evaluación continua</span>
   </div>
   <h3 id="pub-digital-heading">¿Cómo evaluar una herramienta que cambia con cada versión?</h3>
-  <div class="pub-source"><span>International Journal of Technology Assessment in Health Care</span><small>A. Kanakapura Sriranga et al.</small></div>
+  <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>International Journal of Technology Assessment in Health Care</span><small>A. Kanakapura Sriranga et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-digital" aria-labelledby="pub-digital-info pub-digital-heading">
       <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-digital-info">Qué aporta</span>
@@ -580,7 +597,7 @@
     <span class="pub-method">Bibliometría · preprint</span>
   </div>
   <h3 id="pub-open-heading">¿Quién investiga con los datos de salud abiertos?</h3>
-  <div class="pub-source"><span>medRxiv</span><small>R. Gorijavolu et al.</small></div>
+  <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>medRxiv</span><small>R. Gorijavolu et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-open" aria-labelledby="pub-open-info pub-open-heading">
       <i class="fa fa-plus-circle" aria-hidden="true"></i><span id="pub-open-info">Qué aporta</span>
@@ -640,13 +657,13 @@
     <div class="press-grid" aria-label="Noticias y cobertura pública">
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme"><i class="fa fa-newspaper-o" aria-hidden="true"></i>Dolor torácico · 061</span><span class="press-date">07 ENE · 2026</span></div>
-      <a class="press-paper" href="https://www.europapress.es/esandalucia/sevilla/noticia-investigacion-andaluza-analiza-triaje-telefonico-dolor-toracico-urgencias-emergencias-20260107114747.html" target="_blank" rel="noopener" aria-label="Abrir en Europa Press: Una investigación analiza el triaje telefónico del dolor torácico"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/01-triaje-dolor-toracico.webp" width="1200" height="759" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">EP</span><span class="press-masthead">Europa Press</span></span><span class="press-paper-rule"></span><span class="press-paper-title">Una investigación analiza el triaje telefónico del dolor torácico</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
+      <a class="press-paper" href="https://www.europapress.es/esandalucia/sevilla/noticia-investigacion-andaluza-analiza-triaje-telefonico-dolor-toracico-urgencias-emergencias-20260107114747.html" target="_blank" rel="noopener" aria-label="Abrir en Europa Press: Una investigación analiza el triaje telefónico del dolor torácico"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/01-triaje-dolor-toracico.webp" width="1200" height="759" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">EP</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><span class="press-masthead">Europa Press</span></span><span class="press-paper-rule"></span><span class="press-paper-title">Una investigación analiza el triaje telefónico del dolor torácico</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
       <p class="press-summary">Un análisis de casi 250.000 llamadas estudia la seguridad del triaje estructurado en Andalucía.</p>
       
     </article>
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme"><i class="fa fa-newspaper-o" aria-hidden="true"></i>COVID-19 · UCI</span><span class="press-date">26 ENE · 2026</span></div>
-      <a class="press-paper" href="https://www.diariodesevilla.es/salud/investigacion-tecnologia/melatonina-util-pacientes-criticos-covid_0_2005733877.html" target="_blank" rel="noopener" aria-label="Abrir en Diario de Sevilla: La melatonina podría ser útil en pacientes críticos"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/02-melatonina-uci.webp" width="1200" height="628" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DS</span><span class="press-masthead">Diario de Sevilla</span></span><span class="press-paper-rule"></span><span class="press-paper-title">La melatonina podría ser útil en pacientes críticos</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
+      <a class="press-paper" href="https://www.diariodesevilla.es/salud/investigacion-tecnologia/melatonina-util-pacientes-criticos-covid_0_2005733877.html" target="_blank" rel="noopener" aria-label="Abrir en Diario de Sevilla: La melatonina podría ser útil en pacientes críticos"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/02-melatonina-uci.webp" width="1200" height="628" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DS</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><span class="press-masthead">Diario de Sevilla</span></span><span class="press-paper-rule"></span><span class="press-paper-title">La melatonina podría ser útil en pacientes críticos</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
       <p class="press-summary">El estudio apunta a una posible mejora y señala que hacen falta ensayos clínicos más sólidos.</p>
       <div class="press-other"><a class="press-source" href="https://www.farmaceuticos.com/pam/actualidad/eficacia-de-la-melatonina-en-pacientes-criticos-con-covid-19/" target="_blank" rel="noopener" aria-label="Leer el análisis de Panorama Actual del Medicamento"><span class="press-source-mark">PAM</span><span>Panorama del Medicamento</span><i class="fa fa-external-link" aria-hidden="true"></i></a><a class="press-source" href="https://doi.org/10.1002/jmv.70807" target="_blank" rel="noopener" aria-label="Leer el artículo científico en Journal of Medical Virology"><span class="press-source-mark">JMV</span><span>Artículo científico · JMV</span><i class="fa fa-external-link" aria-hidden="true"></i></a></div>
     </article>
@@ -663,13 +680,13 @@
     <div class="press-grid" aria-label="Noticias y cobertura pública">
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme"><i class="fa fa-newspaper-o" aria-hidden="true"></i>UCI · IA explicable</span><span class="press-date">31 ENE · 2026</span></div>
-      <a class="press-paper" href="https://www.diariodesevilla.es/andalucia/inteligencia-artificial-entra-uci-apoyar-decisiones-vitales_0_2005779004.html" target="_blank" rel="noopener" aria-label="Abrir en Diario de Sevilla: La inteligencia artificial entra en la UCI para apoyar decisiones vitales"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/03-decisiones-uci.webp" width="1200" height="628" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DS</span><span class="press-masthead">Diario de Sevilla</span></span><span class="press-paper-rule"></span><span class="press-paper-title">La inteligencia artificial entra en la UCI para apoyar decisiones vitales</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
+      <a class="press-paper" href="https://www.diariodesevilla.es/andalucia/inteligencia-artificial-entra-uci-apoyar-decisiones-vitales_0_2005779004.html" target="_blank" rel="noopener" aria-label="Abrir en Diario de Sevilla: La inteligencia artificial entra en la UCI para apoyar decisiones vitales"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/03-decisiones-uci.webp" width="1200" height="628" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DS</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><span class="press-masthead">Diario de Sevilla</span></span><span class="press-paper-rule"></span><span class="press-paper-title">La inteligencia artificial entra en la UCI para apoyar decisiones vitales</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
       <p class="press-summary">La prensa contó el trabajo de apoyo a decisiones clínicas en UCI. La publicación científica es de 2025.</p>
       <div class="press-other"><a class="press-source" href="https://www.aetsa.org/2026/02/05/inteligencia-artificial-como-apoyo-en-decisiones-criticas-de-uci/" target="_blank" rel="noopener" aria-label="Ver cobertura en AETSA"><span class="press-source-mark">AETSA</span><span>AETSA</span><i class="fa fa-external-link" aria-hidden="true"></i></a></div>
     </article>
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme"><i class="fa fa-newspaper-o" aria-hidden="true"></i>Colaboración clínica</span><span class="press-date">02 FEB–10 MAY · 2026</span></div>
-      <a class="press-paper" href="https://isanidad.com/371954/noticias-breves-10-de-mayo-de-2026/" target="_blank" rel="noopener" aria-label="Abrir en iSanidad: IA para el Hospital del Futuro conecta necesidades clínicas y capacidades investigadoras"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/04-hospital-del-futuro.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">iS</span><span class="press-masthead">iSanidad</span></span><span class="press-paper-rule"></span><span class="press-paper-title">IA para el Hospital del Futuro conecta clínica e investigación</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
+      <a class="press-paper" href="https://isanidad.com/371954/noticias-breves-10-de-mayo-de-2026/" target="_blank" rel="noopener" aria-label="Abrir en iSanidad: IA para el Hospital del Futuro conecta necesidades clínicas y capacidades investigadoras"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/04-hospital-del-futuro.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">iS</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><span class="press-masthead">iSanidad</span></span><span class="press-paper-rule"></span><span class="press-paper-title">IA para el Hospital del Futuro conecta clínica e investigación</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
       <p class="press-summary">Encuentros en Granada conectaron equipos clínicos con grupos de IA y ciencia de datos.</p>
       <div class="press-other"><a class="press-source" href="https://www.ibsgranada.es/las-jornadas-ia-para-el-hospital-del-futuro-refuerzan-la-colaboracion-entre-inteligencia-artificial-e-innovacion-sanitaria/" target="_blank" rel="noopener" aria-label="Enlace a la noticia de ibs.GRANADA sobre el encuentro de febrero"><span class="press-source-mark">IBS</span><span>ibs.GRANADA</span><i class="fa fa-external-link" aria-hidden="true"></i></a></div>
     </article>
@@ -686,13 +703,13 @@
     <div class="press-grid" aria-label="Noticias y cobertura pública">
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme"><i class="fa fa-newspaper-o" aria-hidden="true"></i>EII · respuesta al tratamiento</span><span class="press-date">17 FEB · 2026</span></div>
-      <a class="press-paper" href="https://www.europapress.es/esandalucia/sevilla/noticia-hospital-macarena-sevilla-fpys-investigan-predecir-tratamiento-mas-eficaz-enfermedad-inflamatoria-intestinal-20260217110551.html" target="_blank" rel="noopener" aria-label="Abrir en Europa Press: El Macarena investiga qué tratamiento puede ser más eficaz"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/05-enfermedad-inflamatoria.webp" width="1200" height="769" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">EP</span><span class="press-masthead">Europa Press</span></span><span class="press-paper-rule"></span><span class="press-paper-title">El Macarena investiga qué tratamiento puede ser más eficaz</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
+      <a class="press-paper" href="https://www.europapress.es/esandalucia/sevilla/noticia-hospital-macarena-sevilla-fpys-investigan-predecir-tratamiento-mas-eficaz-enfermedad-inflamatoria-intestinal-20260217110551.html" target="_blank" rel="noopener" aria-label="Abrir en Europa Press: El Macarena investiga qué tratamiento puede ser más eficaz"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/05-enfermedad-inflamatoria.webp" width="1200" height="769" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">EP</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><span class="press-masthead">Europa Press</span></span><span class="press-paper-rule"></span><span class="press-paper-title">El Macarena investiga qué tratamiento puede ser más eficaz</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
       <p class="press-summary">Un modelo busca anticipar la respuesta a tratamientos de la enfermedad inflamatoria intestinal.</p>
       
     </article>
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme"><i class="fa fa-newspaper-o" aria-hidden="true"></i>Salud mental perinatal</span><span class="press-date">26 FEB–03 MAR · 2026</span></div>
-      <a class="press-paper" href="https://www.consalud.es/autonomias/andalucia/andalucia-impulsa-una-herramienta-con-ia-para-detectar-antes-la-depresion-posparto.html" target="_blank" rel="noopener" aria-label="Abrir en ConSalud: IA para detectar antes la depresión posparto"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/06-salud-perinatal.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">CS</span><span class="press-masthead">ConSalud</span></span><span class="press-paper-rule"></span><span class="press-paper-title">IA para detectar antes la depresión posparto</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
+      <a class="press-paper" href="https://www.consalud.es/autonomias/andalucia/andalucia-impulsa-una-herramienta-con-ia-para-detectar-antes-la-depresion-posparto.html" target="_blank" rel="noopener" aria-label="Abrir en ConSalud: IA para detectar antes la depresión posparto"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/06-salud-perinatal.webp" width="1200" height="675" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">CS</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><span class="press-masthead">ConSalud</span></span><span class="press-paper-rule"></span><span class="press-paper-title">IA para detectar antes la depresión posparto</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
       <p class="press-summary">e-Perinatal integra predicción de riesgo y apoyo a decisiones durante embarazo y posparto.</p>
       <div class="press-other"><a class="press-source" href="https://www.juntadeandalucia.es/organismos/presidenciasanidadyemergencias/servicios/actualidad/noticias/detalle/646081.html" target="_blank" rel="noopener" aria-label="Ver cobertura en Junta · SAS"><span class="press-source-mark">SAS</span><span>Junta · SAS</span><i class="fa fa-external-link" aria-hidden="true"></i></a><a class="press-source" href="https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/todas-noticia/andalucia-participa-en-una-investigacion-para-integrar-salud-mental-perinatal-e-ia" target="_blank" rel="noopener" aria-label="Ver cobertura en Servicio Andaluz de Salud"><span class="press-source-mark">SAS</span><span>Servicio Andaluz de Salud</span><i class="fa fa-external-link" aria-hidden="true"></i></a></div>
     </article>
@@ -709,13 +726,13 @@
     <div class="press-grid" aria-label="Noticias y cobertura pública">
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme"><i class="fa fa-newspaper-o" aria-hidden="true"></i>ARAI · artritis reumatoide</span><span class="press-date">30 JUL–09 AGO · 2026</span></div>
-      <a class="press-paper" href="https://www.diariodesevilla.es/sevilla/medicina-adelanta-enfermedad-ayuda-inteligencia_0_2007668650.html" target="_blank" rel="noopener" aria-label="Abrir en Diario de Sevilla: La medicina que se adelanta a la enfermedad con inteligencia artificial"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/07-arai-reuma.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DS</span><span class="press-masthead">Diario de Sevilla</span></span><span class="press-paper-rule"></span><span class="press-paper-title">La medicina se adelanta a la enfermedad con IA</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
+      <a class="press-paper" href="https://www.diariodesevilla.es/sevilla/medicina-adelanta-enfermedad-ayuda-inteligencia_0_2007668650.html" target="_blank" rel="noopener" aria-label="Abrir en Diario de Sevilla: La medicina que se adelanta a la enfermedad con inteligencia artificial"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/07-arai-reuma.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DS</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><span class="press-masthead">Diario de Sevilla</span></span><span class="press-paper-rule"></span><span class="press-paper-title">La medicina se adelanta a la enfermedad con IA</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
       <p class="press-summary">El proyecto estudia cómo anticipar el riesgo de enfermedad pulmonar intersticial difusa.</p>
       <div class="press-other"><a class="press-source" href="https://www.juntadeandalucia.es/organismos/presidenciasanidadyemergencias/servicios/actualidad/noticias/detalle/678223.html" target="_blank" rel="noopener" aria-label="Leer la noticia oficial de la Junta de Andalucía sobre ARAI"><span class="press-source-mark">JdA</span><span>Junta Andalucía</span><i class="fa fa-external-link" aria-hidden="true"></i></a></div>
     </article>
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme"><i class="fa fa-newspaper-o" aria-hidden="true"></i>Evaluación digital</span><span class="press-date">24 AGO–07 SEP · 2026</span></div>
-      <a class="press-paper" href="https://www.diariodesevilla.es/salud/investigacion-tecnologia/proponen-nuevo-modelo-evaluar-tecnologias_0_2007893629.html" target="_blank" rel="noopener" aria-label="Abrir en Diario de Sevilla: Proponen un nuevo modelo para evaluar tecnologías sanitarias"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/08-evaluacion-digital.webp" width="1200" height="628" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DS</span><span class="press-masthead">Diario de Sevilla</span></span><span class="press-paper-rule"></span><span class="press-paper-title">Proponen un nuevo modelo para evaluar tecnologías sanitarias</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
+      <a class="press-paper" href="https://www.diariodesevilla.es/salud/investigacion-tecnologia/proponen-nuevo-modelo-evaluar-tecnologias_0_2007893629.html" target="_blank" rel="noopener" aria-label="Abrir en Diario de Sevilla: Proponen un nuevo modelo para evaluar tecnologías sanitarias"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/08-evaluacion-digital.webp" width="1200" height="628" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DS</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><span class="press-masthead">Diario de Sevilla</span></span><span class="press-paper-rule"></span><span class="press-paper-title">Proponen un nuevo modelo para evaluar tecnologías sanitarias</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
       <p class="press-summary">Un marco propone adaptar la evaluación a los cambios y etapas de las tecnologías sanitarias digitales.</p>
       <div class="press-other"><a class="press-source" href="https://htai.org/htai-review-august-24/" target="_blank" rel="noopener" aria-label="Ver cobertura en HTAi Review"><span class="press-source-mark">HTAi</span><span>HTAi Review</span><i class="fa fa-external-link" aria-hidden="true"></i></a></div>
     </article>
@@ -732,13 +749,13 @@
     <div class="press-grid" aria-label="Noticias y cobertura pública">
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme"><i class="fa fa-newspaper-o" aria-hidden="true"></i>Ictus · 061</span><span class="press-date">11 SEP · 2026</span></div>
-      <a class="press-paper" href="https://www.europapress.es/esandalucia/sevilla/noticia-andalucia-desarrolla-mayor-estudio-europeo-triaje-telefonico-pacientes-sospecha-ictus-20260911141943.html" target="_blank" rel="noopener" aria-label="Abrir en Europa Press: Andalucía desarrolla un estudio europeo sobre triaje de ictus"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/09-ictus-061.webp" width="1200" height="668" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">EP</span><span class="press-masthead">Europa Press</span></span><span class="press-paper-rule"></span><span class="press-paper-title">Andalucía desarrolla un estudio europeo sobre triaje de ictus</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
+      <a class="press-paper" href="https://www.europapress.es/esandalucia/sevilla/noticia-andalucia-desarrolla-mayor-estudio-europeo-triaje-telefonico-pacientes-sospecha-ictus-20260911141943.html" target="_blank" rel="noopener" aria-label="Abrir en Europa Press: Andalucía desarrolla un estudio europeo sobre triaje de ictus"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/09-ictus-061.webp" width="1200" height="668" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">EP</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><span class="press-masthead">Europa Press</span></span><span class="press-paper-rule"></span><span class="press-paper-title">Andalucía desarrolla un estudio europeo sobre triaje de ictus</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
       <p class="press-summary">El estudio analiza decenas de miles de llamadas para mejorar la detección de posibles ictus.</p>
       
     </article>
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme"><i class="fa fa-newspaper-o" aria-hidden="true"></i>IntelliLung · UCI</span><span class="press-date">03 OCT · 2026</span></div>
-      <a class="press-paper" href="https://www.europapress.es/esandalucia/sevilla/noticia-andalucia-suma-reto-europeo-optimizar-ventilacion-mecanica-pacientes-criticos-20261003140454.html" target="_blank" rel="noopener" aria-label="Abrir en Europa Press: Andalucía se suma al reto europeo para optimizar la ventilación mecánica"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/10-intellilung.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">EP</span><span class="press-masthead">Europa Press</span></span><span class="press-paper-rule"></span><span class="press-paper-title">Andalucía se suma al reto europeo de IntelliLung</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
+      <a class="press-paper" href="https://www.europapress.es/esandalucia/sevilla/noticia-andalucia-suma-reto-europeo-optimizar-ventilacion-mecanica-pacientes-criticos-20261003140454.html" target="_blank" rel="noopener" aria-label="Abrir en Europa Press: Andalucía se suma al reto europeo para optimizar la ventilación mecánica"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/10-intellilung.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">EP</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><span class="press-masthead">Europa Press</span></span><span class="press-paper-rule"></span><span class="press-paper-title">Andalucía se suma al reto europeo de IntelliLung</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
       <p class="press-summary">Un consorcio europeo desarrolla recomendaciones personalizadas para pacientes críticos.</p>
       <div class="press-other"><a class="press-source" href="https://www.juntadeandalucia.es/organismos/fps/servicios/actualidad/noticias/detalle/686746.html" target="_blank" rel="noopener" aria-label="Enlace a la noticia institucional de IntelliLung"><span class="press-source-mark">FPS</span><span>Junta · FPS</span><i class="fa fa-external-link" aria-hidden="true"></i></a></div>
     </article>
@@ -755,13 +772,13 @@
     <div class="press-grid" aria-label="Noticias y cobertura pública">
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme"><i class="fa fa-newspaper-o" aria-hidden="true"></i>VALID-AI · evaluación</span><span class="press-date">09 NOV · 2026</span></div>
-      <a class="press-paper" href="https://diariofarma.com/2026/11/09/valid-ai-andalucia-crea-un-sistema-para-evaluar-herramientas-sanitarias-en-distintos-centros" target="_blank" rel="noopener" aria-label="Abrir en Diariofarma: VALID-AI evalúa la IA sanitaria en otros centros"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/11-valid-ai.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DF</span><span class="press-masthead">Diariofarma</span></span><span class="press-paper-rule"></span><span class="press-paper-title">VALID-AI evalúa la IA sanitaria en otros centros</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
+      <a class="press-paper" href="https://diariofarma.com/2026/11/09/valid-ai-andalucia-crea-un-sistema-para-evaluar-herramientas-sanitarias-en-distintos-centros" target="_blank" rel="noopener" aria-label="Abrir en Diariofarma: VALID-AI evalúa la IA sanitaria en otros centros"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/11-valid-ai.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DF</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><span class="press-masthead">Diariofarma</span></span><span class="press-paper-rule"></span><span class="press-paper-title">VALID-AI evalúa la IA sanitaria en otros centros</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
       <p class="press-summary">Un piloto con más de mil radiografías externas puso a prueba un algoritmo para detectar fracturas.</p>
       <div class="press-other"><a class="press-source" href="https://www.juntadeandalucia.es/organismos/presidenciasanidadyemergencias/servicios/actualidad/noticias/detalle/692197.html" target="_blank" rel="noopener" aria-label="Enlace a la noticia institucional de VALID-AI"><span class="press-source-mark">JdA</span><span>Junta Andalucía</span><i class="fa fa-external-link" aria-hidden="true"></i></a></div>
     </article>
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme"><i class="fa fa-newspaper-o" aria-hidden="true"></i>EHDS · datos sanitarios</span><span class="press-date">19 NOV · 2026</span></div>
-      <a class="press-paper" href="https://www.lasanidadquetecura.com/articulo/actualidad-sanitaria/uso-dato-investigacion-clinica-centra-jornada-fundacion-progreso-salud/20261119134033001454.html" target="_blank" rel="noopener" aria-label="Abrir en La Sanidad que te Cura: El uso del dato en investigación clínica centra una jornada de la Fundación Progreso y Salud"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/12-espacio-datos-sanitarios.webp" width="600" height="450" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">LSQ</span><span class="press-masthead">La Sanidad que te Cura</span></span><span class="press-paper-rule"></span><span class="press-paper-title">El uso del dato en investigación clínica</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
+      <a class="press-paper" href="https://www.lasanidadquetecura.com/articulo/actualidad-sanitaria/uso-dato-investigacion-clinica-centra-jornada-fundacion-progreso-salud/20261119134033001454.html" target="_blank" rel="noopener" aria-label="Abrir en La Sanidad que te Cura: El uso del dato en investigación clínica centra una jornada de la Fundación Progreso y Salud"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/12-espacio-datos-sanitarios.webp" width="600" height="450" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">LSQ</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><span class="press-masthead">La Sanidad que te Cura</span></span><span class="press-paper-rule"></span><span class="press-paper-title">El uso del dato en investigación clínica</span><span class="press-paper-open">Leer noticia <i class="fa fa-external-link" aria-hidden="true"></i></span></span></a>
       <p class="press-summary">La jornada de FPS, IBiS y Evidenze abordó el uso secundario de datos. El programa incluyó a Armengol.</p>
       <div class="press-other"><a class="press-source" href="https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/todas-noticia/el-uso-del-dato-en-investigacion-clinica-centra-una-jornada-de-la-fundacion-progreso-y-salud" target="_blank" rel="noopener" aria-label="Ver la noticia en el Servicio Andaluz de Salud"><span class="press-source-mark">SAS</span><span>Servicio Andaluz de Salud</span><i class="fa fa-external-link" aria-hidden="true"></i></a><a class="press-source" href="https://www.ibis-sevilla.es/es/eventos/2026/11/jornada-formativa-ehds-espacios-de-datos-de-salud-y-el-nuevo-ehds-aplicado-a-la-investigacion-clinica/?ev_state=ev_all" target="_blank" rel="noopener" aria-label="Consultar la ficha de la jornada EHDS en IBiS"><span class="press-source-mark">IBiS</span><span>Ficha del evento · IBiS</span><i class="fa fa-external-link" aria-hidden="true"></i></a></div>
     </article>
