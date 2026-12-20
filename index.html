@@ -146,7 +146,7 @@
             <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="SAIDIS">SAIDIS</button></li>
             <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="VIGIA">VIGIA</button></li>
             <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="ARIES-UCI">ARIES-UCI</button></li>
-            <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="iARIES-UCI">iARIES-UCI</button></li>
+            <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="iARIES-ICU">iARIES-ICU</button></li>
             <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="ORIONE-GEO">ORIONE-GEO</button></li>
             <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="DECIDE-Dx">DECIDE-Dx</button></li>
           </ul>
@@ -156,18 +156,24 @@
       <dialog class="pub-sheet request-sheet" id="requests-info" aria-labelledby="requests-info-title">
         <div class="pub-inner">
           <header class="pub-head">
-            <span>Proyectos y apoyo · 2026</span>
+            <span>Solicitudes de investigación · 2026</span>
             <form method="dialog"><button type="submit" class="pub-close" aria-label="Cerrar ficha"><i class="fa fa-times" aria-hidden="true"></i></button></form>
           </header>
-          <div class="pub-body" tabindex="0" role="region" aria-label="Detalle de nuevas solicitudes">
+          <div class="pub-body" tabindex="0" role="region" aria-label="Detalle de las solicitudes del LCD">
             <h2 id="requests-info-title">Nuevas solicitudes del LCD</h2>
-            <p class="request-selected" id="request-selected" aria-live="polite" hidden></p>
-            <p>En 2026 se presentaron propuestas de investigación e innovación en estas líneas:</p>
-            <ul class="request-list">
-              <li>SAIDIS</li><li>VIGIA</li><li>ARIES-UCI</li><li>iARIES-UCI</li><li>ORIONE-GEO</li><li>DECIDE-Dx</li>
-            </ul>
-            <h3>Capacidad solicitada</h3>
-            <p>Las solicitudes también contemplaron refuerzo de personal, formación y recursos de computación de alto rendimiento.</p>
+            <p id="request-summary" class="request-summary" aria-live="polite">Se presentaron seis propuestas de investigación e innovación. Pulsa una miniatura para consultar su objetivo.</p>
+            <ul id="request-points" class="request-points" aria-label="Objetivos de la solicitud"></ul>
+            <p id="request-status" class="request-status" hidden></p>
+            <h3>Ver otra solicitud</h3>
+            <div class="request-nav" role="group" aria-label="Elegir solicitud">
+              <button type="button" class="request-nav-button" data-request="SAIDIS" aria-pressed="false">SAIDIS</button>
+              <button type="button" class="request-nav-button" data-request="VIGIA" aria-pressed="false">VIGIA</button>
+              <button type="button" class="request-nav-button" data-request="ARIES-UCI" aria-pressed="false">ARIES-UCI</button>
+              <button type="button" class="request-nav-button" data-request="iARIES-ICU" aria-pressed="false">iARIES-ICU</button>
+              <button type="button" class="request-nav-button" data-request="ORIONE-GEO" aria-pressed="false">ORIONE-GEO</button>
+              <button type="button" class="request-nav-button" data-request="DECIDE-Dx" aria-pressed="false">DECIDE-Dx</button>
+            </div>
+            <p class="request-disclaimer">Estas fichas describen los objetivos de las solicitudes; no implican que estén concedidas o en ejecución.</p>
           </div>
         </div>
       </dialog>
