@@ -348,6 +348,7 @@ em {font-style:normal;color:var(--lime)}
 .lcd-request-trigger:hover {color:#dcffe7}
 .lcd-request-trigger:focus-visible {outline:3px solid var(--lime);outline-offset:4px;border-radius:4px}
 .request-sheet {width:min(510px,calc(100vw - 30px))}
+.pub-body p.request-selected {margin-top:12px;color:var(--pub-bright);font-size:14px;font-weight:760}
 .request-list {
   display:flex;
   flex-wrap:wrap;
@@ -370,7 +371,7 @@ em {font-style:normal;color:var(--lime)}
 .lcd-tags li {
   display:grid;
   place-items:center;
-  padding:.65em 2px;
+  padding:0;
   line-height:1.12;
   font-size:clamp(12px,1vw,15px);
   font-weight:750;
@@ -380,6 +381,25 @@ em {font-style:normal;color:var(--lime)}
   background:#a5dda912;
   overflow-wrap:anywhere;
 }
+.lcd-tags li:hover {background:#a5dda923;border-color:#a5dda980}
+.lcd-tags li:focus-within {outline:3px solid var(--lime);outline-offset:2px}
+.lcd-tags .request-thumb {
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-height:44px;
+  padding:.65em 2px;
+  border:0;
+  border-radius:inherit;
+  color:inherit;
+  background:transparent;
+  font:inherit;
+  font-weight:inherit;
+  line-height:inherit;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+}
+.lcd-tags .request-thumb:focus-visible {outline:none}
 .lcd-story .lcd-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(1.7 * var(--unit));position:relative}
 .lcd-steps li {display:grid;gap:var(--unit);align-content:start;position:relative}
 .lcd-steps::before {
