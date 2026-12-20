@@ -885,3 +885,113 @@ em {font-style:normal;color:var(--lime)}
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
   #pulse {stroke-dasharray:none}
 }
+
+
+/* Editorial previews for coverage beyond scientific journals. */
+.press-content {display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.4vh,16px)}
+.press-header {display:grid;gap:clamp(4px,.75vh,9px);min-width:0}
+.press-header .kicker {margin:0;font-size:clamp(9px,.8vw,12px);letter-spacing:.11em}
+.press-heading-row {display:flex;align-items:end;justify-content:space-between;gap:12px;min-width:0}
+.press-heading-row .title {font-size:clamp(27px,min(3.9vw,6.1vh),48px);line-height:1.04;max-width:22ch}
+.press-total {flex:none;text-align:right;font-size:clamp(10px,.8vw,12px);line-height:1.25;color:#d9ecdf;font-weight:650}
+.press-total b {display:inline-block;margin-top:3px;color:var(--mint);font-size:1.14em;letter-spacing:.06em}
+.press-header>p {font-size:clamp(12px,1vw,15px);line-height:1.3;color:var(--muted);max-width:68ch}
+.press-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,13px);min-width:0}
+.press-card {min-width:0;display:grid;grid-template-rows:auto minmax(68px,auto) auto auto;gap:clamp(5px,.75vh,9px);padding:clamp(8px,.85vw,12px);border:1px solid #d6ffe044;border-radius:16px;background:linear-gradient(135deg,#204936d9,#143a32e8);box-shadow:0 10px 24px #051e172b}
+.press-card:nth-child(even) {background:linear-gradient(135deg,#245047d9,#143a32e8)}
+.press-card-top {display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0}
+.press-theme {display:flex;align-items:center;gap:5px;min-width:0;color:var(--lime);font-size:clamp(9px,.75vw,11px);font-weight:780;line-height:1.15;letter-spacing:.015em}
+.press-theme .fa {flex:none;color:var(--mint)}
+.press-card-top .press-date {flex:none;color:#c7e4d1;font-size:clamp(8px,.65vw,10px);font-weight:760;letter-spacing:.04em;text-align:right}
+.press-paper {position:relative;display:grid;align-content:start;gap:5px;min-width:0;min-height:0;padding:clamp(7px,.75vw,10px);border-radius:9px;color:#143626;text-decoration:none;background:linear-gradient(145deg,#f0ffec,#cde9d8);border:1px solid #d5f8df;box-shadow:0 5px 13px #061b1328;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.press-paper::after {content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--lime),var(--mint))}
+.press-paper:hover {transform:translateY(-2px);box-shadow:0 9px 16px #061b1340}
+.press-paper:focus-visible {outline-color:#f2ffe9;outline-offset:3px}
+.press-paper-head {display:flex;align-items:center;gap:6px;min-width:0}
+.press-mark {display:grid;place-items:center;flex:none;width:24px;height:24px;padding:2px;border-radius:6px;background:#1a4935;color:#b9efbd;font-size:8px;font-weight:850;line-height:1;letter-spacing:-.03em;text-align:center}
+.press-masthead {overflow:hidden;flex:1;min-width:0;color:#17412f;font-size:clamp(9px,.83vw,12px);line-height:1.08;font-weight:830;letter-spacing:-.025em;text-overflow:ellipsis;white-space:nowrap}
+.press-paper-rule {height:1px;width:100%;background:#28603c4f}
+.press-paper-title {display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;color:#123924;font-size:clamp(11px,.98vw,14px);line-height:1.16;font-weight:780;letter-spacing:-.012em}
+.press-paper-open {display:flex;align-items:center;gap:5px;color:#32604a;font-size:clamp(8px,.68vw,10px);line-height:1;font-weight:700}
+.press-paper-open .fa {font-size:.84em}
+.press-summary {display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:#e0eee4;font-size:clamp(10px,.84vw,12px);line-height:1.25}
+.press-other {display:flex;align-items:center;align-content:start;flex-wrap:wrap;gap:4px;min-width:0}
+.press-source {display:inline-flex;align-items:center;gap:4px;min-width:0;min-height:26px;padding:3px 6px;border:1px solid #a6dcb94a;border-radius:7px;background:#d9ffe00b;color:#e0f3e5;text-decoration:none;font-size:clamp(8px,.66vw,10px);font-weight:700;line-height:1.1;transition:background .15s,border-color .15s}
+.press-source:hover {background:#d9ffe019;border-color:#b1ecae9a}
+.press-source:focus-visible {outline:2px solid #e8ffe9;outline-offset:2px}
+.press-source-mark {display:grid;place-items:center;flex:none;min-width:19px;height:18px;padding:0 2px;border-radius:4px;background:#b1ecae;color:#123622;font-size:7px;font-weight:850;letter-spacing:-.04em}
+@media (max-width:760px) {
+  .press-content {gap:8px}
+  .press-header {gap:5px}
+  .press-header .kicker {font-size:clamp(8.5px,2.4vw,11px);letter-spacing:.085em}
+  .press-heading-row {gap:7px}
+  .press-heading-row .title {font-size:clamp(24px,min(7.1vw,4.3vh),36px);max-width:20ch}
+  .press-total {font-size:9px}
+  .press-header>p {font-size:clamp(10px,2.8vw,12px);line-height:1.22}
+  .press-grid {gap:7px}
+  .press-card {grid-template-rows:auto minmax(64px,auto) auto auto;gap:5px;padding:7px;border-radius:13px}
+  .press-theme {font-size:clamp(8px,2.35vw,10px);gap:4px}
+  .press-card-top .press-date {font-size:7.5px}
+  .press-paper {gap:4px;padding:6px 7px;border-radius:8px}
+  .press-paper-head {gap:4px}
+  .press-mark {width:21px;height:21px;font-size:7px}
+  .press-masthead {font-size:clamp(8px,2.25vw,10px)}
+  .press-paper-title {font-size:clamp(10px,2.75vw,12px);line-height:1.13;-webkit-line-clamp:3}
+  .press-paper-open {font-size:7.5px}
+  .press-summary {font-size:clamp(9px,2.45vw,10.5px);line-height:1.22}
+  .press-source {min-height:23px;padding:3px 5px;font-size:clamp(7px,1.9vw,8.5px);gap:3px;border-radius:6px}
+  .press-source-mark {min-width:17px;height:16px;font-size:6.5px}
+}
+@media (max-width:380px) {
+  .press-grid {grid-template-columns:minmax(0,1fr)}
+  .press-card {grid-template-rows:auto minmax(68px,auto) auto auto}
+}
+@media (max-width:380px) and (max-height:620px) {
+  .press-content {gap:5px}
+  .press-header {gap:3px}
+  .press-header .kicker {font-size:8px;letter-spacing:.075em}
+  .press-heading-row .title {font-size:clamp(21px,6.6vw,25px);line-height:1.02}
+  .press-total {font-size:8px}
+  .press-header>p {font-size:9px;line-height:1.12}
+  .press-grid {gap:5px}
+  .press-card {grid-template-rows:auto minmax(54px,auto) auto auto;gap:4px;padding:5px;border-radius:11px}
+  .press-theme {font-size:7.2px}
+  .press-card-top .press-date {font-size:6.8px}
+  .press-paper {gap:3px;padding:5px}
+  .press-mark {width:18px;height:18px;font-size:6px}
+  .press-masthead {font-size:7.5px}
+  .press-paper-title {font-size:9px;line-height:1.08;-webkit-line-clamp:3}
+  .press-paper-open {font-size:6.7px}
+  .press-summary {font-size:8px;line-height:1.12;-webkit-line-clamp:2}
+  .press-source {min-height:19px;padding:2px 4px;font-size:6.5px;gap:2px}
+  .press-source-mark {min-width:14px;height:14px;font-size:5.7px}
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .press-content {gap:5px}
+  .press-header {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:8px;row-gap:2px}
+  .press-header .kicker {grid-column:1/-1;margin:0;font-size:8px}
+  .press-heading-row {display:contents}
+  .press-heading-row .title {font-size:clamp(21px,4.1vh,28px);line-height:1.02;max-width:28ch}
+  .press-total {grid-column:2;grid-row:2;font-size:8px}
+  .press-header>p {grid-column:1/-1;font-size:9px;line-height:1.1}
+  .press-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .press-card {grid-template-rows:auto minmax(50px,auto) auto auto;gap:3px;padding:5px;border-radius:10px}
+  .press-theme {font-size:7.1px;gap:3px}
+  .press-card-top .press-date {font-size:6.5px}
+  .press-paper {gap:3px;padding:4px}
+  .press-mark {width:18px;height:18px;font-size:6px}
+  .press-masthead {font-size:8px}
+  .press-paper-title {font-size:9px;line-height:1.08;-webkit-line-clamp:3}
+  .press-paper-open {font-size:6.5px}
+  .press-summary {font-size:7.5px;line-height:1.1}
+  .press-source {min-height:18px;padding:2px 4px;font-size:6.5px;gap:2px}
+  .press-source-mark {min-width:14px;height:14px;font-size:5.7px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .press-card {animation:press-rise .34s ease-out backwards}
+  .press-card:nth-child(2) {animation-delay:.045s}
+  .press-card:nth-child(3) {animation-delay:.09s}
+  .press-card:nth-child(4) {animation-delay:.135s}
+  @keyframes press-rise {from {opacity:.55;transform:translateY(6px)}}
+}
+
