@@ -347,26 +347,40 @@ em {font-style:normal;color:var(--lime)}
 .lcd-request-trigger .fa {color:var(--lime);font-size:.78em}
 .lcd-request-trigger:hover {color:#dcffe7}
 .lcd-request-trigger:focus-visible {outline:3px solid var(--lime);outline-offset:4px;border-radius:4px}
-.request-sheet {width:min(510px,calc(100vw - 30px))}
-.pub-body p.request-selected {margin-top:12px;color:var(--pub-bright);font-size:14px;font-weight:760}
-.request-list {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
+.request-sheet {width:min(560px,calc(100vw - 30px))}
+.pub-body p.request-summary {margin-top:10px;font-size:clamp(16px,2.1vw,18px);line-height:1.45}
+.request-points {
+  display:grid;
+  gap:9px;
   list-style:none;
+  margin:15px 0 0;
   padding:0;
-  margin:16px 0 2px;
 }
-.request-list li {
+.request-points li {
+  border-left:2px solid var(--pub-aqua);
+  padding-left:12px;
+  color:var(--pub-text);
+  line-height:1.42;
+  font-size:clamp(14px,1.8vw,16px);
+}
+.pub-body p.request-status {margin-top:14px;color:var(--pub-bright);font-size:13px;font-weight:780}
+.request-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+.request-nav-button {
+  min-height:40px;
+  padding:7px 5px;
   border:1px solid #a5dda947;
-  border-radius:999px;
-  padding:7px 11px;
+  border-radius:9px;
   color:#c1f3c6;
   background:#a5dda912;
-  font-size:14px;
+  font:inherit;
+  font-size:clamp(12px,1.6vw,14px);
   font-weight:750;
   line-height:1.15;
+  cursor:pointer;
 }
+.request-nav-button:hover,.request-nav-button[aria-pressed="true"] {border-color:#a5dda9;background:#a5dda925;color:#fff}
+.request-nav-button:focus-visible {outline:3px solid #f1ffec;outline-offset:2px}
+.pub-body p.request-disclaimer {margin-top:16px;color:var(--pub-text);font-size:13px;line-height:1.4}
 .lcd-story .lcd-tags {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .lcd-tags li {
   display:grid;
@@ -705,6 +719,7 @@ em {font-style:normal;color:var(--lime)}
   .pub-pair {grid-template-columns:minmax(0,1fr);gap:12px;margin-top:clamp(14px,2.6vh,24px)}
   .pub-pair-single {grid-template-columns:minmax(0,1fr)}
   .pub-pair-single .pub-card {min-height:0}
+  .request-nav {grid-template-columns:repeat(2,minmax(0,1fr))}
   .pub-card {--pub-edge:clamp(14px,4vw,22px);padding-bottom:2px;border-radius:19px}
   .pub-info::after {border-radius:19px}
   .pub-card h3 {font-size:clamp(19px,5.25vw,25px);margin:12px 0}
