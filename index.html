@@ -143,7 +143,12 @@
         <div class="lcd-applications">
           <h3><button class="lcd-request-trigger" type="button" aria-haspopup="dialog" aria-controls="requests-info">Nuevas solicitudes <i class="fa fa-info-circle" aria-hidden="true"></i></button></h3>
           <ul class="lcd-tags">
-            <li>SAIDIS</li><li>VIGIA</li><li>ARIES-UCI</li><li>iARIES-UCI</li><li>ORIONE-GEO</li><li>DECIDE-Dx</li>
+            <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="SAIDIS">SAIDIS</button></li>
+            <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="VIGIA">VIGIA</button></li>
+            <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="ARIES-UCI">ARIES-UCI</button></li>
+            <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="iARIES-UCI">iARIES-UCI</button></li>
+            <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="ORIONE-GEO">ORIONE-GEO</button></li>
+            <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="DECIDE-Dx">DECIDE-Dx</button></li>
           </ul>
           <p>También solicitamos personal, formación y recursos de computación de alto rendimiento.</p>
         </div>
@@ -156,6 +161,7 @@
           </header>
           <div class="pub-body" tabindex="0" role="region" aria-label="Detalle de nuevas solicitudes">
             <h2 id="requests-info-title">Nuevas solicitudes del LCD</h2>
+            <p class="request-selected" id="request-selected" aria-live="polite" hidden></p>
             <p>En 2026 se presentaron propuestas de investigación e innovación en estas líneas:</p>
             <ul class="request-list">
               <li>SAIDIS</li><li>VIGIA</li><li>ARIES-UCI</li><li>iARIES-UCI</li><li>ORIONE-GEO</li><li>DECIDE-Dx</li>
@@ -175,9 +181,9 @@
     <div class="lcd-story lcd-esculapio">
       <header>
         <div class="kicker">ESCULAPIO · Salud pública</div>
-        <h2 class="title">Datos conectados, <em>mejores decisiones.</em></h2>
+        <h2 class="title">Datos para una <em>salud pública informada.</em></h2>
       </header>
-      <p class="lcd-intro">Infraestructura transversal para integrar y reutilizar datos sanitarios, epidemiológicos y poblacionales. El contrato apoya a la <strong>Secretaría General de Salud Pública y Promoción de la Salud</strong> con evidencia para investigación y decisiones en salud.</p>
+      <p class="lcd-intro">ESCULAPIO plantea una infraestructura transversal para integrar y reutilizar datos sanitarios, epidemiológicos y poblacionales al servicio de la investigación y la toma de decisiones en salud pública. El contrato apoya a la <strong>Secretaría General de Salud Pública y Promoción de la Salud</strong>.</p>
       <ol class="lcd-steps">
         <li>
           <i class="fa fa-database" aria-hidden="true"></i>
@@ -189,7 +195,7 @@
         </li>
         <li>
           <i class="fa fa-map-o" aria-hidden="true"></i>
-          <div><h3>Generar evidencia</h3><p>Aplicar estadística, epidemiología y ciencia de datos a preguntas de investigación y salud pública.</p></div>
+          <div><h3>Generar evidencia</h3><p>Aplicar estadística, epidemiología y ciencia de datos a preguntas de salud pública.</p></div>
         </li>
       </ol>
     </div>
@@ -311,7 +317,7 @@
     <span class="pub-area"><i class="fa fa-heartbeat" aria-hidden="true"></i>Dolor torácico</span>
     <span class="pub-method">Validación temporal</span>
   </div>
-  <h3 id="pub-chest-heading">¿Qué llamadas por dolor de pecho son más urgentes?</h3>
+  <h3 id="pub-chest-heading">Rediseño del triaje telefónico para dolor torácico</h3>
   <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>Emergencias</span><small>C. Romero-Olóriz et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-chest" aria-labelledby="pub-chest-info pub-chest-heading">
@@ -347,7 +353,7 @@
     <span class="pub-area"><i class="fa fa-phone" aria-hidden="true"></i>Urgencias</span>
     <span class="pub-method">Protocolo de estudio</span>
   </div>
-  <h3 id="pub-protocol-heading">¿Puede la IA ayudar a detectar una emergencia por teléfono?</h3>
+  <h3 id="pub-protocol-heading">Protocolo trIAje para optimizar el triaje telefónico con IA</h3>
   <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>BMJ Open</span><small>M. J. Luque-Hernández et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-protocol" aria-labelledby="pub-protocol-info pub-protocol-heading">
@@ -394,7 +400,7 @@
     <span class="pub-area"><i class="fa fa-ambulance" aria-hidden="true"></i>Ictus</span>
     <span class="pub-method">Análisis poblacional</span>
   </div>
-  <h3 id="pub-priority-heading">¿Cuándo hace falta una respuesta inmediata?</h3>
+  <h3 id="pub-priority-heading">Detección de prioridad 1 en sospecha de ictus</h3>
   <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>Emergencias</span><small>M. J. Luque-Hernández et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-priority" aria-labelledby="pub-priority-info pub-priority-heading">
@@ -430,7 +436,7 @@
     <span class="pub-area"><i class="fa fa-headphones" aria-hidden="true"></i>Ictus</span>
     <span class="pub-method">Estudio multicéntrico</span>
   </div>
-  <h3 id="pub-stroke-heading">¿Qué cambia al hacer una pregunta más?</h3>
+  <h3 id="pub-stroke-heading">Triaje telefónico del ictus: estudio multicéntrico de cinco años</h3>
   <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>Scandinavian Journal of Trauma, Resuscitation and Emergency Medicine</span><small>M. J. Luque-Hernández et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-stroke" aria-labelledby="pub-stroke-info pub-stroke-heading">
@@ -477,7 +483,7 @@
     <span class="pub-area"><i class="fa fa-database" aria-hidden="true"></i>Hospitalización</span>
     <span class="pub-method">Datos multimodales</span>
   </div>
-  <h3 id="pub-cdsl-heading">¿Qué revelan las imágenes junto a la historia clínica?</h3>
+  <h3 id="pub-cdsl-heading">Datos e imágenes de COVID-19 para aprendizaje compartido</h3>
   <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>Scientific Data</span><small>Á. Ritoré-Hidalgo et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-cdsl" aria-labelledby="pub-cdsl-info pub-cdsl-heading">
@@ -513,7 +519,7 @@
     <span class="pub-area"><i class="fa fa-bed" aria-hidden="true"></i>UCI</span>
     <span class="pub-method">Estudio cuasiexperimental</span>
   </div>
-  <h3 id="pub-icu-heading">¿Qué se observó al estudiar la melatonina en la UCI?</h3>
+  <h3 id="pub-icu-heading">Melatonina oral en pacientes críticos con COVID-19</h3>
   <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>Journal of Medical Virology</span><small>M. Sánchez-García et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-icu" aria-labelledby="pub-icu-info pub-icu-heading">
@@ -560,7 +566,7 @@
     <span class="pub-area"><i class="fa fa-check-circle-o" aria-hidden="true"></i>Salud digital</span>
     <span class="pub-method">Evaluación continua</span>
   </div>
-  <h3 id="pub-digital-heading">¿Cómo evaluar una herramienta que cambia con cada versión?</h3>
+  <h3 id="pub-digital-heading">Evaluación de tecnología digital sanitaria durante su ciclo de vida</h3>
   <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>International Journal of Technology Assessment in Health Care</span><small>A. Kanakapura Sriranga et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-digital" aria-labelledby="pub-digital-info pub-digital-heading">
@@ -596,7 +602,7 @@
     <span class="pub-area"><i class="fa fa-share-alt" aria-hidden="true"></i>Datos abiertos</span>
     <span class="pub-method">Bibliometría · preprint</span>
   </div>
-  <h3 id="pub-open-heading">¿Quién investiga con los datos de salud abiertos?</h3>
+  <h3 id="pub-open-heading">Impacto y difusión de los datos abiertos de salud</h3>
   <div class="pub-source"><span><i class="fa fa-book" aria-hidden="true"></i>medRxiv</span><small>R. Gorijavolu et al.</small></div>
   <div class="pub-actions">
     <button class="pub-info" type="button" aria-haspopup="dialog" aria-controls="pub-open" aria-labelledby="pub-open-info pub-open-heading">
