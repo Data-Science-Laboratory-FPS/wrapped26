@@ -140,6 +140,16 @@
 @media(max-width:700px){.slide .navrow{margin-top:14px;padding:8px 18px max(12px,env(safe-area-inset-bottom));gap:7px}.panorama-banner{grid-template-columns:76px 1fr}}
 .thesis-content{padding-top:4px;padding-bottom:4px}.thesis-grid{gap:7px;margin-top:10px}.thesis-item{min-height:84px;padding:10px 11px}.tfm-panel{margin-top:8px;padding:10px 12px}.tfm-panel p{font-size:12px}.arai-banner .sponsor-badge{display:inline-flex;flex-direction:row;align-items:center;text-align:left;justify-self:center;width:max-content;min-width:0;padding:7px 10px;font-size:9px}
 .navrow .gesture-next:hover,.navrow .gesture-next:focus-visible{background:transparent!important;filter:none;outline:2px solid #a5dda97a;outline-offset:3px;border-radius:50%}
+/* Evita que títulos, insignias y revistas largas empujen las diapositivas fuera del viewport. */
+.slide .slide-content,.slide .card,.slide .project,.slide .paper-card,.slide .review-copy,.slide .thesis-item,.slide .tfm-panel{min-width:0;max-width:100%}
+.slide h1,.slide h2,.slide h3,.slide p,.slide li,.slide .hint,.slide .authors,.slide .area,.slide .method,.slide .project span,.slide .region-badge,.slide .chip,.slide .clinical-label,.slide .paper-journal span,.slide .sponsor-badge{overflow-wrap:anywhere}
+.slide .paper-top{min-width:0;flex-wrap:wrap;align-items:flex-start}
+.slide .paper-top .area,.slide .paper-top .method{min-width:0;max-width:100%}
+.slide .paper-journal{min-width:0;align-items:flex-start}
+.slide .paper-journal span{min-width:0}
+.slide .region-badge,.slide .chip{white-space:normal}
+.thesis-grid>*{min-width:0}
+@media(max-width:390px){.topbar{padding:0 10px;gap:4px}.brand{font-size:9px;letter-spacing:.1em}.brand small{font-size:7px;letter-spacing:.1em}.icon-button{width:30px;height:30px}.count{min-width:39px;font-size:9px}.progress{min-width:0}}
 </style>
 </head>
 <body>
