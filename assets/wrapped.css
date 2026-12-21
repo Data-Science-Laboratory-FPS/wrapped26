@@ -2362,11 +2362,18 @@ a.press-masthead:focus-visible {outline:2px solid #28603c;outline-offset:3px;bor
 .project-sign {display:inline-block;margin-left:.28em;font-size:1.04em;line-height:1;vertical-align:-.06em;filter:saturate(.9)}
 
 /* Give the two named project slides a stronger title hierarchy. */
+.lcd-esculapio > header .kicker,.lcd-arai > header .kicker {
+  font-size:clamp(14px,1.8vw,22px);
+  font-weight:820;
+  letter-spacing:.13em;
+}
 .lcd-esculapio .title,.lcd-arai .title {font-size:clamp(42px,min(6vw,9.5vh),78px)}
 @media (max-width:760px) and (orientation:portrait) {
+  .lcd-esculapio > header .kicker,.lcd-arai > header .kicker {font-size:clamp(13px,3.8vw,18px);letter-spacing:.1em}
   .lcd-esculapio .title,.lcd-arai .title {font-size:clamp(31px,9vw,52px)}
 }
 @media (max-height:635px) {
+  .lcd-esculapio > header .kicker,.lcd-arai > header .kicker {font-size:clamp(12px,2.4vh,18px)}
   .lcd-esculapio .title,.lcd-arai .title {font-size:clamp(30px,5.6vh,52px)}
 }
 @media (max-height:380px) and (orientation:landscape) {
