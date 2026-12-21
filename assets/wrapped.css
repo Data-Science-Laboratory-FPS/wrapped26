@@ -178,10 +178,16 @@ em {font-style:normal;color:var(--lime)}
   overflow:visible;
   padding-inline:var(--inset-left) var(--inset-right);
   padding-block:clamp(8px,1.6vh,20px);
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
 }
 .stage .slide:not(.active) {pointer-events:none}
 .stage .slide:not(.active) * {animation-play-state:paused!important}
 .stage .slide.active {pointer-events:auto}
+/* Safari can retain a composited cube face after the transition. Keep all
+   faces during the turn, then hide every non-active face once it settles. */
+.stage:not(.is-transitioning) .slide:not(.active) {visibility:hidden;opacity:0}
+.stage.is-transitioning .slide {visibility:visible;opacity:1}
 .stage .slide-content {
   width:min(100%,1100px);
   max-height:100%;
@@ -260,12 +266,14 @@ em {font-style:normal;color:var(--lime)}
   letter-spacing:-.08em;
   line-height:1;
   margin-right:.08em;
-  background:linear-gradient(180deg,#ffffff 12%,#efffed 48%,#a7e9ae 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 10px 24px #8ce2a52c);
+  /* Use a solid fallback: Safari and Samsung Browser have rendered the
+     gradient-clipped transparent text almost black on dark backgrounds. */
+  color:#d5ffd2;
+  -webkit-text-fill-color:#d5ffd2;
+  text-shadow:0 5px 0 #163d2b,0 0 24px #8ce2a56b;
+  filter:none;
 }
+.cover-lcd {display:inline-block;margin-top:.14em;color:#d9f9e0;font-size:.94em;letter-spacing:.18em}
 .satellite {transform-origin:center;animation:orbit 32s linear infinite}
 #pulse {stroke-dasharray:none;animation:none;opacity:.46}
 .pulse-beam {fill:none;stroke:url(#pulseBeam);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18 464;stroke-dashoffset:482;filter:drop-shadow(0 0 7px #dffff0);opacity:.96;animation:signal-beam 2.7s linear infinite}
@@ -276,7 +284,7 @@ em {font-style:normal;color:var(--lime)}
 @keyframes orbit {to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:no-preference) {
   .cover.active .year strong {animation:year-in .65s cubic-bezier(.2,.8,.2,1) both}
-  @keyframes year-in {from {transform:translateY(.12em);opacity:.2}}
+  @keyframes year-in {from {transform:translateY(.12em);opacity:1}}
   .slide.active .pub-card {animation:card-in .36s ease-out backwards}
   .slide.active .pub-card + .pub-card {animation-delay:.09s}
   @keyframes card-in {from {opacity:.55;transform:scale(.985)}}
