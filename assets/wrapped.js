@@ -553,6 +553,14 @@
     touchStartPreventDefault:false, preventClicks:false, preventClicksPropagation:false,
     preventInteractionOnTransition:false, a11y:{enabled:false}
   }) : null;
+  let transitionTimer = 0;
+
+  function finishCubeTransition() {
+    clearTimeout(transitionTimer);
+    transitionTimer = 0;
+    stage.classList.remove('is-transitioning');
+    if (swiper) display(swiper.activeIndex);
+  }
 
   function display(index) {
     current = index;
@@ -579,7 +587,11 @@
     byId('announce').textContent = (current+1)+ofText+slides.length+'. '+labels[current];
     slides[current].querySelector('.slide-content').scrollTop = 0;
   }
-  if (swiper) swiper.on('slideChange', () => display(swiper.activeIndex));
+  if (swiper) {
+    swiper.on('slideChange', () => display(swiper.activeIndex));
+    swiper.on('slideChangeTransitionEnd', finishCubeTransition);
+    swiper.on('transitionEnd', finishCubeTransition);
+  }
   display(0);
   window.addEventListener('lcd-language-change', () => {
     labels = labelsEs.map(label => window.LCDLanguage?.text(label) || label);
@@ -607,8 +619,17 @@
     if (stage.contains(focus) || (index === slides.length-1 && stepper.contains(focus))) {
       stage.focus({preventScroll:true});
     }
-    if (swiper) swiper.slideTo(index, reduced.matches || move>1 ? 0 : 500);
-    else display(index);
+    const duration = reduced.matches || move>1 ? 0 : 500;
+    if (swiper) {
+      clearTimeout(transitionTimer);
+      stage.classList.toggle('is-transitioning', duration > 0);
+      swiper.slideTo(index, duration);
+      if (duration > 0) transitionTimer = setTimeout(finishCubeTransition,duration + 160);
+      else finishCubeTransition();
+    } else {
+      stage.classList.remove('is-transitioning');
+      display(index);
+    }
     if (withAudio) {
       started = true;
       playMusic();
