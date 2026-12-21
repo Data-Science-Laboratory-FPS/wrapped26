@@ -139,6 +139,26 @@
       title:'Evaluación de tecnologías digitales en salud',
       description:'Proyecto europeo para desarrollar metodologías de evaluación aplicables a las distintas etapas de una tecnología sanitaria digital.'
     },
+    'https://knowledge-hub.assess-dht.eu/': {
+      source:'ASSESS-DHT Knowledge Hub', mark:'HUB',
+      title:'Knowledge Hub de ASSESS-DHT',
+      description:'Repositorio abierto de herramientas, manuales y recursos para evaluar tecnologías digitales sanitarias y apoyar su adopción basada en evidencia.'
+    },
+    'https://doi.org/10.5281/zenodo.24679436': {
+      source:'VALID-AI', mark:'AI',
+      title:'VALID-AI · guía de validación local',
+      description:'Guía basada en consenso para la validación local previa al despliegue de sistemas de inteligencia artificial que apoyan decisiones clínicas.'
+    },
+    'https://www.aetsa.org/': {
+      source:'AETSA', mark:'AETSA',
+      title:'Servicio de Evaluación de Tecnologías Sanitarias de Andalucía',
+      description:'Servicio que genera evidencia para apoyar decisiones informadas sobre tecnologías sanitarias y su uso en el sistema público andaluz.'
+    },
+    'https://www.aetsa.org/2026/01/21/aetsa-clave-en-el-proyecto-europeo-assess-dht/': {
+      source:'AETSA', mark:'AETSA',
+      title:'AETSA y ASSESS-DHT',
+      description:'Noticia oficial sobre la participación de AETSA en ASSESS-DHT y la integración de VALID-AI como instrumento metodológico para validar IA clínica con datos locales.'
+    },
     'https://bridge-ihi.eu/': {
       source:'BRIDGE', mark:'EU',
       title:'Entornos de prueba para innovaciones sanitarias',
@@ -607,4 +627,3 @@
     if (event.persisted) playMusic();
   });
 })();
-
