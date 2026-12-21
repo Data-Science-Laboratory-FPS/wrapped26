@@ -54,13 +54,24 @@
       summary:'Marco de decisión para priorizar, proteger, evaluar y transferir tecnologías diagnósticas de valor para el sistema público.',
       points:[],
       status:'Solicitud presentada en 2026.'
+    },
+    CLIMAPER: {
+      title:'CLIMAPER · Climatología y aprendizaje predictivo perinatal',
+      summary:'Sistema de inteligencia sanitaria para anticipar, monitorizar y prevenir los efectos del cambio climático sobre la salud materno-perinatal en Andalucía.',
+      points:[
+        'Integra datos clínicos de la Base Poblacional de Salud, meteorología, REDIAM y determinantes sociales.',
+        'Predice el riesgo de parto prematuro, bajo peso al nacer, pérdida gestacional y otras complicaciones obstétricas asociadas a exposiciones ambientales.',
+        'Identifica zonas y poblaciones vulnerables, genera alertas tempranas ante olas de calor y ayuda a anticipar la demanda obstétrica y neonatal.',
+        'Valida los modelos con datos del Sistema Sanitario Público de Andalucía siguiendo la metodología VALID-AI.'
+      ],
+      status:'Propuesta en preparación durante 2026; no presupone financiación aprobada.'
     }
   };
   function selectRequest(name) {
     const details = requestDetails[name];
     if (!details) {
       requestTitle.textContent = 'Nuevas solicitudes del LCD';
-      requestSummary.textContent = 'Se presentaron seis propuestas de investigación e innovación. Pulsa una miniatura para consultar su objetivo.';
+      requestSummary.textContent = 'Se presentaron siete propuestas de investigación e innovación. Pulsa una miniatura para consultar su objetivo.';
       requestPoints.replaceChildren();
       requestPoints.hidden = true;
       requestStatus.hidden = true;
