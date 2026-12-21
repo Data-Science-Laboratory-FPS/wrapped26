@@ -2190,6 +2190,13 @@ a.press-masthead:focus-visible {outline:2px solid #28603c;outline-offset:3px;bor
   line-height:1.25;
 }
 .reader-original:hover {background:#0d5030}
+.reader-source-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:6px;
+}
+.reader-source-list .reader-original {margin-top:0}
 .reader-url {
   color:#597063;
   font-size:14px;
@@ -2230,6 +2237,7 @@ a.press-masthead:focus-visible {outline:2px solid #28603c;outline-offset:3px;bor
   .reader-paper .pub-reference .pub-byline {font-size:14px}
   .reader-copy p,.reader-paper .pub-impact p {font-size:16px;line-height:1.56}
   .reader-original {width:100%}
+  .reader-source-list {display:grid;grid-template-columns:1fr;gap:8px}
 }
 @media (max-width:355px) {
   .external-viewer-emblem {display:none}
