@@ -2243,6 +2243,60 @@ a.press-masthead:focus-visible {outline:2px solid #28603c;outline-offset:3px;bor
   @keyframes external-viewer-in {from {opacity:.55}to {opacity:1}}
 }
 
+/* Every news card is an in-app reader trigger, not only its masthead. */
+.press-card[data-preview] {
+  cursor:pointer;
+  border-color:#d6ffe05c;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.press-card[data-preview]:hover {
+  transform:translateY(-2px);
+  border-color:#b1ecae9a;
+  box-shadow:0 12px 28px #051e1740;
+}
+.press-card[data-preview]:focus-visible {
+  outline:3px solid #b1ecae;
+  outline-offset:4px;
+}
+.press-more {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:30px;
+  margin-top:1px;
+  padding:4px 10px;
+  border:1px solid #2d754f7d;
+  border-radius:999px;
+  color:#1b5b3b;
+  background:#dffff080;
+  font:inherit;
+  font-size:clamp(10px,.78vw,12px);
+  font-weight:800;
+  line-height:1;
+  cursor:pointer;
+}
+.press-more:hover {background:#eaffeb;border-color:#1d7145}
+.press-more .fa {font-size:.9em}
+
+/* Make the return control unmistakable above every self-contained news card. */
+.external-viewer-close {
+  width:66px;
+  min-width:66px;
+  min-height:62px;
+  padding:6px;
+  flex-direction:column;
+  gap:2px;
+  border-radius:14px;
+  font-size:10px;
+}
+.external-viewer-close .fa {font-size:30px;line-height:1}
+@media (max-width:760px) {
+  .external-viewer-close {width:60px;min-width:60px;min-height:58px;padding:5px;border-radius:12px}
+  .external-viewer-close .fa {font-size:28px}
+  .press-more {min-height:28px;font-size:10px;padding-inline:9px}
+}
+
 
 /* Compact phone and landscape layouts retain the complete interactive cards. */
 .project-caption {display:block;font:inherit;line-height:inherit}
