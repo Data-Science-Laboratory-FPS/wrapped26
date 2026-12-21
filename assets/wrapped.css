@@ -233,24 +233,6 @@ em {font-style:normal;color:var(--lime)}
   box-shadow:0 0 18px #7fddcc66;
 }
 .cover .kicker {margin-bottom:clamp(16px,3vh,34px)}
-.cover-wordmark {
-  display:flex;
-  align-items:baseline;
-  gap:.42em;
-  margin-top:clamp(12px,2vh,22px);
-  color:var(--lime);
-  font-size:clamp(23px,2.65vw,38px);
-  font-weight:850;
-  letter-spacing:.18em;
-  line-height:1;
-  text-transform:uppercase;
-  text-shadow:0 0 22px #a4efbb38;
-}
-.cover-wordmark span {
-  color:var(--mint);
-  font-size:.62em;
-  letter-spacing:.12em;
-}
 .cover .hero {max-width:30ch;font-size:clamp(34px,min(4.8vw,8.3vh),54px)}
 .hero {
   font-size:clamp(34px,min(5.58vw,10.6vh),67px);
@@ -271,8 +253,7 @@ em {font-style:normal;color:var(--lime)}
 }
 .orbit {position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
 .year {position:relative;text-align:center;transform:translateY(-27%);display:grid;justify-items:center}
-.year span {font-size:4cqw;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#b8f5d2;margin-left:.24em;text-shadow:0 0 18px #96f2bd52}
-.year span::before {content:"LCD · ";color:var(--mint);letter-spacing:.15em}
+.year span {font-size:clamp(12px,4.8cqw,26px);font-weight:850;letter-spacing:.24em;text-transform:uppercase;color:#b8f5d2;margin-left:.24em;text-shadow:0 0 18px #96f2bd52}
 .year strong {
   font-size:26cqw;
   font-weight:800;
@@ -286,10 +267,12 @@ em {font-style:normal;color:var(--lime)}
   filter:drop-shadow(0 10px 24px #8ce2a52c);
 }
 .satellite {transform-origin:center;animation:orbit 32s linear infinite}
-#pulse {stroke-dasharray:42 440;animation:signal 3.8s linear infinite}
+#pulse {stroke-dasharray:none;animation:none;opacity:.46}
+.pulse-beam {fill:none;stroke:url(#pulseBeam);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18 464;stroke-dashoffset:482;filter:drop-shadow(0 0 7px #dffff0);opacity:.96;animation:signal-beam 2.7s linear infinite}
 #traces {animation:tide 6s ease-in-out infinite alternate;transform-origin:center 61%}
 @keyframes tide {to{transform:scaleY(.75)}}
 @keyframes signal {to{stroke-dashoffset:-482}}
+@keyframes signal-beam {to{stroke-dashoffset:-482}}
 @keyframes orbit {to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:no-preference) {
   .cover.active .year strong {animation:year-in .65s cubic-bezier(.2,.8,.2,1) both}
@@ -1010,7 +993,6 @@ em {font-style:normal;color:var(--lime)}
 
 @media (orientation:portrait) and (max-width:950px) {
   .cover .hero {max-width:24ch;font-size:clamp(26px,min(7vw,4.6vh),54px);line-height:1.04}
-  .cover-wordmark {justify-content:center;font-size:clamp(20px,5.8vw,31px);margin-top:clamp(10px,1.8vh,18px)}
 }
 @media (max-width:760px) and (min-height:700px) and (max-height:850px) and (orientation:portrait) {
   .cover-layout {gap:12px}
@@ -1018,7 +1000,6 @@ em {font-style:normal;color:var(--lime)}
 }
 @media (max-height:680px) and (orientation:portrait) {
   .cover .hero {font-size:clamp(25px,min(7.7vw,5.4vh),45px)}
-  .cover-wordmark {margin-top:8px;font-size:clamp(18px,5.5vw,26px)}
 }
 
 /* News cards link only the newspaper masthead. */
@@ -1074,6 +1055,7 @@ a.press-masthead:focus-visible {outline:2px solid #28603c;outline-offset:3px;bor
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
   #pulse {stroke-dasharray:none}
+  .pulse-beam {display:none}
 }
 
 
