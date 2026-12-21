@@ -590,7 +590,6 @@
   if (swiper) {
     swiper.on('slideChange', () => display(swiper.activeIndex));
     swiper.on('slideChangeTransitionEnd', finishCubeTransition);
-    swiper.on('transitionEnd', finishCubeTransition);
   }
   display(0);
   window.addEventListener('lcd-language-change', () => {
@@ -610,6 +609,9 @@
   function show(index, withAudio = true) {
     if (document.querySelector('dialog[open]')) return;
     if (index < 0 || index >= slides.length) return;
+    // Do not start a second cube rotation while the first one is still
+    // composing. Overlapping slideTo calls are perceived as a shake on Safari.
+    if (swiper && stage.classList.contains('is-transitioning')) return;
     const move = Math.abs(index - current);
     if (!move) {
       slides[index].querySelector('.slide-content').scrollTop = 0;
