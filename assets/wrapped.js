@@ -313,18 +313,17 @@
     const url = link.href;
     const template = document.getElementById(link.dataset.preview || '');
     if (template instanceof HTMLTemplateElement) {
-      // Use the same self-contained reader for every press card. The original
-      // newspaper remains available from the viewer toolbar; removing the
-      // iframe path avoids browser-specific failures on Safari and sites that
-      // block embedding.
-      const readerOnly = link.classList.contains('press-masthead') || link.dataset.readerOnly === 'true';
-      const readerFirst = readerOnly || link.dataset.readerFirst === 'true';
+      // Open the newspaper itself in the in-app viewer. A self-contained
+      // reader remains available through the viewer's “Lectura” control and
+      // is used only when a source explicitly requests reader-only mode.
+      const readerOnly = link.dataset.readerOnly === 'true';
+      const readerFirst = readerOnly || (link.dataset.readerFirst === 'true' && !link.classList.contains('press-masthead'));
       return {
         url,
         // The self-contained reader is the stable in-app view. The original
         // newspaper URL remains available from the viewer toolbar.
         readerFirst,
-        webUrl: readerOnly ? '' : (link.dataset.embed === 'true' ? url : ''),
+        webUrl: readerOnly ? '' : (link.dataset.embed === 'true' || link.classList.contains('press-masthead') ? url : ''),
         name: template.dataset.source,
         mark: template.dataset.mark,
         icon: 'fa-newspaper-o',
