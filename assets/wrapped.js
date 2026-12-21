@@ -303,14 +303,14 @@
     const url = link.href;
     const template = document.getElementById(link.dataset.preview || '');
     if (template instanceof HTMLTemplateElement) {
-      const readerOnly = link.dataset.embed === 'false' || link.dataset.readerOnly === 'true';
+      const readerFirst = link.dataset.readerFirst === 'true' || link.dataset.readerOnly === 'true';
       return {
         url,
-        // Keep the newspaper page as the first view when the card has one.
-        // Cards marked reader-only use the self-contained reader because some
-        // press sites refuse to render inside an iframe. The original article
-        // remains available through the large external-link button.
-        webUrl: !readerOnly && (link.dataset.embed === 'true' || link.classList.contains('press-masthead')) ? url : '',
+        // Keep the newspaper page available when the card has one. A small
+        // group of press sites blocks iframes, so those cards open their
+        // self-contained reader first and keep the original as an option.
+        readerFirst,
+        webUrl: link.dataset.embed === 'true' || link.classList.contains('press-masthead') ? url : '',
         name: template.dataset.source,
         mark: template.dataset.mark,
         icon: 'fa-newspaper-o',
@@ -412,7 +412,7 @@
     openOutside.href = source.url;
     reader.replaceChildren(source.content);
     viewer.showModal();
-    showMode(source.webUrl ? 'web' : 'reader');
+    showMode(source.readerFirst ? 'reader' : (source.webUrl ? 'web' : 'reader'));
     window.LCDLanguage?.translateTree(viewer);
     closeButton.focus({preventScroll:true});
   }
