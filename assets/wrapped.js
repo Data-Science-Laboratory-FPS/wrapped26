@@ -1,5 +1,10 @@
 // Keep native dialogs separate from Swiper's transformed, swipeable faces.
 (() => {
+  // The author list is self-explanatory; do not add a redundant “últ.” label.
+  document.querySelectorAll('.pub-author-mark[title="Última autoría"]').forEach(mark => mark.remove());
+  document.querySelectorAll('.pub-author-legend span').forEach(note => {
+    if (/^últ\./i.test(note.textContent.trim())) note.remove();
+  });
   for (const button of document.querySelectorAll('.pub-info')) {
     const sheet = document.getElementById(button.getAttribute('aria-controls'));
     document.body.append(sheet);
@@ -238,7 +243,9 @@
     if (template instanceof HTMLTemplateElement) {
       return {
         url,
-        webUrl: link.dataset.embed === 'true' ? url : '',
+        // Start with the embedded reader. Many news publishers block iframes;
+        // the original URL remains available from the viewer's “Original” button.
+        webUrl: '',
         name: template.dataset.source,
         mark: template.dataset.mark,
         icon: 'fa-newspaper-o',
