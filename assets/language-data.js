@@ -107,6 +107,15 @@ window.LCDLanguage.addTranslations([
   ["Fuente institucional · SAS","Institutional source · SAS"]
 ]);
 window.LCDLanguage.addTranslations([
+  ["El uso del dato en investigación clínica centra una jornada de la Fundación Progreso y Salud","Using data in clinical research takes centre stage at a Progress and Health Foundation event"],
+  ["Áreas clínicas:","Clinical areas:"],
+  ["gracias a los equipos de UCI, Emergencias, Digestivo, Reumatología, Salud mental, Neumología y Preventiva, y a todos los hospitales andaluces que colaboraron con nosotros.","thank you to the ICU, Emergency Care, Gastroenterology, Rheumatology, Mental Health, Pulmonology and Preventive teams, and to all Andalusian hospitals that collaborated with us."],
+  ["En FPS:","At FPS:"],
+  ["gracias a gestión, comunicación, Recursos Humanos, Desarrollo Profesional, compras, ordenación interna y gerencia, que lo hacen posible.","thank you to management, communications, Human Resources, Professional Development, procurement, internal organisation and executive management, who make it possible."],
+  ["Áreas clínicas colaboradoras","Collaborating clinical areas"],
+  ["Desarrollo Profesional","Professional Development"]
+]);
+window.LCDLanguage.addTranslations([
   ["Investigación con datos sanitarios al servicio del ciudadano.","Research with health data in service of citizens."],
   ["Integrar fuentes","Integrate sources"],
   ["Aplicabilidad clínica","Clinical application"],
