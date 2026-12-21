@@ -1210,6 +1210,7 @@ a.press-masthead:focus-visible {outline:2px solid #28603c;outline-offset:3px;bor
 .closing-title em {color:var(--lime)}
 .closing-lead {max-width:36ch;color:#e3f2e7;font-size:clamp(17px,1.7vw,22px);line-height:1.35;font-weight:630}
 .closing-ack {max-width:60ch;color:#cde2d4;font-size:clamp(13px,1.12vw,16px);line-height:1.42}
+.closing-ack strong {color:var(--lime);font-weight:820}
 .closing-teams {display:flex;flex-wrap:wrap;gap:7px;min-width:0}
 .closing-teams span {display:inline-flex;align-items:center;min-height:30px;padding:4px 11px;border:1px solid #b5ebc456;border-radius:999px;background:#d9ffe00c;color:#e7f8e9;font-size:clamp(11px,.88vw,13px);font-weight:730;line-height:1.12}
 .closing-teams span:first-child {background:#b1ecae;color:#143626;border-color:#b1ecae}
