@@ -6,7 +6,9 @@
   const months = [
     ["enero","January"],["febrero","February"],["marzo","March"],["abril","April"],
     ["mayo","May"],["junio","June"],["julio","July"],["agosto","August"],
-    ["septiembre","September"],["octubre","October"],["noviembre","November"],["diciembre","December"]
+    ["septiembre","September"],["octubre","October"],["noviembre","November"],["diciembre","December"],
+    ["ene","JAN"],["feb","FEB"],["mar","MAR"],["abr","APR"],["may","MAY"],["jun","JUN"],
+    ["jul","JUL"],["ago","AUG"],["sep","SEP"],["oct","OCT"],["nov","NOV"],["dic","DEC"]
   ];
   const normalise = value => String(value).replace(/\s+/g," ").trim();
   let currentLanguage = "es";
@@ -34,12 +36,12 @@
     const key = normalise(value);
     if (TEXT_EN.has(key)) return TEXT_EN.get(key);
     let translated = key;
-    for (const [es,en] of months) translated = translated.replace(new RegExp("\\\\b"+es+"\\\\b","gi"),en);
+    for (const [es,en] of months) translated = translated.replace(new RegExp("\\b"+es+"\\b","gi"),en);
     return translated;
   }
   function keepWhitespace(original, replacement) {
-    const leading = original.match(/^\\s*/)?.[0] || "";
-    const trailing = original.match(/\\s*$/)?.[0] || "";
+    const leading = original.match(/^\s*/)?.[0] || "";
+    const trailing = original.match(/\s*$/)?.[0] || "";
     return leading + replacement + trailing;
   }
   function translateTree(root = document.body) {
@@ -123,4 +125,3 @@
   setLanguage(currentLanguage,false);
   detectCountry();
 })();
-
