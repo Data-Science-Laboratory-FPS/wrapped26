@@ -102,4 +102,8 @@ window.LCDLanguage.addTranslations([
   ["Proyectos en marcha · cierre 2026","Projects under way · closing 2026"],
   ["Nuestro proyecto europeo de tres años, ASSESS-DHT, finalizó en 2026 tras consolidar un marco para evaluar tecnologías digitales sanitarias durante todo su ciclo de vida y facilitar una adopción segura, transparente y basada en evidencia.","Our three-year European project, ASSESS-DHT, concluded in 2026 after consolidating a framework for assessing digital health technologies throughout their life cycle and supporting safe, transparent and evidence-based adoption."]
 ]);
+window.LCDLanguage.addTranslations([
+  ["Enlaces de la jornada","Event links"],
+  ["Fuente institucional · SAS","Institutional source · SAS"]
+]);
 window.LCDLanguage.setLanguage(window.LCDLanguage.language,false);
