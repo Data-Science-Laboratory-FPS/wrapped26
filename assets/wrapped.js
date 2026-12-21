@@ -303,11 +303,14 @@
     const url = link.href;
     const template = document.getElementById(link.dataset.preview || '');
     if (template instanceof HTMLTemplateElement) {
+      const readerOnly = link.dataset.embed === 'false' || link.dataset.readerOnly === 'true';
       return {
         url,
         // Keep the newspaper page as the first view when the card has one.
-        // Cards without a newspaper remain on their self-contained reader.
-        webUrl: link.dataset.embed === 'true' || link.classList.contains('press-masthead') ? url : '',
+        // Cards marked reader-only use the self-contained reader because some
+        // press sites refuse to render inside an iframe. The original article
+        // remains available through the large external-link button.
+        webUrl: !readerOnly && (link.dataset.embed === 'true' || link.classList.contains('press-masthead')) ? url : '',
         name: template.dataset.source,
         mark: template.dataset.mark,
         icon: 'fa-newspaper-o',
