@@ -184,10 +184,14 @@ em {font-style:normal;color:var(--lime)}
 .stage .slide:not(.active) {pointer-events:none}
 .stage .slide:not(.active) * {animation-play-state:paused!important}
 .stage .slide.active {pointer-events:auto}
-/* Safari can retain a composited cube face after the transition. Keep all
-   faces during the turn, then hide every non-active face once it settles. */
+/* Safari can retain a composited cube face after the transition. Keep only
+   the three faces that Swiper's cube actually uses during the turn. Rendering
+   all 26 rotated faces at once makes mobile GPU compositing shimmer. */
 .stage:not(.is-transitioning) .slide:not(.active) {visibility:hidden;opacity:0}
-.stage.is-transitioning .slide {visibility:visible;opacity:1}
+.stage.is-transitioning .slide {visibility:hidden;opacity:0}
+.stage.is-transitioning .slide.swiper-slide-active,
+.stage.is-transitioning .slide.swiper-slide-prev,
+.stage.is-transitioning .slide.swiper-slide-next {visibility:visible;opacity:1}
 .stage .slide-content {
   width:min(100%,1100px);
   max-height:100%;
