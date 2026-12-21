@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="assets/wrapped.css?v=20261221-cover-cdsl">
   <script defer src="assets/vendor/swiper-bundle.min.js"></script>
   <script defer src="assets/language.js?v=20261220-language"></script>
-  <script defer src="assets/language-data.js?v=20261221-news-language"></script>
+  <script defer src="assets/language-data.js?v=20261221-editorial"></script>
   <script defer src="assets/wrapped.js?v=20261220-reading"></script>
 </head>
 <body>
@@ -40,12 +40,12 @@
         <div class="slide-content">
           <div class="cover-layout">
             <div class="hero-copy">
-              <div class="kicker">Laboratorio de Ciencia de Datos</div>
-              <h1 class="hero" id="cover-title">Acompáñanos a descubrir las preguntas, los hallazgos y las colaboraciones que marcaron nuestro 2026.</h1>
+              
+              <h1 class="hero" id="cover-title">Acompáñanos a descubrir las preguntas, los hallazgos y las colaboraciones que marcaron nuestro año.</h1>
               <div class="cover-wordmark" aria-label="Wrapped 2026">WRAPPED <span>2026</span></div>
-              <p class="hero-lead">Investigación con datos sanitarios al servicio del ciudadano.</p>
+              
             </div>
-            <div class="year-art">
+            <div class="year-art" role="img" aria-label="Señal animada de actividad del Laboratorio de Ciencia de Datos">
               <svg class="orbit" viewBox="0 0 520 520" fill="none" aria-hidden="true">
                 <defs>
                   <radialGradient id="glow"><stop stop-color="#378655" stop-opacity=".44"/><stop offset="1" stop-color="#285b39" stop-opacity="0"/></radialGradient>
@@ -66,7 +66,10 @@
                 <path id="pulse" stroke="#e0ffd7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M110 319h60l19-16 21 24 20-40 24 77 19-69 19 24h118"/>
                 <circle cx="273" cy="295" r="5" fill="#efffe9"/></g>
               </svg>
-              <div class="year"><strong>2026</strong></div>
+            </div>
+            <div class="cover-meta">
+              <div class="kicker">Laboratorio de Ciencia de Datos</div>
+              <p class="hero-lead">Investigación con datos sanitarios al servicio del ciudadano.</p>
             </div>
           </div>
         </div>
@@ -159,6 +162,7 @@
             <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="iARIES-ICU">iARIES-ICU</button></li>
             <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="ORIONE-GEO">ORIONE-GEO</button></li>
             <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="DECIDE-Dx">DECIDE-Dx</button></li>
+            <li><button class="request-thumb" type="button" aria-haspopup="dialog" aria-controls="requests-info" data-request="CLIMAPER">CLIMAPER</button></li>
           </ul>
           <p>También presentamos solicitudes de personal, formación y computación avanzada.</p>
         </div>
@@ -171,7 +175,7 @@
           </header>
           <div class="pub-body" tabindex="0" role="region" aria-label="Detalle de las solicitudes del LCD">
             <h2 id="requests-info-title">Nuevas solicitudes del LCD</h2>
-            <p id="request-summary" class="request-summary" aria-live="polite">Se presentaron seis propuestas de investigación e innovación. Pulsa una miniatura para consultar su objetivo.</p>
+            <p id="request-summary" class="request-summary" aria-live="polite">Se presentaron siete propuestas de investigación e innovación. Pulsa una miniatura para consultar su objetivo.</p>
             <ul id="request-points" class="request-points" aria-label="Objetivos de la solicitud"></ul>
             <p id="request-status" class="request-status" hidden></p>
             <h3>Ver otra solicitud</h3>
@@ -182,6 +186,7 @@
               <button type="button" class="request-nav-button" data-request="iARIES-ICU" aria-pressed="false">iARIES-ICU</button>
               <button type="button" class="request-nav-button" data-request="ORIONE-GEO" aria-pressed="false">ORIONE-GEO</button>
               <button type="button" class="request-nav-button" data-request="DECIDE-Dx" aria-pressed="false">DECIDE-Dx</button>
+              <button type="button" class="request-nav-button" data-request="CLIMAPER" aria-pressed="false">CLIMAPER</button>
             </div>
             <p class="request-disclaimer">Estas fichas describen los objetivos de las solicitudes; no implican que estén concedidas o en ejecución.</p>
           </div>
@@ -354,7 +359,6 @@
           <p class="pub-byline" aria-label="Autores"><span class="pub-author">Carlos Romero-Olóriz<sup class="pub-author-mark" title="Primera autoría" aria-label="Primera autoría">1.ª</sup></span>, <span class="pub-author">María José Luque-Hernández<sup class="pub-author-mark pub-author-mail" title="Autoría de correspondencia" aria-label="Autoría de correspondencia"><i class="fa fa-envelope" aria-hidden="true"></i></sup></span>, <span class="pub-author">Álvaro Ritoré-Hidalgo</span>, <span class="pub-author">Cristina López-López</span>, <span class="pub-author">Ángel Serrano-Alarcón</span>, <span class="pub-author pub-author-highlight">Miguel Ángel Armengol de La Hoz<sup class="pub-author-mark" title="Última autoría" aria-label="Última autoría">últ.</sup></span></p>
           <div class="pub-author-legend" aria-label="Notas de autoría"><span><b aria-hidden="true">1.ª</b> Primera autoría</span><span><b aria-hidden="true">últ.</b> Última autoría</span><span><b aria-hidden="true"><i class="fa fa-envelope" aria-hidden="true"></i></b> Autoría de correspondencia</span></div>
           <p class="pub-reference-meta">Vol. 38, n.º 6, pp. 405–415 · diciembre de 2026. Publicación en línea el 4 de septiembre de 2026.</p>
-          <p class="pub-role-note">Miguel Ángel Armengol de la Hoz · última autoría (posición sénior).</p>
           <a class="pub-reference-doi" href="https://doi.org/10.55633/s3me/111.2026" target="_blank" rel="noopener">DOI · 10.55633/s3me/111.2026 <i class="fa fa-external-link" aria-hidden="true"></i></a>
         </div>
         <div class="pub-impact">
@@ -395,7 +399,6 @@
           <p class="pub-byline" aria-label="Autores"><span class="pub-author">María José Luque-Hernández<sup class="pub-author-mark" title="Primera autoría" aria-label="Primera autoría">1.ª</sup></span>, <span class="pub-author">Carlos Romero-Olóriz</span>, <span class="pub-author">Álvaro Ritoré-Hidalgo</span>, <span class="pub-author">Ángel Serrano Alarcón</span>, <span class="pub-author">Cristina López López<sup class="pub-author-mark pub-author-mail" title="Autoría de correspondencia" aria-label="Autoría de correspondencia"><i class="fa fa-envelope" aria-hidden="true"></i></sup></span>, <span class="pub-author">Auxiliadora Caballero-García</span>, <span class="pub-author pub-author-highlight">Miguel Ángel Armengol de La Hoz<sup class="pub-author-mark" title="Última autoría" aria-label="Última autoría">últ.</sup></span></p>
           <div class="pub-author-legend" aria-label="Notas de autoría"><span><b aria-hidden="true">1.ª</b> Primera autoría</span><span><b aria-hidden="true">últ.</b> Última autoría</span><span><b aria-hidden="true"><i class="fa fa-envelope" aria-hidden="true"></i></b> Autoría de correspondencia</span></div>
           <p class="pub-reference-meta">Vol. 16, n.º 9, e113242 · septiembre de 2026.</p>
-          <p class="pub-role-note">Miguel Ángel Armengol de la Hoz · última autoría (posición sénior), concepción del estudio y liderazgo de la metodología de ciencia de datos e IA.</p>
           <a class="pub-reference-doi" href="https://doi.org/10.1136/bmjopen-2025-113242" target="_blank" rel="noopener">DOI · 10.1136/bmjopen-2025-113242 <i class="fa fa-external-link" aria-hidden="true"></i></a>
         </div>
         <div class="pub-impact">
@@ -447,7 +450,6 @@
           <p class="pub-byline" aria-label="Autores"><span class="pub-author">María José Luque-Hernández<sup class="pub-author-mark" title="Primera autoría" aria-label="Primera autoría">1.ª</sup></span>, <span class="pub-author">Carlos Romero-Olóriz</span>, <span class="pub-author pub-author-highlight">Miguel Ángel Armengol de la Hoz</span>, <span class="pub-author">Cristina López-López</span>, <span class="pub-author">Álvaro Ritoré-Hidalgo</span>, <span class="pub-author">Ángel Serrano-Alarcón<sup class="pub-author-mark" title="Última autoría" aria-label="Última autoría">últ.</sup></span></p>
           <div class="pub-author-legend" aria-label="Notas de autoría"><span><b aria-hidden="true">1.ª</b> Primera autoría</span><span><b aria-hidden="true">últ.</b> Última autoría</span></div>
           <p class="pub-reference-meta">Vol. 38, n.º 3, pp. 239–240 · junio de 2026. Comunicación seleccionada entre las diez mejores del 36.º Congreso Nacional de SEMES. El original no especifica autor de correspondencia.</p>
-          <p class="pub-role-note">Miguel Ángel Armengol de la Hoz · 3.ª posición de 6 autores.</p>
           <a class="pub-reference-doi" href="https://doi.org/10.55633/s3me/063.2026" target="_blank" rel="noopener">DOI · 10.55633/s3me/063.2026 <i class="fa fa-external-link" aria-hidden="true"></i></a>
         </div>
         <div class="pub-impact">
@@ -488,7 +490,6 @@
           <p class="pub-byline" aria-label="Autores"><span class="pub-author">María José Luque-Hernández<sup class="pub-author-mark" title="Primera autoría" aria-label="Primera autoría">1.ª</sup></span>, <span class="pub-author">Carlos Romero-Olóriz</span>, <span class="pub-author">Cristina López-López</span>, <span class="pub-author">Álvaro Ritoré-Hidalgo</span>, <span class="pub-author">Ángel Serrano Alarcón<sup class="pub-author-mark pub-author-mail" title="Autoría de correspondencia" aria-label="Autoría de correspondencia"><i class="fa fa-envelope" aria-hidden="true"></i></sup></span>, <span class="pub-author">Sara Díaz</span>, <span class="pub-author">Auxiliadora Caballero-García</span>, <span class="pub-author pub-author-highlight">Miguel Ángel Armengol de la Hoz<sup class="pub-author-mark" title="Última autoría" aria-label="Última autoría">últ.</sup></span></p>
           <div class="pub-author-legend" aria-label="Notas de autoría"><span><b aria-hidden="true">1.ª</b> Primera autoría</span><span><b aria-hidden="true">últ.</b> Última autoría</span><span><b aria-hidden="true"><i class="fa fa-envelope" aria-hidden="true"></i></b> Autoría de correspondencia</span></div>
           <p class="pub-reference-meta">Publicado el 10 de diciembre de 2026 · aceptado el 30 de septiembre de 2026.</p>
-          <p class="pub-role-note">Miguel Ángel Armengol de la Hoz · última autoría (posición sénior).</p>
           <a class="pub-reference-doi" href="https://doi.org/10.1186/s13049-026-01709-y" target="_blank" rel="noopener">DOI · 10.1186/s13049-026-01709-y <i class="fa fa-external-link" aria-hidden="true"></i></a>
         </div>
         <div class="pub-impact">
@@ -540,7 +541,6 @@
           <p class="pub-byline" aria-label="Autores"><span class="pub-author">Álvaro Ritoré-Hidalgo<sup class="pub-author-mark" title="Primera autoría compartida" aria-label="Primera autoría compartida">†</sup></span>, <span class="pub-author">Jesús Villar Fernández<sup class="pub-author-mark" title="Primera autoría compartida" aria-label="Primera autoría compartida">†</sup></span>, <span class="pub-author">Andreea M. Oprescu<sup class="pub-author-mark" title="Primera autoría compartida" aria-label="Primera autoría compartida">†</sup></span>, <span class="pub-author">Edward Christopher Dee</span>, <span class="pub-author">Virginia Pérez Dueñas</span>, <span class="pub-author">Ana Ortiz De Mendivil Arrate</span>, <span class="pub-author">José María Castellano</span>, <span class="pub-author pub-author-highlight">Miguel Ángel Armengol de la Hoz<sup class="pub-author-mark" title="Autoría sénior compartida" aria-label="Autoría sénior compartida">‡</sup><sup class="pub-author-mark pub-author-mail" title="Autoría de correspondencia" aria-label="Autoría de correspondencia"><i class="fa fa-envelope" aria-hidden="true"></i></sup></span>, <span class="pub-author">Leo Anthony Celi<sup class="pub-author-mark" title="Autoría sénior compartida" aria-label="Autoría sénior compartida">‡</sup></span>, <span class="pub-author">Alberto Estirado<sup class="pub-author-mark" title="Autoría sénior compartida" aria-label="Autoría sénior compartida">‡</sup></span></p>
           <div class="pub-author-legend" aria-label="Notas de autoría"><span><b aria-hidden="true">†</b> Primera autoría compartida</span><span><b aria-hidden="true">‡</b> Autoría sénior compartida</span><span><b aria-hidden="true"><i class="fa fa-envelope" aria-hidden="true"></i></b> Autoría de correspondencia</span></div>
           <p class="pub-reference-meta">Publicado el 8 de septiembre de 2026 · descriptor de datos.</p>
-          <p class="pub-role-note">Miguel Ángel Armengol de la Hoz · autoría sénior compartida y autor de correspondencia.</p>
           <a class="pub-reference-doi" href="https://doi.org/10.1038/s41597-026-08184-1" target="_blank" rel="noopener">DOI · 10.1038/s41597-026-08184-1 <i class="fa fa-external-link" aria-hidden="true"></i></a>
         </div>
         <div class="pub-impact">
@@ -581,7 +581,6 @@
           <p class="pub-byline" aria-label="Autores"><span class="pub-author">Miguel Sánchez-García<sup class="pub-author-mark" title="Primera autoría" aria-label="Primera autoría">1.ª</sup><sup class="pub-author-mark pub-author-mail" title="Autoría de correspondencia" aria-label="Autoría de correspondencia"><i class="fa fa-envelope" aria-hidden="true"></i></sup></span>, <span class="pub-author">Jesús A. F. Tresguerres</span>, <span class="pub-author">Manuel Álvarez-González</span>, <span class="pub-author">Belén de la Hera</span>, <span class="pub-author">Virginia Puebla</span>, <span class="pub-author">Lidia Ybañez</span>, <span class="pub-author">José Manuel Martínez-Sesmero</span>, <span class="pub-author">Antonio Blesa</span>, <span class="pub-author">Juan Carlos Martín-Benítez</span>, <span class="pub-author">Fernando Martínez-Sagasti</span>, <span class="pub-author">Paloma González-Arenas</span>, <span class="pub-author">Sara Domingo</span>, <span class="pub-author">Cándido Pardo</span>, <span class="pub-author">Silmary Maichle</span>, <span class="pub-author">Carolina Postigo</span>, <span class="pub-author">Sara De-Miguel</span>, <span class="pub-author">María Bringas</span>, <span class="pub-author">Raquel González-Casanova</span>, <span class="pub-author">Viktor Yordanov</span>, <span class="pub-author">Alberto Delgado-Iribarren</span>, <span class="pub-author">Esther Culebras</span>, <span class="pub-author pub-author-highlight">Miguel A. Armengol-de-la-Hoz</span>, <span class="pub-author">Antonio Núñez-Reiz<sup class="pub-author-mark" title="Última autoría" aria-label="Última autoría">últ.</sup></span></p>
           <div class="pub-author-legend" aria-label="Notas de autoría"><span><b aria-hidden="true">1.ª</b> Primera autoría</span><span><b aria-hidden="true">últ.</b> Última autoría</span><span><b aria-hidden="true"><i class="fa fa-envelope" aria-hidden="true"></i></b> Autoría de correspondencia</span></div>
           <p class="pub-reference-meta">Vol. 98, n.º 1, e70807 · enero de 2026.</p>
-          <p class="pub-role-note">Miguel A. Armengol-de-la-Hoz · 22.ª posición de 23 autores.</p>
           <a class="pub-reference-doi" href="https://doi.org/10.1002/jmv.70807" target="_blank" rel="noopener">DOI · 10.1002/jmv.70807 <i class="fa fa-external-link" aria-hidden="true"></i></a>
         </div>
         <div class="pub-impact">
@@ -633,7 +632,6 @@
           <p class="pub-byline" aria-label="Autores"><span class="pub-author">Ashwini Kanakapura Sriranga<sup class="pub-author-mark" title="Primera autoría" aria-label="Primera autoría">1.ª</sup><sup class="pub-author-mark pub-author-mail" title="Autoría de correspondencia" aria-label="Autoría de correspondencia"><i class="fa fa-envelope" aria-hidden="true"></i></sup></span>, <span class="pub-author">Baptiste Vasey</span>, <span class="pub-author">Mateo Campos</span>, <span class="pub-author pub-author-highlight">Miguel Ángel Armengol de la Hoz</span>, <span class="pub-author">Ruben Casado Arroyo</span>, <span class="pub-author">Stephen Gilbert</span>, <span class="pub-author">Rebecca Mathias</span>, <span class="pub-author">Lucia Osoro</span>, <span class="pub-author">Peter McCulloch<sup class="pub-author-mark" title="Última autoría" aria-label="Última autoría">últ.</sup></span></p>
           <div class="pub-author-legend" aria-label="Notas de autoría"><span><b aria-hidden="true">1.ª</b> Primera autoría</span><span><b aria-hidden="true">últ.</b> Última autoría</span><span><b aria-hidden="true"><i class="fa fa-envelope" aria-hidden="true"></i></b> Autoría de correspondencia</span></div>
           <p class="pub-reference-meta">Vol. 42, n.º 1, e70 · 10 de agosto de 2026.</p>
-          <p class="pub-role-note">Miguel Ángel Armengol de la Hoz · 4.ª posición de 9 autores.</p>
           <a class="pub-reference-doi" href="https://doi.org/10.1017/S0266462326104097" target="_blank" rel="noopener">DOI · 10.1017/S0266462326104097 <i class="fa fa-external-link" aria-hidden="true"></i></a>
         </div>
         <div class="pub-impact">
@@ -674,7 +672,6 @@
           <p class="pub-byline" aria-label="Autores"><span class="pub-author">Rahul Gorijavolu<sup class="pub-author-mark" title="Primera autoría" aria-label="Primera autoría">1.ª</sup></span>, <span class="pub-author pub-author-highlight">Miguel Ángel Armengol de la Hoz</span>, <span class="pub-author">Catherine Bielick</span>, <span class="pub-author">Sebastian Cajas</span>, <span class="pub-author">Marie-Laure Charpignon</span>, <span class="pub-author">Aya El Mir</span>, <span class="pub-author">Judy W. Gichoya</span>, <span class="pub-author">Hyunjung Gloria Kwak</span>, <span class="pub-author">Kaushik Madapati</span>, <span class="pub-author">Heather Mattie</span>, <span class="pub-author">Lucas McCullum</span>, <span class="pub-author">Rogers Mwavu</span>, <span class="pub-author">Vishnu Nair</span>, <span class="pub-author">Luis Filipe Nakayama</span>, <span class="pub-author">Josephine Nanyonjo</span>, <span class="pub-author">Lama Nazer</span>, <span class="pub-author">Milit S. Patel</span>, <span class="pub-author">Christopher M. Sauer</span>, <span class="pub-author">Leo A. Celi<sup class="pub-author-mark" title="Última autoría" aria-label="Última autoría">últ.</sup><sup class="pub-author-mark pub-author-mail" title="Autoría de correspondencia" aria-label="Autoría de correspondencia"><i class="fa fa-envelope" aria-hidden="true"></i></sup></span></p>
           <div class="pub-author-legend" aria-label="Notas de autoría"><span><b aria-hidden="true">1.ª</b> Primera autoría</span><span><b aria-hidden="true">últ.</b> Última autoría</span><span><b aria-hidden="true"><i class="fa fa-envelope" aria-hidden="true"></i></b> Autoría de correspondencia</span></div>
           <p class="pub-reference-meta">Versión del 25 de marzo de 2026 · preprint.</p>
-          <p class="pub-role-note">Miguel Ángel Armengol de la Hoz · coautoría y redacción del manuscrito. Las autorías intermedias se ordenan alfabéticamente.</p>
           <a class="pub-reference-doi" href="https://doi.org/10.64898/2026.03.20.26348933" target="_blank" rel="noopener">DOI · 10.64898/2026.03.20.26348933 <i class="fa fa-external-link" aria-hidden="true"></i></a>
         </div>
         <div class="pub-impact">
@@ -726,7 +723,6 @@
           <p class="pub-byline" aria-label="Autores"><span class="pub-author">Daniel Gallardo Gómez<sup class="pub-author-mark" title="Primera autoría compartida" aria-label="Primera autoría compartida">†</sup></span>, <span class="pub-author">Sara Díaz<sup class="pub-author-mark" title="Primera autoría compartida" aria-label="Primera autoría compartida">†</sup></span>, <span class="pub-author">Javier Quintero Sosa<sup class="pub-author-mark" title="Primera autoría compartida" aria-label="Primera autoría compartida">†</sup></span>, <span class="pub-author">Claudia Jiménez Vázquez</span>, <span class="pub-author">Álvaro Ritoré-Hidalgo</span>, <span class="pub-author">Antonio Gutiérrez-Pizarraya</span>, <span class="pub-author pub-author-highlight">Miguel Ángel Armengol de la Hoz<sup class="pub-author-mark pub-author-mail" title="Autoría de correspondencia" aria-label="Autoría de correspondencia"><i class="fa fa-envelope" aria-hidden="true"></i></sup></span>, <span class="pub-author">María Recuerda Núñez<sup class="pub-author-mark" title="Autoría sénior compartida" aria-label="Autoría sénior compartida">‡</sup></span>, <span class="pub-author">Ángel Estella<sup class="pub-author-mark" title="Autoría sénior compartida" aria-label="Autoría sénior compartida">‡</sup></span></p>
           <div class="pub-author-legend" aria-label="Notas de autoría"><span><b aria-hidden="true">†</b> Primera autoría compartida</span><span><b aria-hidden="true">‡</b> Autoría sénior compartida</span><span><b aria-hidden="true"><i class="fa fa-envelope" aria-hidden="true"></i></b> Autoría de correspondencia</span></div>
           <p class="pub-reference-meta">Vol. 50, n.º 8, artículo 502349 · agosto de 2026. Publicación en línea el 3 de noviembre de 2025.</p>
-          <p class="pub-role-note">Miguel Ángel Armengol de la Hoz · autor de correspondencia, dirección metodológica y coordinación del estudio (CRediT).</p>
           <a class="pub-reference-doi" href="https://doi.org/10.1016/j.medine.2025.502349" target="_blank" rel="noopener">DOI · 10.1016/j.medine.2025.502349 <i class="fa fa-external-link" aria-hidden="true"></i></a>
         </div>
         <div class="pub-impact">
@@ -772,7 +768,6 @@
                 <p class="pub-byline" aria-label="Autores"><span class="pub-author">Sara Díaz<sup class="pub-author-mark" title="Primera autoría" aria-label="Primera autoría">1.ª</sup><sup class="pub-author-mark pub-author-mail" title="Autoría de contacto del envío" aria-label="Autoría de contacto del envío"><i class="fa fa-envelope" aria-hidden="true"></i></sup></span>, <span class="pub-author">María José Luque-Hernández</span>, <span class="pub-author">Carlos Romero-Olóriz</span>, <span class="pub-author">Cristina López-López</span>, <span class="pub-author">Ángel Serrano-Alarcón</span>, <span class="pub-author">Álvaro Ritoré-Hidalgo</span>, <span class="pub-author pub-author-highlight">Miguel Ángel Armengol de la Hoz<sup class="pub-author-mark" title="Última autoría" aria-label="Última autoría">últ.</sup></span></p>
           <div class="pub-author-legend" aria-label="Notas de autoría"><span><b aria-hidden="true">1.ª</b> Primera autoría</span><span><b aria-hidden="true">últ.</b> Última autoría</span><span><b aria-hidden="true"><i class="fa fa-envelope" aria-hidden="true"></i></b> Autoría de contacto del envío</span></div>
                 <p class="pub-reference-meta">Congreso internacional sobre IA y analítica de datos · Sevilla, 11–13 de noviembre de 2026 · aceptación del 15 de octubre de 2026.</p>
-                <p class="pub-role-note">Miguel Ángel Armengol de la Hoz · última autoría, 7.º de 7.</p>
               </div>
               <div class="pub-impact">
                 <h3>Objetivo</h3><p>Caracterizar las nuevas llamadas en las 48 horas posteriores a una atención del 061 para estudiar posibles señales de deterioro o necesidades asistenciales sin resolver.</p>
@@ -803,7 +798,6 @@
                 <p class="pub-byline" aria-label="Autores"><span class="pub-author">Ángel Serrano Alarcón<sup class="pub-author-mark" title="Primera autoría" aria-label="Primera autoría">1.ª</sup><sup class="pub-author-mark pub-author-mail" title="Autoría de contacto del envío" aria-label="Autoría de contacto del envío"><i class="fa fa-envelope" aria-hidden="true"></i></sup></span>, <span class="pub-author">Sara Díaz</span>, <span class="pub-author">Álvaro Ritoré-Hidalgo</span>, <span class="pub-author pub-author-highlight">Miguel Ángel Armengol de la Hoz<sup class="pub-author-mark" title="Última autoría" aria-label="Última autoría">últ.</sup></span></p>
           <div class="pub-author-legend" aria-label="Notas de autoría"><span><b aria-hidden="true">1.ª</b> Primera autoría</span><span><b aria-hidden="true">últ.</b> Última autoría</span><span><b aria-hidden="true"><i class="fa fa-envelope" aria-hidden="true"></i></b> Autoría de contacto del envío</span></div>
                 <p class="pub-reference-meta">Congreso internacional sobre IA y analítica de datos · Sevilla, 11–13 de noviembre de 2026 · aceptación del 15 de octubre de 2026.</p>
-                <p class="pub-role-note">Miguel Ángel Armengol de la Hoz · última autoría, 4.º de 4.</p>
               </div>
               <div class="pub-impact">
                 <h3>Objetivo</h3><p>Facilitar a los grupos biomédicos la identificación de convocatorias relevantes a partir de sus perfiles y líneas de investigación.</p>
@@ -834,7 +828,6 @@
                 <p class="pub-byline" aria-label="Autores"><span class="pub-author">Álvaro Ritoré Hidalgo<sup class="pub-author-mark" title="Primera autoría" aria-label="Primera autoría">1.ª</sup><sup class="pub-author-mark pub-author-mail" title="Autoría de contacto del envío" aria-label="Autoría de contacto del envío"><i class="fa fa-envelope" aria-hidden="true"></i></sup></span>, <span class="pub-author">Isabel Amaya Rodríguez</span>, <span class="pub-author">Claudia María Jiménez</span>, <span class="pub-author">Shariqah Hossain</span>, <span class="pub-author">Antonio Gutiérrez Pizarraya</span>, <span class="pub-author">Raffaele Giancotti</span>, <span class="pub-author">Baptiste Vasey</span>, <span class="pub-author">Peter McCulloch</span>, <span class="pub-author">Stephen Gilbert</span>, <span class="pub-author">Rebecca Mathias</span>, <span class="pub-author">Anastasia Chalkidou</span>, <span class="pub-author">Gregor Goetz</span>, <span class="pub-author">Juan Carlos Rejón Parrilla</span>, <span class="pub-author">Sara Díaz</span>, <span class="pub-author">Juan Antonio Blasco-Amaro</span>, <span class="pub-author pub-author-highlight">Miguel Ángel Armengol de la Hoz<sup class="pub-author-mark" title="Última autoría" aria-label="Última autoría">últ.</sup></span></p>
           <div class="pub-author-legend" aria-label="Notas de autoría"><span><b aria-hidden="true">1.ª</b> Primera autoría</span><span><b aria-hidden="true">últ.</b> Última autoría</span><span><b aria-hidden="true"><i class="fa fa-envelope" aria-hidden="true"></i></b> Autoría de contacto del envío</span></div>
                 <p class="pub-reference-meta">Congreso internacional sobre IA y analítica de datos · Sevilla, 11–13 de noviembre de 2026 · aceptación del 15 de octubre de 2026.</p>
-                <p class="pub-role-note">Miguel Ángel Armengol de la Hoz · última autoría, 16.º de 16.</p>
               </div>
               <div class="pub-impact">
                 <h3>Objetivo</h3><p>Proponer una metodología para evaluar con datos locales los sistemas de IA clínica antes de introducirlos en un entorno sanitario.</p>
@@ -937,12 +930,12 @@
     <div class="press-grid" aria-label="Noticias y cobertura pública">
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme">ARAI · artritis reumatoide</span><span class="press-date">09 AGO · 2026</span></div>
-      <div class="press-paper"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/07-arai-reuma.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DS</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><a class="press-masthead" href="https://www.diariodesevilla.es/sevilla/medicina-adelanta-enfermedad-ayuda-inteligencia_0_2007668650.html" data-preview="read-news-arai" data-embed="true" target="_blank" rel="noopener" aria-label="Abrir la noticia en Diario de Sevilla">Diario de Sevilla</a></span><span class="press-paper-rule"></span><span class="press-paper-title">La medicina se adelanta a la enfermedad con IA</span></span></div>
+      <div class="press-paper"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/07-arai-reuma.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DS</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><a class="press-masthead" href="https://www.diariodesevilla.es/sevilla/medicina-adelanta-enfermedad-ayuda-inteligencia_0_2007668650.html" data-preview="read-news-arai" target="_blank" rel="noopener" aria-label="Abrir la noticia en Diario de Sevilla">Diario de Sevilla</a></span><span class="press-paper-rule"></span><span class="press-paper-title">La medicina se adelanta a la enfermedad con IA</span></span></div>
       <p class="press-summary">El proyecto estudia cómo anticipar el riesgo de enfermedad pulmonar intersticial difusa.</p>
     </article>
 <article class="press-card">
       <div class="press-card-top"><span class="press-theme">Evaluación digital</span><span class="press-date">07 SEP · 2026</span></div>
-      <div class="press-paper"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/08-evaluacion-digital.webp" width="1200" height="628" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DS</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><a class="press-masthead" href="https://www.diariodesevilla.es/salud/investigacion-tecnologia/proponen-nuevo-modelo-evaluar-tecnologias_0_2007893629.html" data-preview="read-news-digital" data-embed="true" target="_blank" rel="noopener" aria-label="Abrir la noticia en Diario de Sevilla">Diario de Sevilla</a></span><span class="press-paper-rule"></span><span class="press-paper-title">Proponen un nuevo modelo para evaluar tecnologías sanitarias</span></span></div>
+      <div class="press-paper"><span class="press-photo-wrap"><img class="press-photo" src="assets/news/08-evaluacion-digital.webp" width="1200" height="628" alt="" loading="lazy" decoding="async"></span><span class="press-paper-body"><span class="press-paper-head"><span class="press-mark">DS</span><i class="fa fa-newspaper-o" aria-hidden="true"></i><a class="press-masthead" href="https://www.diariodesevilla.es/salud/investigacion-tecnologia/proponen-nuevo-modelo-evaluar-tecnologias_0_2007893629.html" data-preview="read-news-digital" target="_blank" rel="noopener" aria-label="Abrir la noticia en Diario de Sevilla">Diario de Sevilla</a></span><span class="press-paper-rule"></span><span class="press-paper-title">Proponen un nuevo modelo para evaluar tecnologías sanitarias</span></span></div>
       <p class="press-summary">Un marco propone adaptar la evaluación a los cambios y etapas de las tecnologías sanitarias digitales.</p>
     </article>
     </div>
@@ -1044,9 +1037,9 @@
         <div class="kicker">LCD · FUNDACIÓN PROGRESO Y SALUD</div>
         <h2 class="closing-title" id="closing-title">Gracias,<br><em>equipo.</em></h2>
         <p class="closing-lead">Nada de esto sería posible sin la colaboración multidisciplinar que conecta datos, ciencia y práctica clínica.</p>
-        <p class="closing-ack">Gracias a los equipos de UCI, Emergencias, Digestivo, Reumatología y Salud mental. Y también a gestión, comunicación, RR. HH., compras, ordenación interna y gerencia de FPS, que lo hacen posible.</p>
+        <p class="closing-ack">Gracias a los equipos de UCI, Emergencias, Digestivo, Reumatología, Salud mental y Neumología preventiva. Y también a gestión, comunicación, RR. HH., compras, ordenación interna y gerencia de FPS, que lo hacen posible.</p>
         <div class="closing-teams" aria-label="Equipos clínicos colaboradores">
-          <span>UCI</span><span>Emergencias</span><span>Digestivo</span><span>Reumatología</span><span>Salud mental</span><span>y más equipos clínicos</span>
+          <span>UCI</span><span>Emergencias</span><span>Digestivo</span><span>Reumatología</span><span>Salud mental</span><span>Neumología preventiva</span><span>y más equipos clínicos</span>
         </div>
         <p class="closing-signoff"><i class="fa fa-heartbeat" aria-hidden="true"></i> Seguimos trabajando juntos, con datos sanitarios al servicio de la ciudadanía.</p>
       </div>
