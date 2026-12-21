@@ -137,6 +137,68 @@
   let activeSource = null;
   let lastTrigger = null;
   let loadTimer = null;
+  const newsCards = Array.from(document.querySelectorAll('.press-card'));
+
+  const languageText = value => window.LCDLanguage?.text(value) || value;
+
+  function openNewsCard(card) {
+    const link = card?.querySelector('a[data-preview]');
+    if (!link) return;
+    openViewer(link);
+  }
+
+  function localiseNewsCardTriggers() {
+    const label = languageText('Ver más');
+    for (const card of newsCards) {
+      const heading = card.querySelector('.press-paper-title')?.textContent.trim() ||
+        card.querySelector('.press-masthead')?.textContent.trim() || 'noticia';
+      const more = card.querySelector('.press-more-label');
+      if (more) more.textContent = label;
+      card.setAttribute('aria-label', `${label}: ${heading}`);
+      const button = card.querySelector('.press-more');
+      if (button) button.setAttribute('aria-label', `${label}: ${heading}`);
+    }
+  }
+
+  function prepareNewsCards() {
+    for (const card of newsCards) {
+      const link = card.querySelector('a[data-preview]');
+      if (!link) continue;
+      card.dataset.preview = link.dataset.preview || '';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-haspopup', 'dialog');
+      card.setAttribute('aria-controls', viewer.id);
+
+      const body = card.querySelector('.press-paper-body');
+      if (body && !body.querySelector('.press-more')) {
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'press-more';
+        const icon = document.createElement('i');
+        icon.className = 'fa fa-plus-circle';
+        icon.setAttribute('aria-hidden', 'true');
+        const text = document.createElement('span');
+        text.className = 'press-more-label';
+        more.append(icon, text);
+        body.append(more);
+        more.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          openNewsCard(card);
+        });
+      }
+      card.addEventListener('keydown', event => {
+        if (event.target !== card || (event.key !== 'Enter' && event.key !== ' ')) return;
+        event.preventDefault();
+        openNewsCard(card);
+      });
+    }
+    localiseNewsCardTriggers();
+  }
+
+  prepareNewsCards();
+  window.addEventListener('lcd-language-change', localiseNewsCardTriggers);
 
   const resources = {
     'https://assess-dht.eu/': {
@@ -366,6 +428,16 @@
     if (event.defaultPrevented || event.button !== 0 ||
         event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const target = event.target instanceof Element ? event.target : null;
+    const newsCard = target && target.closest('.press-card[data-preview]');
+    if (newsCard && !target.closest('a[href]') && !target.closest('button')) {
+      event.preventDefault();
+      try {
+        openNewsCard(newsCard);
+      } catch (error) {
+        if (viewer.open) viewer.close();
+      }
+      return;
+    }
     const link = target && target.closest('a[href]');
     if (!link || link.closest('#external-viewer')) return;
     if (!/^https?:\/\//i.test(link.getAttribute('href') || '')) return;
