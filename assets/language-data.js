@@ -106,4 +106,34 @@ window.LCDLanguage.addTranslations([
   ["Enlaces de la jornada","Event links"],
   ["Fuente institucional · SAS","Institutional source · SAS"]
 ]);
+window.LCDLanguage.addTranslations([
+  ["Investigación con datos sanitarios al servicio del ciudadano.","Research with health data in service of citizens."],
+  ["Integrar fuentes","Integrate sources"],
+  ["Aplicabilidad clínica","Clinical application"],
+  ["Seguimiento","Follow-up"],
+  ["Urgencias","Emergency care"],
+  ["Cuidados críticos","Critical care"],
+  ["UCI","ICU"],
+  ["EII","IBD"],
+  ["UCI y COVID-19","ICU and COVID-19"],
+  ["UCI · IA explicable","ICU · Explainable AI"],
+  ["COVID-19 · UCI","COVID-19 · ICU"],
+  ["EII · respuesta al tratamiento","IBD · treatment response"],
+  ["ARAI · artritis reumatoide","ARAI · rheumatoid arthritis"],
+  ["Ictus · 061","Stroke · 061"],
+  ["IntelliLung · UCI","IntelliLung · ICU"],
+  ["Avances","Advances"],
+  ["12 historias","12 stories"],
+  ["Validar, compartir, mejorar.","Validate, share, improve."],
+  ["Tesis doctorales","Doctoral theses"],
+  ["LCD · FUNDACIÓN PROGRESO Y SALUD","LCD · PROGRESS AND HEALTH FOUNDATION"],
+  ["Fuente externa","External source"],
+  ["Wrapped 2026","Wrapped 2026"],
+  ["Ver preprint","View preprint"],
+  ["Vol. 50, n.º 8, artículo 502349 · agosto de 2026.","Vol. 50, no. 8, article 502349 · August 2026."],
+  ["El estudio explora cómo mostrar qué variables influyen en la estimación de mortalidad de modelos de IA para UCI. Una explicación más clara puede ayudar a los equipos clínicos a revisar las predicciones y su contexto.","The study explores how to show which variables influence mortality estimates from ICU AI models. Clearer explanations can help clinical teams review predictions and their context."],
+  ["04 · Avances más allá de la revista clínica","04 · Beyond the clinical journal"],
+  ["Laboratorio de Ciencia de Datos","Data Science Laboratory"],
+  ["Fundación Progreso y Salud","Progress and Health Foundation"]
+]);
 window.LCDLanguage.setLanguage(window.LCDLanguage.language,false);
