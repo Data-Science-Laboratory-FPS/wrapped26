@@ -2244,3 +2244,51 @@ em {font-style:normal;color:var(--lime)}
   .press-summary {display:none}
 }
 
+
+
+/* Editorial cover title and publisher detail. */
+.cover .kicker {margin-bottom:clamp(16px,3vh,34px)}
+.cover-wordmark {
+  display:flex;
+  align-items:baseline;
+  gap:.42em;
+  margin-top:clamp(12px,2vh,22px);
+  color:var(--lime);
+  font-size:clamp(23px,2.65vw,38px);
+  font-weight:850;
+  letter-spacing:.18em;
+  line-height:1;
+  text-transform:uppercase;
+  text-shadow:0 0 22px #a4efbb38;
+}
+.cover-wordmark span {
+  color:var(--mint);
+  font-size:.62em;
+  letter-spacing:.12em;
+}
+.cover .hero {max-width:30ch;font-size:clamp(34px,min(4.8vw,8.3vh),54px)}
+.pub-journal small {
+  align-self:center;
+  margin-left:auto;
+  color:#bfead0;
+  font-size:.76em;
+  font-weight:650;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .year-art {width:min(100%,55vh)}
+  .cover .hero {max-width:27ch;font-size:clamp(24px,min(3.9vw,6.6vh),43px);line-height:1.04}
+}
+@media (orientation:portrait) and (max-width:950px) {
+  .cover .hero {max-width:24ch;font-size:clamp(26px,min(7vw,4.6vh),54px);line-height:1.04}
+  .cover-wordmark {justify-content:center;font-size:clamp(20px,5.8vw,31px);margin-top:clamp(10px,1.8vh,18px)}
+}
+@media (max-width:760px) and (min-height:700px) and (max-height:850px) and (orientation:portrait) {
+  .cover-layout {gap:12px}
+  .cover .year-art {width:min(88%,33vh)}
+}
+@media (max-height:680px) and (orientation:portrait) {
+  .cover .hero {font-size:clamp(25px,min(7.7vw,5.4vh),45px)}
+  .cover-wordmark {margin-top:8px;font-size:clamp(18px,5.5vw,26px)}
+}
