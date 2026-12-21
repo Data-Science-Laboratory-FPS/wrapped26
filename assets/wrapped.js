@@ -188,6 +188,16 @@
           openNewsCard(card);
         });
       }
+      // Keep the entire card as a reliable touch target. The masthead remains
+      // the only newspaper link; tapping the image, headline or summary opens
+      // the same in-app reader as the explicit “Ver más” control.
+      card.addEventListener('click', event => {
+        const target = event.target instanceof Element ? event.target : null;
+        if (target?.closest('a,button')) return;
+        event.preventDefault();
+        event.stopPropagation();
+        openNewsCard(card);
+      });
       card.addEventListener('keydown', event => {
         if (event.target !== card || (event.key !== 'Enter' && event.key !== ' ')) return;
         event.preventDefault();
@@ -303,14 +313,18 @@
     const url = link.href;
     const template = document.getElementById(link.dataset.preview || '');
     if (template instanceof HTMLTemplateElement) {
-      const readerFirst = link.dataset.readerFirst === 'true' || link.dataset.readerOnly === 'true';
+      // Use the same self-contained reader for every press card. The original
+      // newspaper remains available from the viewer toolbar; removing the
+      // iframe path avoids browser-specific failures on Safari and sites that
+      // block embedding.
+      const readerOnly = link.classList.contains('press-masthead') || link.dataset.readerOnly === 'true';
+      const readerFirst = readerOnly || link.dataset.readerFirst === 'true';
       return {
         url,
-        // Keep the newspaper page available when the card has one. A small
-        // group of press sites blocks iframes, so those cards open their
-        // self-contained reader first and keep the original as an option.
+        // The self-contained reader is the stable in-app view. The original
+        // newspaper URL remains available from the viewer toolbar.
         readerFirst,
-        webUrl: link.dataset.embed === 'true' || link.classList.contains('press-masthead') ? url : '',
+        webUrl: readerOnly ? '' : (link.dataset.embed === 'true' ? url : ''),
         name: template.dataset.source,
         mark: template.dataset.mark,
         icon: 'fa-newspaper-o',
