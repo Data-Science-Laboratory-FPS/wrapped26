@@ -2292,3 +2292,10 @@ em {font-style:normal;color:var(--lime)}
   .cover .hero {font-size:clamp(25px,min(7.7vw,5.4vh),45px)}
   .cover-wordmark {margin-top:8px;font-size:clamp(18px,5.5vw,26px)}
 }
+
+/* News cards link only the newspaper masthead. */
+.press-paper {cursor:default}
+.press-paper:hover {transform:none;box-shadow:0 5px 13px #061b1328}
+.press-masthead {text-decoration:none;cursor:pointer}
+a.press-masthead:hover {text-decoration:underline;text-underline-offset:2px}
+a.press-masthead:focus-visible {outline:2px solid #28603c;outline-offset:3px;border-radius:3px}
