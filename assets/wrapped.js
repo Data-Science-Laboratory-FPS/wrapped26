@@ -707,8 +707,11 @@
   // suppression, so a tap on a link immediately after a swipe goes through.
   let touchStart = null, pointerStart = null, ignoreClick = false;
   const surface = document.querySelector('.app');
+  // Match the short guided gesture shown on the cover; 65px made a natural
+  // left-to-right swipe feel unresponsive on compact mobile screens.
+  const minSwipeDistance = 42;
   function swipe(dx,dy) {
-    if (Math.abs(dx) <= 65 || Math.abs(dx) <= Math.abs(dy)*1.25) return;
+    if (Math.abs(dx) <= minSwipeDistance || Math.abs(dx) <= Math.abs(dy)*1.25) return;
     ignoreClick = true;
     if (dx > 0) next();
     else previous();
