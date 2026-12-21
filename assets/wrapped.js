@@ -305,9 +305,9 @@
     if (template instanceof HTMLTemplateElement) {
       return {
         url,
-        // Start with the embedded reader. Many news publishers block iframes;
-        // the original URL remains available from the viewer's “Original” button.
-        webUrl: '',
+        // Keep the newspaper page as the first view when the card has one.
+        // Cards without a newspaper remain on their self-contained reader.
+        webUrl: link.dataset.embed === 'true' || link.classList.contains('press-masthead') ? url : '',
         name: template.dataset.source,
         mark: template.dataset.mark,
         icon: 'fa-newspaper-o',
