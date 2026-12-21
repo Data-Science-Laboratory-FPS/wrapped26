@@ -2299,3 +2299,26 @@ em {font-style:normal;color:var(--lime)}
 .press-masthead {text-decoration:none;cursor:pointer}
 a.press-masthead:hover {text-decoration:underline;text-underline-offset:2px}
 a.press-masthead:focus-visible {outline:2px solid #28603c;outline-offset:3px;border-radius:3px}
+
+/* Cover reading order: message, Wrapped mark, animated circle, laboratory and tagline. */
+.cover-layout {
+  grid-template-areas:"copy art" "meta art";
+  grid-template-columns:1.12fr 1fr;
+  row-gap:clamp(12px,2vh,22px);
+}
+.cover .hero-copy {grid-area:copy}
+.cover .year-art {grid-area:art}
+.cover-meta {grid-area:meta;align-self:start;min-width:0}
+.cover-meta .kicker {margin-bottom:clamp(8px,1.4vh,15px)}
+.cover-meta .hero-lead {margin-top:0}
+@media (orientation:portrait) and (max-width:950px) {
+  .cover-layout {display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.1vh,20px)}
+  .cover .hero-copy {order:1;width:100%;text-align:center}
+  .cover .year-art {order:2;width:min(88%,33vh)}
+  .cover-meta {order:3;width:100%;text-align:center}
+  .cover-meta .hero-lead {margin-inline:auto}
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .cover-layout {grid-template-areas:"copy art" "meta art";row-gap:8px}
+  .cover .year-art {width:min(100%,55vh)}
+}
