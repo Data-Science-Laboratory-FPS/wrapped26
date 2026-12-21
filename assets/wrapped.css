@@ -2310,6 +2310,19 @@ a.press-masthead:focus-visible {outline:2px solid #28603c;outline-offset:3px;bor
 @media (max-height:635px) and (orientation:landscape) {
   .pub-pair-single .pub-card {min-height:0}
 }
+
+/* Project labels stay scannable while the summary emoji carries the visual cue. */
+.project-caption {display:inline-block}
+.project-sign {display:inline-block;margin-left:.28em;font-size:1.04em;line-height:1;vertical-align:-.06em;filter:saturate(.9)}
+
+/* Give the two named project slides a stronger title hierarchy. */
+.lcd-esculapio .title,.lcd-arai .title {font-size:clamp(42px,min(6vw,9.5vh),78px)}
+@media (max-width:760px) and (orientation:portrait) {
+  .lcd-esculapio .title,.lcd-arai .title {font-size:clamp(31px,9vw,52px)}
+}
+@media (max-height:635px) {
+  .lcd-esculapio .title,.lcd-arai .title {font-size:clamp(30px,5.6vh,52px)}
+}
 @media (max-height:380px) and (orientation:landscape) {
   .lcd-projects .lcd-project-links a {min-height:34px}
   .lcd-projects .request-thumb {min-height:34px}
