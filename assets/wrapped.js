@@ -137,6 +137,34 @@
   let activeSource = null;
   let lastTrigger = null;
   let loadTimer = null;
+
+  // Keep the public-news sequence chronological, newest first.  The cards are
+  // distributed in pairs across the six news slides, so this also keeps each
+  // slide in the same compact two-card layout while making the whole section
+  // read as a descending timeline.
+  const newsOrder = [
+    'read-news-ehds', 'read-news-valid',
+    'read-news-intellilung', 'read-news-stroke',
+    'read-news-digital', 'read-news-arai',
+    'read-news-hospital', 'read-news-perinatal',
+    'read-news-eii', 'read-news-icu',
+    'read-news-melatonin', 'read-news-chest'
+  ];
+  const newsCardsByStory = new Map(
+    Array.from(document.querySelectorAll('.press-card'), card => [
+      card.querySelector('a[data-preview]')?.dataset.preview,
+      card
+    ])
+  );
+  const newsGrids = Array.from(document.querySelectorAll('.press-grid'));
+  const orderedNewsCards = newsOrder.map(story => newsCardsByStory.get(story)).filter(Boolean);
+  if (orderedNewsCards.length === newsOrder.length && newsGrids.length * 2 >= orderedNewsCards.length) {
+    newsGrids.forEach((grid, index) => {
+      const pair = orderedNewsCards.slice(index * 2, index * 2 + 2);
+      if (pair.length) grid.replaceChildren(...pair);
+    });
+  }
+
   const newsCards = Array.from(document.querySelectorAll('.press-card'));
 
   const languageText = value => window.LCDLanguage?.text(value) || value;
