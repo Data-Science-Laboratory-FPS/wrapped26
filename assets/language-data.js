@@ -96,4 +96,10 @@ window.LCDLanguage.addTranslations([
   ,["Servicio de Evaluación de Tecnologías Sanitarias de Andalucía","Andalusian Health Technology Assessment Service"],["Servicio que genera evidencia para apoyar decisiones informadas sobre tecnologías sanitarias y su uso en el sistema público andaluz.","Service that generates evidence to support informed decisions about health technologies and their use in the Andalusian public health system."],
   ["AETSA y ASSESS-DHT","AETSA and ASSESS-DHT"],["Noticia oficial sobre la participación de AETSA en ASSESS-DHT y la integración de VALID-AI como instrumento metodológico para validar IA clínica con datos locales.","Official news about AETSA's participation in ASSESS-DHT and the integration of VALID-AI as a methodological instrument for validating clinical AI with local data."]
 ]);
+window.LCDLanguage.addTranslations([
+  ["Artículo · agosto de 2026","Article · August 2026"],
+  ["Proyecto europeo · finalizado en 2026 tras tres años","European project · completed in 2026 after three years"],
+  ["Proyectos en marcha · cierre 2026","Projects under way · closing 2026"],
+  ["Nuestro proyecto europeo de tres años, ASSESS-DHT, finalizó en 2026 tras consolidar un marco para evaluar tecnologías digitales sanitarias durante todo su ciclo de vida y facilitar una adopción segura, transparente y basada en evidencia.","Our three-year European project, ASSESS-DHT, concluded in 2026 after consolidating a framework for assessing digital health technologies throughout their life cycle and supporting safe, transparent and evidence-based adoption."]
+]);
 window.LCDLanguage.setLanguage(window.LCDLanguage.language,false);
