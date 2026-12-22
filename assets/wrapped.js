@@ -467,15 +467,34 @@
     }
     openOutside.href = source.url;
     reader.replaceChildren(source.content);
-    viewer.showModal();
-    if (!viewer.open) throw new Error('El visor no pudo abrirse en este navegador');
+    // Safari versions without a fully working <dialog>.showModal() can leave
+    // the click handled but no window visible. Keep the same component as a
+    // fixed overlay in that case, so the article is never an inert control.
+    viewer.dataset.manual = '';
+    try {
+      if (typeof viewer.showModal === 'function') viewer.showModal();
+    } catch (_) {
+      viewer.dataset.manual = 'true';
+    }
+    if (!viewer.open) {
+      viewer.dataset.manual = 'true';
+      viewer.setAttribute('open', '');
+    }
+    viewer.setAttribute('aria-modal', 'true');
     showMode(source.readerFirst ? 'reader' : (source.webUrl ? 'web' : 'reader'));
     window.LCDLanguage?.translateTree(viewer);
     closeButton.focus({preventScroll:true});
   }
 
   function closeViewer() {
-    if (viewer.open) viewer.close();
+    if (!viewer.open) return;
+    if (viewer.dataset.manual === 'true') {
+      viewer.removeAttribute('open');
+      viewer.dataset.manual = '';
+      viewer.dispatchEvent(new Event('close'));
+    } else {
+      viewer.close();
+    }
   }
 
   // This handler runs after the stage's swipe handler, so a gesture cannot open a link.
