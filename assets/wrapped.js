@@ -200,8 +200,13 @@
 
       const body = card.querySelector('.press-paper-body');
       if (body && !body.querySelector('.press-more')) {
-        const more = document.createElement('button');
-        more.type = 'button';
+        // Keep a real link as a no-JavaScript safety net. On older Safari
+        // builds where <dialog> cannot be opened, the original article still
+        // remains reachable instead of producing an inert “Ver más” control.
+        const more = document.createElement('a');
+        more.href = link.href;
+        more.target = '_blank';
+        more.rel = 'noopener noreferrer';
         more.className = 'press-more';
         const icon = document.createElement('i');
         icon.className = 'fa fa-plus-circle';
@@ -211,9 +216,14 @@
         more.append(icon, text);
         body.append(more);
         more.addEventListener('click', event => {
-          event.preventDefault();
-          event.stopPropagation();
-          openNewsCard(card);
+          try {
+            openNewsCard(card);
+            event.preventDefault();
+            event.stopPropagation();
+          } catch (_) {
+            // Let the real link navigate when the in-app viewer is not
+            // supported by the browser.
+          }
         });
       }
       // Keep the entire card as a reliable touch target. The masthead remains
@@ -222,9 +232,14 @@
       card.addEventListener('click', event => {
         const target = event.target instanceof Element ? event.target : null;
         if (target?.closest('a,button')) return;
-        event.preventDefault();
-        event.stopPropagation();
-        openNewsCard(card);
+        try {
+          openNewsCard(card);
+          event.preventDefault();
+          event.stopPropagation();
+        } catch (_) {
+          const fallback = card.querySelector('a[data-preview]');
+          if (fallback?.href) window.open(fallback.href, '_blank', 'noopener,noreferrer');
+        }
       });
       card.addEventListener('keydown', event => {
         if (event.target !== card || (event.key !== 'Enter' && event.key !== ' ')) return;
@@ -453,6 +468,7 @@
     openOutside.href = source.url;
     reader.replaceChildren(source.content);
     viewer.showModal();
+    if (!viewer.open) throw new Error('El visor no pudo abrirse en este navegador');
     showMode(source.readerFirst ? 'reader' : (source.webUrl ? 'web' : 'reader'));
     window.LCDLanguage?.translateTree(viewer);
     closeButton.focus({preventScroll:true});
